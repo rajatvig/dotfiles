@@ -1,0 +1,1 @@
+We don't really have an example setup on how to make this work. Inspect ~/dotfiles and create an examples folder for a macOS and Linux. Omit refs to Etsy.

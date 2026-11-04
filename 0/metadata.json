@@ -1,0 +1,52 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "01M6KM7GRVEMN3HXNG4CGSWHD0",
+  "session_id": "e66562b4-0fb8-48fb-942c-c88399755dde",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-04T15:53:21.707625Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/check.yml",
+    "CLAUDE.md",
+    "Makefile",
+    "ReadMe.md",
+    "examples/.gitignore",
+    "examples/Makefile",
+    "examples/README.md",
+    "examples/config/fish/functions/gcr.fish",
+    "examples/config/fish/functions/gcrn.fish",
+    "examples/config/fish/functions/gssh.fish",
+    "examples/config/fish/functions/kshell.fish",
+    "examples/config/garden/work.yaml",
+    "examples/flake.nix",
+    "examples/nix/homebrew.nix",
+    "examples/nix/work.nix",
+    "examples/nix/workstation.nix"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-1",
+  "turn_id": "7681a31e756e",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 450,
+    "cache_creation_tokens": 104627,
+    "cache_read_tokens": 1530164,
+    "output_tokens": 22425,
+    "api_call_count": 15
+  },
+  "redaction": {
+    "replacements": 2,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 2,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
