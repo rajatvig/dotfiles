@@ -1,0 +1,10 @@
+---
+# Work repositories. Included by the upstream Garden manifest
+# (~/.config/garden/garden.yaml) when this file is present.
+garden:
+  root: ~/development
+trees:
+  example-org/platform:
+    url: "git@github.com:example-org/platform.git"
+  example-org/service-templates:
+    url: "git@github.com:example-org/service-templates.git"

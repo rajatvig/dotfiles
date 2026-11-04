@@ -58,6 +58,7 @@ make nix/linux/switch   # Apply home-manager configuration
 ```bash
 make nix/check   # Check nix configuration for errors
 make nix/update  # Update flake lock file
+make nix/examples/check  # Evaluate the downstream example flake (examples/)
 ```
 
 Run `make` without arguments to see all available targets (including the first-time
@@ -68,6 +69,7 @@ Run `make` without arguments to see all available targets (including the first-t
 ```
 dotfiles/
 ├── flake.nix             # Flake entrypoint: lib.{mkDarwin,mkHome} + example machines
+├── examples/             # Complete downstream flake (macOS laptop + Linux host) to copy from
 ├── config/               # Source dotfiles (symlinked by home-manager)
 │   ├── .config/fish/    # Fish shell functions, completions, conf.d
 │   ├── .config/garden/  # Garden repository manifest
@@ -94,7 +96,8 @@ dotfiles/
 
 ## Layering
 
-A downstream flake adds its own identity and modules without forking:
+A downstream flake adds its own identity and modules without forking. A complete,
+buildable one lives in [examples/](examples/README.md); in short:
 
 ```nix
 {

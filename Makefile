@@ -11,6 +11,15 @@ HOME_CONFIG ?= rajatvig@linux
 nix/check: ## Check nix configuration for errors
 	nix flake check $(CDIR)
 
+# Flake attribute names inside examples/flake.nix
+EXAMPLE_DARWIN_HOST := work-laptop
+EXAMPLE_HOME_CONFIG := ada@linux
+
+.PHONY: nix/examples/check
+nix/examples/check: ## Evaluate the downstream example flake against this checkout
+	nix eval --raw $(CDIR)/examples#darwinConfigurations.$(EXAMPLE_DARWIN_HOST).config.system.build.toplevel.drvPath --override-input dotfiles git+file://$(CDIR) --no-write-lock-file
+	nix eval --raw '$(CDIR)/examples#homeConfigurations."$(EXAMPLE_HOME_CONFIG)".activationPackage.drvPath' --override-input dotfiles git+file://$(CDIR) --no-write-lock-file
+
 .PHONY: nix/update
 nix/update: ## Update flake lock file
 	nix flake update --flake $(CDIR)

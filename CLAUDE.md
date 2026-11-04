@@ -38,6 +38,7 @@ nix/
 └── home.nix        # home-manager entry point
 
 flake.nix           # Flake entrypoint: exports lib, the personal machines, and the formatter
+examples/           # Complete downstream flake (macOS + Linux) built against this checkout by `make nix/examples/check`
 config/             # Source dotfiles (symlinked by home-manager)
 ```
 
@@ -51,6 +52,8 @@ config/             # Source dotfiles (symlinked by home-manager)
   entries under `~/.config/fish/functions/` (the base directory is linked with `recursive = true`), and
   `~/.config/garden/work.yaml`, which the root Garden manifest includes when present.
 - Anything tied to one employer or one machine belongs in the downstream flake, not here.
+- `examples/` is the reference downstream flake. When a builder signature or an extension point
+  changes, update it too; CI evaluates both of its configurations.
 
 ## Key Conventions
 
