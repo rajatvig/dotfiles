@@ -1,0 +1,159 @@
+[![MIT License](https://img.shields.io/badge/license-MIT-007EC7.svg?style=flat-square)](/LICENSE)
+
+# dotfiles
+
+Personal dotfiles managed declaratively with Nix, supporting both macOS (nix-darwin) and Linux (home-manager).
+
+This repository is the canonical configuration. Machine- or employer-specific
+settings live in small downstream flakes that consume `lib.mkDarwin` and
+`lib.mkHome` from here (see [Layering](#layering)).
+
+## Prerequisites
+
+- [Nix](https://nixos.org/download.html) with flakes enabled
+- [Keybase](https://keybase.io/), logged in — the root of trust: the GPG signing
+  key is imported from Keybase, and the `gh` token (`hosts.yml`) is copied from KBFS
+- **macOS**: Xcode Command Line Tools and [nix-darwin](https://github.com/LnL7/nix-darwin)
+- **Linux**: [home-manager](https://github.com/nix-community/home-manager)
+
+## Quick Start
+
+> Fresh machine (no GPG key / no SSH key / no `gh` auth yet)? Start with
+> [BOOTSTRAP.md](BOOTSTRAP.md) — Keybase is the root of trust and seeds the SSH key,
+> `gh` token, and GPG signing key.
+
+**macOS:**
+
+```bash
+git clone git@github.com:rajatvig/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+make nix/darwin/switch
+```
+
+**Linux:**
+
+```bash
+git clone git@github.com:rajatvig/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+make nix/linux/switch
+```
+
+## Available Commands
+
+**macOS (nix-darwin):**
+
+```bash
+make nix/darwin/switch  # Rebuild and switch nix-darwin configuration
+make nix/darwin/build   # Build configuration without switching
+```
+
+**Linux (home-manager):**
+
+```bash
+make nix/linux/switch   # Apply home-manager configuration
+```
+
+**Common:**
+
+```bash
+make nix/check   # Check nix configuration for errors
+make nix/update  # Update flake lock file
+```
+
+Run `make` without arguments to see all available targets (including the first-time
+`nix/darwin/{xcode,brew,install}` and `nix/linux/{install,shell}` bootstrap steps).
+
+## Repository Structure
+
+```
+dotfiles/
+├── flake.nix             # Flake entrypoint: lib.{mkDarwin,mkHome} + example machines
+├── config/               # Source dotfiles (symlinked by home-manager)
+│   ├── .config/fish/    # Fish shell functions, completions, conf.d
+│   ├── .config/garden/  # Garden repository manifest
+│   ├── .config/doom/    # Doom Emacs configuration
+│   └── ...
+├── nix/                 # Nix configuration files
+│   ├── home.nix         # home-manager entry point
+│   ├── lib/             # Machine builders (darwin, home) used by flake.nix and downstream flakes
+│   ├── pkgs/            # Custom package definitions (garden, ghr)
+│   └── modules/
+│       ├── darwin/      # macOS system modules (homebrew, gpg, shell, defaults)
+│       ├── linux/       # Linux modules (gpg, ssh, shell)
+│       └── home/        # Cross-platform home-manager modules
+│           ├── packages.nix      # All Nix packages
+│           ├── fish.nix          # Fish shell configuration
+│           ├── tools.nix         # CLI tools (bat, fzf, direnv, uv, etc.)
+│           ├── editors.nix       # Editor configurations
+│           ├── git.nix           # Git configuration
+│           ├── gh.nix            # GitHub CLI configuration
+│           ├── gcloud.nix        # Google Cloud SDK
+│           └── dotfiles.nix      # Source file symlinks
+└── Makefile             # Build automation
+```
+
+## Layering
+
+A downstream flake adds its own identity and modules without forking:
+
+```nix
+{
+  inputs.dotfiles.url = "github:rajatvig/dotfiles";
+
+  outputs = { dotfiles, ... }: {
+    darwinConfigurations.work-laptop = dotfiles.lib.mkDarwin {
+      username = "me";
+      identity = { name = "…"; email = "…"; gpgKey = { fingerprint = "…"; shortId = "…"; }; };
+      dotfilesDir = "/Users/me/development/dotfiles"; # writable checkout of this repo
+      modules = [ ./homebrew.nix ];                   # extra nix-darwin modules
+      homeModules = [ ./work.nix ];                   # extra home-manager modules
+    };
+    homeConfigurations."me@linux" = dotfiles.lib.mkHome { username = "me"; identity = …; modules = [ ./work.nix ]; };
+  };
+}
+```
+
+Extension points the base modules leave open for a downstream module:
+
+- `homebrew.taps` / `homebrew.brews` / `homebrew.casks` — lists merge
+- `programs.aspell.words` — extra personal dictionary entries
+- `programs.ghr.repos` — extra repositories on the ghr dashboard
+- `programs.starship.settings.kubernetes.contexts` — context aliases
+- `~/.config/fish/functions/` is linked file by file, so add functions with `home.file`
+- `~/.config/garden/garden.yaml` includes `~/.config/garden/work.yaml` if present
+
+## Package Management
+
+This setup uses a hybrid approach:
+
+- **Nix packages**: Managed declaratively via `nix/modules/home/packages.nix` and various module files
+- **Homebrew casks**: GUI applications and tools not available in nixpkgs (via `nix/modules/darwin/homebrew.nix`)
+
+## Upgrading Packages
+
+```bash
+make nix/update && make nix/darwin/switch  # macOS
+make nix/update && make nix/linux/switch   # Linux
+```
+
+## Configuration Highlights
+
+- **Shell**: Fish with custom functions and completions
+- **Terminal**: Alacritty, WezTerm, Ghostty with Starship prompt
+- **Editors**: Neovim (NvChad), Emacs (Doom), Helix
+- **Languages**: Nix (nixd, nil), Python (uv), Rust, Go
+- **Cloud**: Google Cloud SDK with components, kubectl, k9s, Docker (Colima)
+- **Tools**: bat, eza, ripgrep, fzf, direnv, zoxide, mise
+
+## Tools
+
+- [Nix](https://nixos.org/) - Declarative package management
+- [nix-darwin](https://github.com/LnL7/nix-darwin) - macOS system configuration
+- [home-manager](https://github.com/nix-community/home-manager) - User environment management
+- [Homebrew](https://brew.sh/) - GUI applications (managed via nix-darwin)
+- [Keybase](https://keybase.io/) - Root of trust: KBFS secret store + GPG keys
+- [Garden](https://gitlab.com/garden-rs/garden) - Repository management
+
+## License
+
+MIT

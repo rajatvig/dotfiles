@@ -1,0 +1,11 @@
+[tools]
+# ============================================================================
+# Language SDKs - Per-project version management
+# ============================================================================
+# mise is focused on language runtime version management.
+# All other tools are managed via Nix (see nix/home.nix).
+
+[settings]
+experimental = true
+disable_backends = ["asdf"]
+paranoid = true

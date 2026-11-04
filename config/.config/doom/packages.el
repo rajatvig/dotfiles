@@ -1,0 +1,23 @@
+;; -*- no-byte-compile: t; -*-
+;;; $DOOMDIR/packages.el
+
+(package! catppuccin-theme)
+(package! mise)
+(package! projectile-direnv)
+(package! rainbow-mode)
+(package! rainbow-delimiters)
+(package! jsonnet-mode)
+(package! groovy-mode)
+(package! bazel)
+(package! adoc-mode)
+(package! yaml-mode)
+(package! rego-mode)
+(package! bats-mode)
+(package! ox-gfm)
+(package! systemd)
+(package! super-save)
+(package! magit-delta)
+(package! fish-mode)
+(package! cue-mode)
+(package! eat)
+(package! websocket)

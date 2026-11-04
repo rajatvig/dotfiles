@@ -1,0 +1,11 @@
+theme = "catppuccin-mocha"
+font-family = "Iosevka"
+font-size = 11
+fullscreen = true
+
+macos-option-as-alt = true
+
+keybind = alt+left=unbind
+keybind = alt+right=unbind
+
+desktop-notifications = true

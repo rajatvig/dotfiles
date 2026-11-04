@@ -1,0 +1,69 @@
+scripts/dotfiles
+
+# ============================================================================
+# Generated/Managed by Tools (Not in Git)
+# ============================================================================
+config/.config/nvim/                   # NvChad (managed separately)
+
+# ============================================================================
+# macOS
+# ============================================================================
+*.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Icon
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# ============================================================================
+# Vim
+# ============================================================================
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-v][a-z]
+[._]sw[a-p]
+Session.vim
+.netrwhist
+tags
+
+# ============================================================================
+# Emacs
+# ============================================================================
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+.org-id-locations
+*_archive
+*_flymake.*
+/eshell/history
+/eshell/lastdir
+/elpa/
+*.rel
+/auto/
+.cask/
+dist/
+flycheck_*.el
+/server/
+.projectile
+.dir-locals.el
+
+# ============================================================================
+# Nix
+# ============================================================================
+result

@@ -1,0 +1,363 @@
+---
+garden:
+  root: ~/development
+  includes:
+    - "~/.config/garden/work.yaml"
+trees:
+  build-deploy/bazel/bazel-nix-example:
+    url: "git@github.com:jvolkman/bazel-nix-example.git"
+  build-deploy/bazel/bazel-rules:
+    url: "git@github.com:masmovil/bazel-rules.git"
+  build-deploy/bazel/bazel-tools:
+    url: "git@github.com:ash2k/bazel-tools.git"
+  build-deploy/bazel/distroless:
+    url: "git@github.com:GoogleContainerTools/distroless.git"
+  build-deploy/bazel/go-jsonnet:
+    remotes:
+      upstream: "git@github.com:google/go-jsonnet.git"
+    url: "git@github.com:rajatvig/go-jsonnet.git"
+  build-deploy/bazel/rules_apko:
+    remotes:
+      fork: "git@github.com:rajatvig/rules_apko.git"
+    url: "git@github.com:chainguard-dev/rules_apko.git"
+  build-deploy/bazel/rules_jsonnet:
+    url: "git@github.com:bazelbuild/rules_jsonnet.git"
+  build-deploy/bazel/rules_k8s:
+    url: "git@github.com:bazelbuild/rules_k8s.git"
+  build-deploy/bazel/rules_python:
+    url: "git@github.com:bazelbuild/rules_python.git"
+  build-deploy/buildkite/agent:
+    remotes:
+      bk: "git@github.com:buildkite/agent.git"
+    url: "git@github.com:rajatvig/agent.git"
+  build-deploy/buildkite/buildkite-agent-metrics:
+    url: "git@github.com:rajatvig/buildkite-agent-metrics.git"
+  build-deploy/buildkite/buildkite-tutorial:
+    remotes:
+      upstream: "git@github.com:starkandwayne/buildkite-tutorial.git"
+    url: "git@github.com:rajatvig/buildkite-tutorial.git"
+  build-deploy/buildkite/elastic-ci-stack-for-aws:
+    url: "git@github.com:buildkite/elastic-ci-stack-for-aws.git"
+  build-deploy/buildkite/monorepo-diff-buildkite-plugin:
+    remotes:
+      fork: "git@github.com:rajatvig/monorepo-diff-buildkite-plugin-new.git"
+      upstream: "git@github.com:chronotc/monorepo-diff-buildkite-plugin.git"
+      upstream2: "git@github.com:buildkite-plugins/monorepo-diff-buildkite-plugin.git"
+    url: "git@github.com:rajatvig/monorepo-diff-buildkite-plugin.git"
+  build-deploy/chainguard/images:
+    url: "git@github.com:chainguard-images/images.git"
+  build-deploy/chainguard/os:
+    remotes:
+      fork: "https://github.com/rajatvig/os.git"
+    url: "git@github.com:wolfi-dev/os.git"
+  demos/mesh/bb:
+    remotes:
+      self: "git@github.com:rajatvig/bb.git"
+    url: "git@github.com:BuoyantIO/bb.git"
+  demos/ml/patronus:
+    url: "git@github.com:rajatvig/patronus-ai.git"
+  development/databases/cockroach:
+    url: "git@github.com:cockroachdb/cockroach.git"
+  development/editors/doomemacs:
+    url: "git@github.com:doomemacs/doomemacs.git"
+  development/editors/neovide:
+    url: "git@github.com:neovide/neovide.git"
+  development/editors/nvchad:
+    url: "git@github.com:NvChad/starter.git"
+  development/infra-as-code/magic-modules:
+    remotes:
+      remote: "git@github.com:GoogleCloudPlatform/magic-modules.git"
+    url: "git@github.com:rajatvig/magic-modules.git"
+  development/infra-as-code/terraform-provider-google:
+    url: "git@github.com:terraform-providers/terraform-provider-google.git"
+  development/languages/zig:
+    url: "git@github.com:ziglang/zig.git"
+  development/languages/zig-clap:
+    url: "git@github.com:Hejsil/zig-clap.git"
+  development/languages/zig-exercises:
+    url: "git@codeberg.org:ziglings/exercises.git"
+  development/languages/zig-libxev:
+    url: "git@github.com:mitchellh/libxev.git"
+  development/languages/zig-zml:
+    url: "git@github.com:zml/zml.git"
+  development/libraries/cron:
+    url: "git@github.com:robfig/cron.git"
+  development/libraries/driveshaft:
+    url: "git@github.com:keyurdg/driveshaft.git"
+  development/libraries/gearman-exporter:
+    url: "git@github.com:bakins/gearman-exporter.git"
+  development/libraries/gearmand:
+    url: "git@github.com:gearman/gearmand.git"
+  development/libraries/grafonnet-lib:
+    url: "git@github.com:grafana/grafonnet-lib.git"
+  development/libraries/jsoncpp:
+    url: "git@github.com:cschuet/jsoncpp.git"
+  development/libraries/jsonnet-libs:
+    url: "git@github.com:grafana/jsonnet-libs.git"
+  development/libraries/prometheus-cpp:
+    url: "git@github.com:jupp0r/prometheus-cpp.git"
+  development/libraries/snyder:
+    url: "git@github.com:mrtazz/snyder.git"
+  development/tools/ohmyzsh:
+    url: "git@github.com:ohmyzsh/ohmyzsh.git"
+  development/tools/scripts:
+    url: "git@github.com:rajatvig/scripts.git"
+  development/tutorials/chef-ha-migration:
+    url: "git@github.com:jeremymv2/chef-ha-migration.git"
+  development/tutorials/chef-ingredient:
+    url: "git@github.com:chef-cookbooks/chef-ingredient.git"
+  development/tutorials/chef-kubernetes:
+    url: "git@github.com:evilmartians/chef-kubernetes.git"
+  development/tutorials/chef-load:
+    url: "git@github.com:chef/chef-load.git"
+  development/tutorials/isovalent-cilium-lab:
+    url: "git@github.com:chornberger-c2c/isovalent-cilium-lab.git"
+  development/tutorials/knative-tutorial:
+    url: "git@github.com:redhat-developer-demos/knative-tutorial.git"
+  development/tutorials/knife-ec-backup:
+    url: "git@github.com:chef/knife-ec-backup.git"
+  development/tutorials/kubernetes-cluster-cookbook:
+    url: "git@github.com:bloomberg/kubernetes-cluster-cookbook.git"
+  development/tutorials/kubernetes-the-hard-way:
+    url: "git@github.com:kelseyhightower/kubernetes-the-hard-way.git"
+  development/tutorials/loadmgt-workshop:
+    url: "git@github.com:lauralifts/loadmgt-workshop.git"
+  kubernetes/infra/cp-helm-charts:
+    url: "git@github.com:confluentinc/cp-helm-charts.git"
+  kubernetes/infra/flagger:
+    remotes:
+      upstream: "git@github.com:fluxcd/flagger.git"
+    url: "git@github.com:rajatvig/flagger.git"
+  kubernetes/infra/kata-containers:
+    url: "git@github.com:kata-containers/kata-containers.git"
+  kubernetes/infra/kubespray:
+    url: "git@github.com:kubernetes-incubator/kubespray.git"
+  kubernetes/infra/release:
+    url: "git@github.com:kubernetes/release.git"
+  kubernetes/infra/repo-infra:
+    url: "git@github.com:kubernetes/repo-infra.git"
+  kubernetes/infra/skaffold:
+    url: "git@github.com:GoogleCloudPlatform/skaffold"
+  kubernetes/infra/terraform-google-kubernetes-engine:
+    url: "git@github.com:terraform-google-modules/terraform-google-kubernetes-engine.git"
+  kubernetes/infra/trust-manager:
+    remotes:
+      upstream: "git@github.com:cert-manager/trust-manager.git"
+    url: "git@github.com:rajatvig/trust-manager.git"
+  kubernetes/knative/net-certmanager:
+    url: "git@github.com:knative-extensions/net-certmanager.git"
+  kubernetes/knative/net-contour:
+    url: "git@github.com:knative-extensions/net-contour.git"
+  kubernetes/knative/net-gateway-api:
+    remotes:
+      upstream: "git@github.com:knative-extensions/net-gateway-api.git"
+    url: "git@github.com:rajatvig/net-gateway-api.git"
+  kubernetes/knative/net-istio:
+    remotes:
+      fork: "git@github.com:rajatvig/net-istio.git"
+    url: "git@github.com:knative-extensions/net-istio.git"
+  kubernetes/knative/serving:
+    remotes:
+      fork: "git@github.com:rajatvig/serving.git"
+    url: "git@github.com:knative/serving.git"
+  kubernetes/operators/gatekeeper:
+    url: "git@github.com:open-policy-agent/gatekeeper.git"
+  kubernetes/operators/gateway:
+    remotes:
+      upstream: "git@github.com:envoyproxy/gateway.git"
+    url: "git@github.com:rajatvig/gateway.git"
+  kubernetes/operators/gateway-api-state-metrics:
+    url: "git@github.com:Kuadrant/gateway-api-state-metrics.git"
+  kubernetes/operators/prometheus-operator:
+    remotes:
+      upstream: "git@github.com:prometheus-operator/prometheus-operator.git"
+    url: "git@github.com:rajatvig/prometheus-operator.git"
+  kubernetes/tools/docker-credential-gcr:
+    url: "git@github.com:GoogleCloudPlatform/docker-credential-gcr.git"
+  kubernetes/tools/docker-mac-net-connect:
+    remotes:
+      upstream: "git@github.com:chipmk/docker-mac-net-connect.git"
+    url: "git@github.com:patrickpaul-tereina/docker-mac-net-connect.git"
+  kubernetes/tools/keda:
+    url: "git@github.com:kedacore/keda.git"
+  kubernetes/tools/kube-downscaler:
+    url: "git@codeberg.org:hjacobs/kube-downscaler.git"
+  kubernetes/tools/kube-psp-advisor:
+    url: "git@github.com:sysdiglabs/kube-psp-advisor.git"
+  kubernetes/tools/kube-state-metrics:
+    url: "git@github.com:kubernetes/kube-state-metrics.git"
+  kubernetes/tools/kueue:
+    url: "git@github.com:kubernetes-sigs/kueue.git"
+  kubernetes/tools/metrics-server:
+    url: "git@github.com:kubernetes-incubator/metrics-server.git"
+  kubernetes/tools/pyrra:
+    url: "git@github.com:pyrra-dev/pyrra.git"
+  kubernetes/tools/sloop:
+    url: "git@github.com:salesforce/sloop.git"
+  mcp/mcp-for-argocd:
+    url: "git@github.com:argoproj-labs/mcp-for-argocd.git"
+  ml-ai/gateways/agentgateway:
+    url: "git@github.com:agentgateway/agentgateway.git"
+    remotes:
+      fork: "git@github.com:rajatvig/agentgateway.git"
+  ml-ai/gateways/ai-gateway:
+    url: "git@github.com:envoyproxy/ai-gateway.git"
+    remotes:
+      fork: "git@github.com:rajatvig/ai-gateway.git"
+  ml-ai/gateways/ai-on-gke:
+    url: "git@github.com:GoogleCloudPlatform/ai-on-gke.git"
+  ml-ai/gateways/bifrost:
+    url: "git@github.com:maximhq/bifrost.git"
+  ml-ai/gateways/gateway-api-inference-extension:
+    url: "git@github.com:kubernetes-sigs/gateway-api-inference-extension.git"
+  ml-ai/gateways/litellm:
+    url: "git@github.com:BerriAI/litellm.git"
+  ml-ai/models/candle:
+    url: "git@github.com:huggingface/candle.git"
+  ml-ai/models/mistral.rs:
+    url: "git@github.com:EricLBuehler/mistral.rs.git"
+  ml-ai/models/qdrant:
+    url: "git@github.com:qdrant/qdrant.git"
+  ml-ai/platforms/kagent:
+    url: "git@github.com:kagent-dev/kagent.git"
+  ml-ai/platforms/kserve:
+    remotes:
+      upstream: "git@github.com:kserve/kserve.git"
+    url: "git@github.com:rajatvig/kserve.git"
+  ml-ai/platforms/kuberay:
+    url: "git@github.com:ray-project/kuberay.git"
+  ml-ai/platforms/seldon-core:
+    url: "git@github.com:SeldonIO/seldon-core.git"
+  ml-ai/platforms/triton-inference-server:
+    url: "git@github.com:triton-inference-server/server.git"
+  ml-ai/platforms/vllm_backend:
+    url: "git@github.com:triton-inference-server/vllm_backend.git"
+  observability/cortex/cortex:
+    remotes:
+      self: "git@github.com:rajatvig/cortex.git"
+    url: "git@github.com:cortexproject/cortex.git"
+  observability/cortex/cortex-dashboards:
+    url: "git@github.com:weaveworks/cortex-dashboards.git"
+  observability/cortex/cortex-jsonnet:
+    remotes:
+      upstream: "git@github.com:grafana/cortex-jsonnet.git"
+    url: "git@github.com:cortexproject/cortex-jsonnet.git"
+  observability/cortex/cortex-ops:
+    url: "git@github.com:cloudworkz/cortex-ops.git"
+  observability/grafana/grafana-dashboards:
+    url: "git@gitlab.com:gitlab-org/grafana-dashboards.git"
+  observability/grafana/kubernetes-grafana:
+    remotes:
+      remote: "git@github.com:brancz/kubernetes-grafana.git"
+    url: "git@github.com:rajatvig/kubernetes-grafana.git"
+  observability/loki/loki:
+    remotes:
+      self: "git@github.com:rajatvig/loki.git"
+    url: "git@github.com:grafana/loki.git"
+  observability/otelcol/httpbin:
+    remotes:
+      upstream: "git@github.com:postmanlabs/httpbin.git"
+    url: "git@github.com:rajatvig/httpbin.git"
+  observability/otelcol/opentelemetry-collector:
+    url: "git@github.com:open-telemetry/opentelemetry-collector.git"
+  observability/otelcol/opentelemetry-collector-contrib:
+    url: "git@github.com:open-telemetry/opentelemetry-collector-contrib.git"
+  observability/otelcol/opentelemetry-demo:
+    url: "git@github.com:open-telemetry/opentelemetry-demo.git"
+  observability/otelcol/opentelemetry-operator:
+    remotes:
+      upstream: "git@github.com:open-telemetry/opentelemetry-operator.git"
+    url: "git@github.com:rajatvig/opentelemetry-operator.git"
+  observability/otelcol/podinfo:
+    remotes:
+      errordeveloper: "git@github.com:errordeveloper/podinfo.git"
+      upstream: "git@github.com:stefanprodan/podinfo.git"
+    url: "git@github.com:rajatvig/podinfo.git"
+  observability/prometheus/apache_exporter:
+    url: "git@github.com:Lusitaniae/apache_exporter.git"
+  observability/prometheus/blackbox_exporter:
+    url: "git@github.com:prometheus/blackbox_exporter.git"
+  observability/prometheus/kube-prometheus:
+    remotes:
+      remote: "git@github.com:coreos/kube-prometheus.git"
+    url: "git@github.com:rajatvig/kube-prometheus.git"
+  observability/prometheus/kubernetes-mixin:
+    remotes:
+      remote: "git@github.com:kubernetes-monitoring/kubernetes-mixin.git"
+    url: "git@github.com:rajatvig/kubernetes-mixin.git"
+  observability/prometheus/node_exporter:
+    url: "git@github.com:rajatvig/node_exporter.git"
+  observability/prometheus/nrpe_exporter:
+    url: "git@github.com:rajatvig/nrpe_exporter.git"
+  observability/prometheus/openvpn_exporter:
+    url: "git@github.com:rajatvig/openvpn_exporter.git"
+  observability/prometheus/postgres_exporter:
+    url: "git@github.com:prometheus-community/postgres_exporter.git"
+  observability/prometheus/process-exporter:
+    remotes:
+      remote: "git@github.com:ncabatoff/process-exporter.git"
+    url: "git@github.com:rajatvig/process-exporter.git"
+  observability/prometheus/prometheus:
+    url: "git@github.com:prometheus/prometheus.git"
+  observability/prometheus/prometheus-engine:
+    url: "git@github.com:GoogleCloudPlatform/prometheus-engine.git"
+  observability/prometheus/trickster:
+    url: "git@github.com:Comcast/trickster.git"
+  rajatvig/dotfiles:
+    url: "entire://aws-eu-central-1.entire.io/et/rajatvig/dotfiles"
+  rajatvig/scratchpad:
+    url: "entire://aws-eu-central-1.entire.io/et/rajatvig/scratchpad"
+  reading/DSA:
+    url: "git@github.com:goldcoders/DSA.git"
+  reading/ebooks:
+    url: "git@github.com:qqqil/ebooks.git"
+  reading/ebooks_4:
+    url: "git@github.com:cmupitts/ebooks_4.git"
+  reading/Free-Algorithms-Books:
+    url: "git@github.com:GauravWalia19/Free-Algorithms-Books.git"
+  reading/go-books:
+    url: "git@github.com:sdcuike/go-books.git"
+  reading/GoLangBooks:
+    url: "git@github.com:diptomondal007/GoLangBooks.git"
+  reading/papers-we-love:
+    url: "git@github.com:papers-we-love/papers-we-love.git"
+  reading/reading:
+    url: "git@github.com:amilajack/reading.git"
+  service-mesh/consul/consul-helm:
+    url: "git@github.com:hashicorp/consul-helm.git"
+  service-mesh/consul/consul-k8s:
+    url: "git@github.com:hashicorp/consul-k8s.git"
+  service-mesh/consul/demo-consul-101:
+    url: "git@github.com:hashicorp/demo-consul-101.git"
+  service-mesh/consul/grpc-go:
+    url: "git@github.com:grpc/grpc-go"
+  service-mesh/consul/grpc-kotlin:
+    url: "git@github.com:grpc/grpc-kotlin"
+  service-mesh/consul/hello-envoy-grpc-tls:
+    url: "git@github.com:diorahman/hello-envoy-grpc-tls.git"
+  service-mesh/consul/squid_proxy:
+    url: "git@github.com:salrashid123/squid_proxy.git"
+  service-mesh/contour/contour:
+    remotes:
+      self: "git@github.com:rajatvig/contour.git"
+    url: "git@github.com:projectcontour/contour.git"
+  service-mesh/envoy/envoy:
+    url: "git@github.com:envoyproxy/envoy"
+  service-mesh/envoy/envoy-control:
+    url: "git@github.com:allegro/envoy-control.git"
+  service-mesh/envoy/go-control-plane:
+    url: "git@github.com:envoyproxy/go-control-plane.git"
+  service-mesh/envoy/xds-relay:
+    url: "git@github.com:envoyproxy/xds-relay.git"
+  service-mesh/istio/istio:
+    url: "git@github.com:istio/istio.git"
+    remotes:
+      fork: "git@github.com:rajatvig/istio.git"
+  study/documents:
+    url: "git@github.com:rajatvig/documents.git"
+  study/dotfiles-workstation:
+    url: "git@github.com:rajatvig/dotfiles-workstation.git"
+  study/langserve:
+    url: "git@github.com:rajatvig/langchain-demo.git"
+groups: {}
+gardens: {}
