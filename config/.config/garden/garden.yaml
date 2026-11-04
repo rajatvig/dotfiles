@@ -304,7 +304,7 @@ trees:
   observability/prometheus/trickster:
     url: "git@github.com:Comcast/trickster.git"
   rajatvig/dotfiles:
-    url: "entire://aws-eu-central-1.entire.io/et/rajatvig/dotfiles"
+    url: "entire://aws-eu-central-1.entire.io/gh/rajatvig/dotfiles"
   rajatvig/scratchpad:
     url: "entire://aws-eu-central-1.entire.io/et/rajatvig/scratchpad"
   reading/DSA:
