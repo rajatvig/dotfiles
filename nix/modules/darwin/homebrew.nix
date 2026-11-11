@@ -24,10 +24,6 @@
         name = "chainguard-dev/tap";
         trusted = true;
       }
-      {
-        name = "wouterdebie/tap";
-        trusted = true;
-      }
     ];
 
     # GUI Applications
@@ -62,11 +58,6 @@
       "zed"
       "emacs-app"
       "rustrover"
-
-      # ========================================================================
-      # Containers & VMs
-      # ========================================================================
-      "wouterdebie/tap/davit"
 
       # ========================================================================
       # Development - Utilities
