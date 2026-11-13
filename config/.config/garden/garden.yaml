@@ -2,7 +2,7 @@
 garden:
   root: ~/development
   includes:
-    - "~/.config/garden/work.yaml"
+    - ~/.config/garden/work.yaml
 trees:
   build-deploy/bazel/bazel-nix-example:
     url: "git@github.com:jvolkman/bazel-nix-example.git"
@@ -304,7 +304,9 @@ trees:
   observability/prometheus/trickster:
     url: "git@github.com:Comcast/trickster.git"
   rajatvig/dotfiles:
-    url: "entire://aws-eu-central-1.entire.io/gh/rajatvig/dotfiles"
+    remotes:
+      entire: "entire://aws-eu-central-1.entire.io/gh/rajatvig/dotfiles"
+    url: "git@github.com:rajatvig/dotfiles.git"
   rajatvig/scratchpad:
     url: "entire://aws-eu-central-1.entire.io/et/rajatvig/scratchpad"
   reading/DSA:
@@ -359,5 +361,13 @@ trees:
     url: "git@github.com:rajatvig/dotfiles-workstation.git"
   study/langserve:
     url: "git@github.com:rajatvig/langchain-demo.git"
+  substrate/agent-substrate:
+    url: "https://github.com/agent-substrate/substrate"
+  substrate/kagent-substrate:
+    url: "https://github.com/kagent-dev/substrate"
+  substrate/substrate-book-src:
+    url: "git@github.com:solo-io/substrate-book-src.git"
+  substrate/substrate-gke:
+    url: "https://github.com/ai-on-gke/substrate-gke"
 groups: {}
 gardens: {}
