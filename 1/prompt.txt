@@ -1,0 +1,5 @@
+Is there a nix module for tuios
+
+---
+
+yes, wire it up and add herdr as well. Then search if omniagent exists in casks
