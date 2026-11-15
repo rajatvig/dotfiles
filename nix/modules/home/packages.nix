@@ -243,5 +243,6 @@
     cloc # Count lines of code
     jira-cli-go # Jira CLI client
     topgrade # Upgrade all the things
+    tuios # Terminal UI window manager
   ];
 }

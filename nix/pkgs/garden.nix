@@ -2,14 +2,14 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "garden-tools";
-  version = "2.6.0";
+  version = "2.7.0";
 
   src = fetchCrate {
     inherit pname version;
-    hash = "sha256-WELcI+IUXEWUmZPOMW0LV8NcYUBy/FFVPPcOF2OwyDU=";
+    hash = "sha256-mHY70nDE4hYjbb87iWhT+29z0WpMn6X1/UooHdqIvTk=";
   };
 
-  cargoHash = "sha256-KZmnGosMxsT+aF+G/uAU+AdKpr8PQbEIj0dF1wxA1P8=";
+  cargoHash = "sha256-dCa+ZMCytnjwhEHtn0+Wm8VmpJDXY1/oHIt33MlcYSc=";
 
   # Skip tests - some fail in sandboxed build
   doCheck = false;
