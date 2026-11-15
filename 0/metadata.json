@@ -1,0 +1,45 @@
+{
+  "cli_version": "0.12.2",
+  "checkpoint_id": "01M7GB23C2MD881M0A3HF0GZYR",
+  "session_id": "2c7ae25f-f66f-4f80-855d-b032aa2b922c",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-15T19:31:05.236114Z",
+  "branch": "main",
+  "checkpoints_count": 2,
+  "save_step_count": 2,
+  "files_touched": [
+    "flake.lock",
+    "nix/modules/home/ai-tools.nix",
+    "nix/modules/home/packages.nix",
+    "nix/pkgs/garden.nix",
+    "nix/pkgs/ghr.nix"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "turn_id": "7a5e54dd3bfb",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 46,
+    "cache_creation_tokens": 49634,
+    "cache_read_tokens": 1361513,
+    "output_tokens": 6671,
+    "api_call_count": 19
+  },
+  "redaction": {
+    "replacements": 11,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 11,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 2
+  }
+}
