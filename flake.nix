@@ -78,13 +78,13 @@
       # Darwin (macOS)
       darwinConfigurations.rajatvig-macbook = lib.mkDarwin {
         inherit identity;
-        username = "rajatvig";
+        username = "rvig";
       };
 
       # Linux (Home Manager)
       homeConfigurations."rajatvig@linux" = lib.mkHome {
         inherit identity;
-        username = "rajatvig";
+        username = "rvig";
       };
 
       # Formatters

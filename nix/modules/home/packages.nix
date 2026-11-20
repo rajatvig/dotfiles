@@ -160,6 +160,7 @@
 
     cabal-install # Haskell build tool
     ghc # Glasgow Haskell Compiler
+    gcc # GNU C++ Compilers
     jdk25 # OpenJDK 25
     nodejs # Node.js JavaScript runtime
     smlnj # Standard ML of New Jersey compiler
