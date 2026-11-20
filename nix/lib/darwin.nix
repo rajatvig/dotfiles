@@ -4,6 +4,8 @@
 # their own identity and extra modules instead of forking the repository.
 { username
 , identity
+  # Must match the existing account (`id -u`); nix-darwin refuses to activate otherwise.
+, uid ? 501
 , system ? "aarch64-darwin"
 , dotfilesDir ? "/Users/${username}/dotfiles"
 , modules ? [ ]
@@ -22,6 +24,7 @@ let
     inherit
       inputs
       username
+      uid
       identity
       dotfilesDir
       ;

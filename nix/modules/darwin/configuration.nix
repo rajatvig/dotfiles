@@ -1,4 +1,4 @@
-{ pkgs, username, ... }:
+{ pkgs, username, uid, ... }:
 
 {
   # ============================================================================
@@ -24,11 +24,16 @@
   # Set primary user for user-specific settings (Homebrew, macOS defaults)
   system.primaryUser = username;
 
+  # nix-darwin only applies the login shell to accounts it knows about, and
+  # only accepts shells listed in /etc/shells.
+  users.knownUsers = [ username ];
   users.users.${username} = {
+    inherit uid;
     name = username;
     home = "/Users/${username}";
     shell = pkgs.fish;
   };
+  environment.shells = [ pkgs.fish ];
 
   # ============================================================================
   # Nix Configuration

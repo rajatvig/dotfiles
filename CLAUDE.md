@@ -28,7 +28,7 @@ Run `make` (or `make help`) to see all targets, including the first-time
 ```
 nix/
 ├── lib/
-│   ├── darwin.nix  # mkDarwin: nix-darwin system builder (username, identity, dotfilesDir, modules, homeModules)
+│   ├── darwin.nix  # mkDarwin: nix-darwin system builder (username, uid, identity, dotfilesDir, modules, homeModules)
 │   └── home.nix    # mkHome: standalone home-manager builder for Linux (username, identity, dotfilesDir, modules)
 ├── modules/
 │   ├── darwin/     # macOS-specific (nix-darwin, homebrew, system settings)
