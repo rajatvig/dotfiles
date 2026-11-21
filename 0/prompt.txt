@@ -1,0 +1,17 @@
+Can I now configure mise via nix? Specifically config/.config/mise/config.toml?
+
+---
+
+yes. use a mise.nix file
+
+---
+
+Can config/.editorconfig move as well?
+
+---
+
+commit and push
+
+---
+
+set the commits back to main. there are some uncommitted changes as well that you need to commit
