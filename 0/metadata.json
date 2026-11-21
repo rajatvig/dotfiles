@@ -1,0 +1,49 @@
+{
+  "cli_version": "0.13.3",
+  "checkpoint_id": "01M7XQEVH6MZ9WYQJTJC17D39X",
+  "session_id": "74385b51-ce37-4951-b687-a23f38fc5048",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-21T00:17:53.605702Z",
+  "branch": "main",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "nix/modules/darwin/homebrew.nix"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "turn_id": "b3e68df02ade",
+  "checkpoint_transcript_start": 204,
+  "transcript_lines_at_start": 204,
+  "compact_transcript_start": 22,
+  "token_usage": {
+    "input_tokens": 2,
+    "cache_creation_tokens": 782,
+    "cache_read_tokens": 105500,
+    "output_tokens": 580,
+    "api_call_count": 1
+  },
+  "session_token_usage": {
+    "input_tokens": 48,
+    "cache_creation_tokens": 79063,
+    "cache_read_tokens": 1766914,
+    "output_tokens": 11136,
+    "api_call_count": 21
+  },
+  "redaction": {
+    "replacements": 34,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 34,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 1
+  }
+}
