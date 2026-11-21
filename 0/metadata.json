@@ -1,0 +1,48 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M807B453G4ZRDEJCXPWMT48V",
+  "session_id": "80c111a0-b785-4da5-a136-0988b9dc3241",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-21T23:33:56.080359Z",
+  "branch": "main",
+  "checkpoints_count": 2,
+  "save_step_count": 2,
+  "files_touched": [
+    "nix/modules/darwin/system-defaults.nix"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "turn_id": "833013ca7d5b",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 20,
+    "cache_creation_tokens": 46205,
+    "cache_read_tokens": 592463,
+    "output_tokens": 2492,
+    "api_call_count": 9
+  },
+  "session_token_usage": {
+    "input_tokens": 20,
+    "cache_creation_tokens": 46205,
+    "cache_read_tokens": 592463,
+    "output_tokens": 2492,
+    "api_call_count": 9
+  },
+  "redaction": {
+    "replacements": 0,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 0,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 2
+  }
+}

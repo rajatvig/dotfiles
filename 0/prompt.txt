@@ -1,0 +1,9 @@
+Seems the function keys are not real and I need F1, F2 etc. I thought that was set via Nix
+
+---
+
+gst
+
+---
+
+commit and push
