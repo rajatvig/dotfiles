@@ -21,8 +21,6 @@
     ".ocamlinit".source = ../../../config/.ocamlinit;
 
     # Additional .config directories
-    ".config/kn".source = ../../../config/.config/kn;
-    ".config/op".source = ../../../config/.config/op;
     ".config/topgrade.toml".source = ../../../config/.config/topgrade.toml;
 
     # gitui - TUI for git

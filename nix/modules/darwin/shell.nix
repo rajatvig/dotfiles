@@ -50,12 +50,6 @@
   # These are kept as source files for simplicity
 
   home.file = {
-    # Alacritty - GPU-accelerated terminal emulator
-    ".config/alacritty".source = ../../../config/.config/alacritty;
-
-    # WezTerm - GPU-accelerated terminal with advanced features
-    ".wezterm.lua".source = ../../../config/.wezterm.lua;
-
     # Ghostty - Native macOS terminal
     ".config/ghostty".source = ../../../config/.config/ghostty;
 

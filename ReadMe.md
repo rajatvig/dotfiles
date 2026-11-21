@@ -142,7 +142,7 @@ make nix/update && make nix/linux/switch   # Linux
 ## Configuration Highlights
 
 - **Shell**: Fish with custom functions and completions
-- **Terminal**: Alacritty, WezTerm, Ghostty with Starship prompt
+- **Terminal**: Ghostty with Starship prompt
 - **Editors**: Neovim (NvChad), Emacs (Doom), Helix
 - **Languages**: Nix (nixd, nil), Python (uv), Rust, Go
 - **Cloud**: Google Cloud SDK with components, kubectl, k9s, Docker (Colima)

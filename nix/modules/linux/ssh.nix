@@ -14,12 +14,10 @@
   # Terminfo source files for terminal emulators
   home.file = {
     ".terminfo/xterm-ghostty.terminfo".source = ../../../config/terminfo/xterm-ghostty.terminfo;
-    ".terminfo/wezterm.terminfo".source = ../../../config/terminfo/wezterm.terminfo;
   };
 
   # Compile terminfo on activation so TERM works when SSH'ing in
   home.activation.compileTerminfo = ''
     ${pkgs.ncurses}/bin/tic -x -o ~/.terminfo ~/.terminfo/xterm-ghostty.terminfo
-    ${pkgs.ncurses}/bin/tic -x -o ~/.terminfo ~/.terminfo/wezterm.terminfo
   '';
 }
