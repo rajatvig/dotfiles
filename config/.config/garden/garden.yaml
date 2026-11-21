@@ -363,8 +363,16 @@ trees:
     url: "git@github.com:rajatvig/langchain-demo.git"
   substrate/agent-substrate:
     url: "https://github.com/agent-substrate/substrate"
+  substrate/ax:
+    url: "git@github.com:google/ax.git"
+  substrate/env:
+    url: "git@github.com:agent-substrate/env.git"
+  substrate/kagent:
+    url: "git@github.com:kagent-dev/kagent.git"
   substrate/kagent-substrate:
     url: "https://github.com/kagent-dev/substrate"
+  substrate/studio:
+    url: "https://github.com/agentexecutor/studio.git"
   substrate/substrate-book-src:
     url: "git@github.com:solo-io/substrate-book-src.git"
   substrate/substrate-gke:
