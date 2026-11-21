@@ -14,6 +14,13 @@
 ;;      Alternatively, press 'gd' (or 'C-c c d') on a module to browse its
 ;;      directory (for easy access to its source code).
 
+;; The libgccjit bundled with Emacs.app predates macOS 26+ version numbering: it
+;; derives the deployment target from the Darwin kernel version (27 -> "18.0"),
+;; which clang rejects, breaking every native compilation. Pin it to the target
+;; Emacs.app itself is built for.
+(when (eq system-type 'darwin)
+  (setq native-comp-driver-options '("-mmacosx-version-min=11.0")))
+
 (doom! :input
   ;;bidi              ; (tfel ot) thgir etirw uoy gnipleh
   ;;chinese
