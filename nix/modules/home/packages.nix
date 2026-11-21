@@ -143,7 +143,6 @@
     cmake # Cross-platform build system
     mage # Go task runner
     maven # Java build tool
-    mise # Development tool version manager
     ninja # Small build system
     pkg-config # Package configuration tool
 

@@ -40,6 +40,9 @@ in
     }
   ];
 
+  # Runtimes every work project expects, merged into ~/.config/mise/config.toml
+  programs.mise.globalConfig.tools.node = "lts";
+
   # Work SSH key (programs.ssh itself is enabled by the upstream Linux modules)
   programs.ssh.settings."*".IdentityFile = "~/.ssh/id_work";
 

@@ -15,7 +15,7 @@ flake.nix                   # mkDarwin / mkHome calls with the work identity
 Makefile                    # switch/build/check targets; builds from a local upstream checkout
 nix/
 ├── work.nix                # home-manager (both platforms): Go private modules, GKE prompt
-│                           #   aliases, aspell words, ghr repo, ssh key, fish functions, work.yaml
+│                           #   aliases, aspell words, ghr repo, mise tools, ssh key, fish functions, work.yaml
 ├── homebrew.nix            # nix-darwin (macOS): company tap and brews
 └── workstation.nix         # home-manager (Linux): runtime dir and ssh-agent without systemd
 config/
@@ -83,6 +83,7 @@ Upstream leaves these open for a downstream module; `nix/work.nix` uses all of t
 - `programs.starship.settings.kubernetes.contexts` — context aliases
 - `programs.aspell.words` — extra personal dictionary entries
 - `programs.ghr.repos` — extra repositories on the ghr dashboard
+- `programs.mise.globalConfig` — extra global mise tools or settings
 - `programs.ssh.settings` — the work identity file
 - `home.file` entries under `~/.config/fish/functions/` (upstream links the
   directory file by file)

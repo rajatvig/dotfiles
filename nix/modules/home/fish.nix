@@ -18,9 +18,6 @@
 
       # GPG configuration for signing
       set -gx GPG_TTY (tty)
-
-      # Initialize mise (development tool manager)
-      mise activate fish | source
     '';
 
     # ============================================================================

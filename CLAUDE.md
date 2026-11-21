@@ -48,9 +48,10 @@ config/             # Source dotfiles (symlinked by home-manager)
   this repository, used for the Doom config symlink, git `safe.directory`, and the ghr dashboard) reach every
   module as special args. Never hardcode an email, username, home path, or key id in a module.
 - Extension points a downstream module can use without overriding files: `homebrew.{taps,brews,casks}`,
-  `programs.aspell.words`, `programs.ghr.repos`, `programs.starship.settings.kubernetes.contexts`, per-file
-  entries under `~/.config/fish/functions/` (the base directory is linked with `recursive = true`), and
-  `~/.config/garden/work.yaml`, which the root Garden manifest includes when present.
+  `programs.aspell.words`, `programs.ghr.repos`, `programs.mise.globalConfig`,
+  `programs.starship.settings.kubernetes.contexts`, per-file entries under `~/.config/fish/functions/` (the
+  base directory is linked with `recursive = true`), and `~/.config/garden/work.yaml`, which the root Garden
+  manifest includes when present.
 - Anything tied to one employer or one machine belongs in the downstream flake, not here.
 - `examples/` is the reference downstream flake. When a builder signature or an extension point
   changes, update it too; CI evaluates both of its configurations.

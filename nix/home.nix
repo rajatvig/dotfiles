@@ -11,7 +11,9 @@
     ./modules/home/fish.nix
     ./modules/home/starship.nix
     ./modules/home/tools.nix
+    ./modules/home/mise.nix
     ./modules/home/editors.nix
+    ./modules/home/editorconfig.nix
     ./modules/home/git.nix
     ./modules/home/gh.nix
     ./modules/home/go.nix

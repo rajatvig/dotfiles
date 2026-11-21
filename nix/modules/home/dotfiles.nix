@@ -14,7 +14,6 @@
       "${dotfilesDir}/config/.config/doom";
 
     # Development tool configs
-    ".editorconfig".source = ../../../config/.editorconfig;
     ".pypirc".source = ../../../config/.pypirc;
 
     # Language-specific configs
@@ -25,8 +24,5 @@
 
     # gitui - TUI for git
     ".config/gitui".source = ../../../config/.config/gitui;
-
-    # mise - development tool version manager (keep as-is)
-    ".config/mise".source = ../../../config/.config/mise;
   };
 }

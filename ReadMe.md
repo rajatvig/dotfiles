@@ -86,7 +86,9 @@ dotfiles/
 │           ├── packages.nix      # All Nix packages
 │           ├── fish.nix          # Fish shell configuration
 │           ├── tools.nix         # CLI tools (bat, fzf, direnv, uv, etc.)
+│           ├── mise.nix          # mise settings and shell activation
 │           ├── editors.nix       # Editor configurations
+│           ├── editorconfig.nix  # ~/.editorconfig fallback settings
 │           ├── git.nix           # Git configuration
 │           ├── gh.nix            # GitHub CLI configuration
 │           ├── gcloud.nix        # Google Cloud SDK
