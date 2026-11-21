@@ -1,0 +1,59 @@
+{
+  "cli_version": "0.13.3",
+  "checkpoint_id": "01M800H516FEV8B9BDARHMB4B5",
+  "session_id": "8e71e5e0-c133-4ff8-b0bc-4729b37a0b9c",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-21T21:34:53.044996Z",
+  "branch": "refactor/mise-editorconfig-nix",
+  "checkpoints_count": 3,
+  "save_step_count": 3,
+  "files_touched": [
+    "CLAUDE.md",
+    "ReadMe.md",
+    "config/.config/mise/config.toml",
+    "config/.editorconfig",
+    "examples/README.md",
+    "examples/nix/work.nix",
+    "nix/home.nix",
+    "nix/modules/home/dotfiles.nix",
+    "nix/modules/home/editorconfig.nix",
+    "nix/modules/home/fish.nix",
+    "nix/modules/home/mise.nix",
+    "nix/modules/home/packages.nix"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "turn_id": "e2a7c3fcd3df",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 36,
+    "cache_creation_tokens": 58519,
+    "cache_read_tokens": 1214496,
+    "output_tokens": 11016,
+    "api_call_count": 16
+  },
+  "session_token_usage": {
+    "input_tokens": 36,
+    "cache_creation_tokens": 58519,
+    "cache_read_tokens": 1214496,
+    "output_tokens": 11016,
+    "api_call_count": 16
+  },
+  "redaction": {
+    "replacements": 14,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 14,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 3
+  }
+}

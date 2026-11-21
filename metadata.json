@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.13.3",
+  "checkpoint_id": "01M800H516FEV8B9BDARHMB4B5",
+  "strategy": "manual-commit",
+  "branch": "refactor/mise-editorconfig-nix",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "CLAUDE.md",
+    "ReadMe.md",
+    "config/.config/mise/config.toml",
+    "config/.editorconfig",
+    "examples/README.md",
+    "examples/nix/work.nix",
+    "nix/home.nix",
+    "nix/modules/home/dotfiles.nix",
+    "nix/modules/home/editorconfig.nix",
+    "nix/modules/home/fish.nix",
+    "nix/modules/home/mise.nix",
+    "nix/modules/home/packages.nix"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 36,
+    "cache_creation_tokens": 58519,
+    "cache_read_tokens": 1214496,
+    "output_tokens": 11016,
+    "api_call_count": 16
+  },
+  "redaction": {
+    "replacements": 14,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 14,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
