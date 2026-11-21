@@ -1,0 +1,5 @@
+Can you inspect my macOS settings like hot corners, dock settings, and other misc UI settings so those are preserved?
+
+---
+
+push these changes
