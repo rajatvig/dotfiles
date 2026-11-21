@@ -21,8 +21,5 @@
 
     # Additional .config directories
     ".config/topgrade.toml".source = ../../../config/.config/topgrade.toml;
-
-    # gitui - TUI for git
-    ".config/gitui".source = ../../../config/.config/gitui;
   };
 }
