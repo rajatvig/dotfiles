@@ -213,6 +213,10 @@
     # Battery menu bar - show percentage (run as user)
     sudo -u ${username} defaults write com.apple.menuextra.battery ShowPercent -string "YES" 2>/dev/null || true
 
+    # Push the written defaults into the running session; without this, settings read by the
+    # HID system (com.apple.keyboard.fnState, key repeat) only take effect after a logout
+    sudo -u ${username} /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true
+
     echo "Custom macOS settings applied"
   '';
 }
