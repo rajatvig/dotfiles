@@ -74,8 +74,6 @@ trees:
     url: "git@github.com:ziglang/zig.git"
   development/languages/zig-clap:
     url: "git@github.com:Hejsil/zig-clap.git"
-  development/languages/zig-exercises:
-    url: "git@codeberg.org:ziglings/exercises.git"
   development/languages/zig-libxev:
     url: "git@github.com:mitchellh/libxev.git"
   development/languages/zig-zml:
@@ -100,8 +98,6 @@ trees:
     url: "git@github.com:mrtazz/snyder.git"
   development/tools/ohmyzsh:
     url: "git@github.com:ohmyzsh/ohmyzsh.git"
-  development/tools/scripts:
-    url: "git@github.com:rajatvig/scripts.git"
   development/tutorials/chef-ha-migration:
     url: "git@github.com:jeremymv2/chef-ha-migration.git"
   development/tutorials/chef-ingredient:
@@ -122,8 +118,6 @@ trees:
     url: "git@github.com:kelseyhightower/kubernetes-the-hard-way.git"
   development/tutorials/loadmgt-workshop:
     url: "git@github.com:lauralifts/loadmgt-workshop.git"
-  kubernetes/infra/cp-helm-charts:
-    url: "git@github.com:confluentinc/cp-helm-charts.git"
   kubernetes/infra/flagger:
     remotes:
       upstream: "git@github.com:fluxcd/flagger.git"
@@ -180,8 +174,6 @@ trees:
     url: "git@github.com:patrickpaul-tereina/docker-mac-net-connect.git"
   kubernetes/tools/keda:
     url: "git@github.com:kedacore/keda.git"
-  kubernetes/tools/kube-downscaler:
-    url: "git@codeberg.org:hjacobs/kube-downscaler.git"
   kubernetes/tools/kube-psp-advisor:
     url: "git@github.com:sysdiglabs/kube-psp-advisor.git"
   kubernetes/tools/kube-state-metrics:
@@ -244,8 +236,6 @@ trees:
     url: "git@github.com:cortexproject/cortex-jsonnet.git"
   observability/cortex/cortex-ops:
     url: "git@github.com:cloudworkz/cortex-ops.git"
-  observability/grafana/grafana-dashboards:
-    url: "git@gitlab.com:gitlab-org/grafana-dashboards.git"
   observability/grafana/kubernetes-grafana:
     remotes:
       remote: "git@github.com:brancz/kubernetes-grafana.git"
@@ -311,12 +301,6 @@ trees:
     url: "entire://aws-eu-central-1.entire.io/et/rajatvig/scratchpad"
   reading/DSA:
     url: "git@github.com:goldcoders/DSA.git"
-  reading/ebooks:
-    url: "git@github.com:qqqil/ebooks.git"
-  reading/ebooks_4:
-    url: "git@github.com:cmupitts/ebooks_4.git"
-  reading/Free-Algorithms-Books:
-    url: "git@github.com:GauravWalia19/Free-Algorithms-Books.git"
   reading/go-books:
     url: "git@github.com:sdcuike/go-books.git"
   reading/GoLangBooks:
