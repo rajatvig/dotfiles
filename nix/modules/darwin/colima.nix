@@ -1,5 +1,9 @@
 { pkgs, lib, ... }:
 
+let
+  cpu = 8;
+  memory = 32;
+in
 {
   # ============================================================================
   # Colima — Docker daemon in a Linux VM (Docker Desktop replacement)
@@ -15,11 +19,9 @@
   #   colima status
   #   colima stop
   #
-  # Colima's own defaults are 2 CPUs / 2 GiB RAM / 100 GiB disk. To size the VM
-  # for this machine, pass the flags once — `--save-config` (default true)
-  # persists them to ~/.colima/default/colima.yaml for later starts:
-  #
-  #   colima start --cpu 6 --memory 16
+  # Colima's own defaults are 2 CPUs / 2 GiB RAM / 100 GiB disk. The sizeColimaVm
+  # activation below sets cpu and memory in ~/.colima/default/colima.yaml; they
+  # take effect on the next `colima start`.
   #
   # That file is deliberately NOT managed by home-manager: colima rewrites it on
   # every start, so a read-only store symlink would make `colima start` fail.
@@ -32,15 +34,15 @@
     docker-credential-helpers # docker-credential-osxkeychain
   ];
 
-  # `docker compose` / `docker buildx` (subcommand form) are resolved through
-  # ~/.docker/cli-plugins. Nix ships each plugin under its own package's libexec,
-  # so link them into the directory the CLI actually searches.
-  home.file = {
-    ".docker/cli-plugins/docker-compose".source =
-      "${pkgs.docker-compose}/libexec/docker/cli-plugins/docker-compose";
-    ".docker/cli-plugins/docker-buildx".source =
-      "${pkgs.docker-buildx}/libexec/docker/cli-plugins/docker-buildx";
-  };
+  home.activation.sizeColimaVm = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    cfg="$HOME/.colima/default/colima.yaml"
+    if [ -f "$cfg" ]; then
+      run ${pkgs.gnused}/bin/sed -i -E \
+        -e 's/^cpu:.*/cpu: ${toString cpu}/' \
+        -e 's/^memory:.*/memory: ${toString memory}/' \
+        "$cfg"
+    fi
+  '';
 
   # Docker Desktop wrote `"credsStore": "desktop"` into ~/.docker/config.json,
   # which breaks `docker login` once the app is gone. Point it at the macOS
