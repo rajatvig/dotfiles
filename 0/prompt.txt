@@ -1,0 +1,52 @@
+Debug why my eamcs setup is not instantiating doom properly
+
+---
+
+is that stuck?
+
+---
+
+<pasted_content id="ebd7">
+⛔ Warning (initialization): An error occurred while booting Doom Emacs:
+
+Error in a Doom module: ../../../../development/development/editors/doomemacs/sources/doom+/modules/editor/evil/config.el, (native-compiler-error Compiling /Users/rvig/.config/emacs/.local/cache/eln/31_1-032f33bc/subr--trampoline-73656c6563742d77696e646f77_select_window_0.eln...
+clang: error: invalid version number in '-mmacosx-version-min=18.0'
+libgccjit.so: error: error invoking gcc driver
+
+debug-early-backtrace...done
+Internal native compiler error: "failed to compile", "/Users/rvig/.config/emacs/.local/cache/eln/31_1-032f33bc/subr--trampoline-73656c6563742d77696e646f77_select_window_0.eln", "error invoking gcc driver"
+
+Error: native-ice ("failed to compile" "/Users/rvig/.config/emacs/.local/cache/eln/31_1-032f33bc/subr--trampoline-73656c6563742d77696e646f77_select_window_0.eln" "error invoking gcc driver")
+  comp--compile-ctxt-to-file0("/Users/rvig/.config/emacs/.local/cache/eln/31_1-032f33bc/subr--trampoline-73656c6563742d77696e646f77_select_window_0.eln")
+  comp--compile-ctxt-to-file("/Users/rvig/.config/emacs/.local/cache/eln/31_1-032f33bc/subr--trampoline-73656c6563742d77696e646f77_select_window_0.eln")
+  comp--final1()
+  load-with-code-conversion("/private/var/folders/8y/msk4v5md397d3vjgg45phf300000gn/T/REDACTED.el" "/private/var/folders/8y/msk4v5md397d3vjgg45phf300000gn/T/REDACTED.el" nil t)
+  command-line-1(("-l" "/var/folders/8y/msk4v5md397d3vjgg45phf300000gn/T/REDACTED.el"))
+  command-line()
+  normal-top-level()
+ (lambda (arg54 &optional arg55) (let ((f #'select-window)) (funcall f arg54 arg55))))
+
+To ensure normal operation, you should investigate and remove the
+cause of the error in your Doom config files. Start Emacs with
+the ‘--debug-init’ option to view a complete error backtrace.
+⛔ Error (doom-after-init-hook): Error running hook "doom-modeline-mode" because: (native-compiler-error Compiling /Users/rvig/.config/emacs/.local/cache/eln/31_1-032f33bc/subr--trampoline-72656e616d652d627566666572_rename_buffer_0.eln...
+clang: error: invalid version number in '-mmacosx-version-min=18.0'
+libgccjit.so: error: error invoking gcc driver
+
+debug-early-backtrace...done
+Internal native compiler error: "failed to compile", "/Users/rvig/.config/emacs/.local/cache/eln/31_1-032f33bc/subr--trampoline-72656e616d652d627566666572_rename_buffer_0.eln", "error invoking gcc driver"
+
+Error: native-ice ("failed to compile" "/Users/rvig/.config/emacs/.local/cache/eln/31_1-032f33bc/subr--trampoline-72656e616d652d627566666572_rename_buffer_0.eln" "error invoking gcc driver")
+  comp--compile-ctxt-to-file0("/Users/rvig/.config/emacs/.local/cache/eln/31_1-032f33bc/subr--trampoline-72656e616d652d627566666572_rename_buffer_0.eln")
+  comp--compile-ctxt-to-file("/Users/rvig/.config/emacs/.local/cache/eln/31_1-032f33bc/subr--trampoline-72656e616d652d627566666572_rename_buffer_0.eln")
+  comp--final1()
+  load-with-code-conversion("/private/var/folders/8y/msk4v5md397d3vjgg45phf300000gn/T/emacs-int-comp-subr--trampoline-72656e616d652d627566666572_rename_buffer_0-eOOp8e.el" "/private/var/folders/8y/msk4v5md397d3vjgg45phf300000gn/T/emacs-int-comp-subr--trampoline-72656e616d652d627566666572_rename_buffer_0-eOOp8e.el" nil t)
+  command-line-1(("-l" "/var/folders/8y/msk4v5md397d3vjgg45phf300000gn/T/emacs-int-comp-subr--trampoline-72656e616d652d627566666572_rename_buffer_0-eOOp8e.el"))
+  command-line()
+  normal-top-level()
+ (lambda (arg56 &optional arg57) (let ((f #'rename-buffer)) (funcall f arg56 arg57))))
+</pasted_content id="ebd7">
+
+---
+
+commit the changes. there is one more I made
