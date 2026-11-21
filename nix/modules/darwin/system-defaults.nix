@@ -18,6 +18,51 @@
       show-recents = false;
       showhidden = true;
       tilesize = 48;
+      magnification = true;
+      showAppExposeGestureEnabled = true;
+
+      persistent-apps = [
+        "/Applications/Dia.app"
+        "/Applications/Zed.app"
+      ];
+      persistent-others = [
+        {
+          folder = {
+            path = "/Applications";
+            arrangement = "name";
+            displayas = "folder";
+            showas = "automatic";
+          };
+        }
+        {
+          folder = {
+            path = "/Users/${username}/Downloads";
+            arrangement = "name";
+            displayas = "folder";
+            showas = "automatic";
+          };
+        }
+      ];
+
+      # Hot corners
+      wvous-tl-corner = 3; # Application Windows
+      wvous-tr-corner = 5; # Start Screen Saver
+      wvous-bl-corner = 13; # Lock Screen
+      wvous-br-corner = 4; # Desktop
+    };
+
+    # ==========================================================================
+    # Window Manager (Stage Manager, desktop, tiling)
+    # ==========================================================================
+
+    WindowManager = {
+      GloballyEnabled = false; # Stage Manager off
+      AutoHide = false;
+      AppWindowGroupingBehavior = true; # Show an app's windows all at once
+      HideDesktop = true; # Hide desktop items in Stage Manager
+      StandardHideWidgets = false;
+      StageManagerHideWidgets = false;
+      EnableTiledWindowMargins = false;
     };
 
     # ==========================================================================
@@ -31,7 +76,13 @@
       ShowStatusBar = true;
       QuitMenuItem = true;
       ShowExternalHardDrivesOnDesktop = true;
+      ShowHardDrivesOnDesktop = false;
+      ShowMountedServersOnDesktop = true;
+      ShowRemovableMediaOnDesktop = true;
       FXPreferredViewStyle = "clmv"; # Column view
+      FXRemoveOldTrashItems = true; # Empty trash items after 30 days
+      NewWindowTarget = "Home";
+      _FXShowPosixPathInTitle = true;
     };
 
     # ==========================================================================
@@ -46,11 +97,21 @@
       InitialKeyRepeat = 15;
       KeyRepeat = 2;
       AppleKeyboardUIMode = 3; # Full keyboard access for all controls
+      ApplePressAndHoldEnabled = false; # Key repeat instead of the accent menu
+      "com.apple.keyboard.fnState" = true; # F1, F2, ... act as standard function keys
+      NSAutomaticCapitalizationEnabled = true;
+      NSAutomaticPeriodSubstitutionEnabled = true;
 
       # Trackpad & Mouse
       "com.apple.mouse.tapBehavior" = 1; # Tap to click
+      "com.apple.trackpad.enableSecondaryClick" = true;
+      "com.apple.trackpad.forceClick" = true;
+      "com.apple.trackpad.scaling" = 1.0; # Tracking speed
+      "com.apple.springing.enabled" = true; # Spring-loaded folders
+      "com.apple.springing.delay" = 0.5;
 
       # UI Elements
+      AppleInterfaceStyleSwitchesAutomatically = true; # Auto light/dark
       NSTableViewDefaultSizeMode = 1; # Sidebar icon size (small)
       AppleShowScrollBars = "WhenScrolling";
       AppleTemperatureUnit = "Celsius";
@@ -62,7 +123,32 @@
 
     trackpad = {
       Clicking = true; # Tap to click
+      TrackpadRightClick = true; # Two-finger secondary click
+      Dragging = false;
+      DragLock = false;
+      TrackpadThreeFingerDrag = false;
+      FirstClickThreshold = 1; # Medium click pressure
+      SecondClickThreshold = 1; # Medium force-click pressure
+      ActuateDetents = true; # Haptic feedback
+      ForceSuppressed = false; # Force click enabled
+      TrackpadMomentumScroll = true;
+      TrackpadPinch = true;
+      TrackpadRotate = true;
+      TrackpadTwoFingerDoubleTapGesture = true; # Smart zoom
+      TrackpadTwoFingerFromRightEdgeSwipeGesture = 3; # Notification Center
+      TrackpadThreeFingerTapGesture = 0; # Look up via force click, not tap
+      TrackpadThreeFingerHorizSwipeGesture = 2; # Swipe between full-screen apps
+      TrackpadThreeFingerVertSwipeGesture = 2; # Mission Control / App Exposé
+      TrackpadFourFingerHorizSwipeGesture = 2;
+      TrackpadFourFingerVertSwipeGesture = 2;
+      TrackpadFourFingerPinchGesture = 2; # Launchpad / Show Desktop
     };
+
+    # ==========================================================================
+    # Keyboard
+    # ==========================================================================
+
+    hitoolbox.AppleFnUsageType = "Show Emoji & Symbols";
 
     # ==========================================================================
     # Screen Capture Settings
@@ -71,6 +157,7 @@
     screencapture = {
       location = "~/Desktop";
       type = "png";
+      show-thumbnail = true;
     };
 
     # ==========================================================================
@@ -79,6 +166,8 @@
 
     menuExtraClock = {
       ShowDate = 1; # Show date in menu bar
+      ShowDayOfWeek = true;
+      ShowAMPM = true;
     };
   };
 
@@ -102,7 +191,11 @@
 
     # Finder settings not supported declaratively (run as user)
     sudo -u ${username} defaults write com.apple.finder QLEnableTextSelection -bool true 2>/dev/null || true
-    sudo -u ${username} defaults write com.apple.finder _FXShowPosixPathInTitle -bool true 2>/dev/null || true
+    sudo -u ${username} defaults write com.apple.finder WarnOnEmptyTrash -bool false 2>/dev/null || true
+
+    # Free Cmd+Space for Raycast: disable the "Show Spotlight search" shortcut (run as user)
+    sudo -u ${username} defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
+      '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>' 2>/dev/null || true
 
     # Avoid creating .DS_Store files on network volumes (run as user)
     sudo -u ${username} defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true 2>/dev/null || true
