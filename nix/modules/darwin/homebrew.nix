@@ -43,8 +43,8 @@
       # ========================================================================
       "thebrowsercompany-dia"
       "brave-browser"
+      "firefox"
       "google-chrome"
-      "google-chrome@beta"
 
       # ========================================================================
       # Terminal Emulators
