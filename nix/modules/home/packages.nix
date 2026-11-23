@@ -227,6 +227,10 @@
     imagemagick # Image manipulation tools
     pandoc # Universal document converter
     poppler-utils # PDF CLI tools (pdftotext, pdftoppm, pdfinfo, pdfunite)
+    (texlive.withPackages (ps: [
+      ps.scheme-small
+      ps.latexmk
+    ])) # TeX Live (small scheme) with latexmk
 
     # ============================================================================
     # Learning
