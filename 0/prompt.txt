@@ -1,0 +1,9 @@
+Does nix have latexmk? Or do I need a brew package?
+
+---
+
+get texlive
+
+---
+
+Commit the changes. I am running the switch.
