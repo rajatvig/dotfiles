@@ -58,6 +58,7 @@
       "zed"
       "emacs-app"
       "rustrover"
+      "goland"
 
       # ========================================================================
       # Development - Utilities
