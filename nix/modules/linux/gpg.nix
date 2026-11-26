@@ -7,7 +7,7 @@
 
   home.packages = with pkgs; [
     pinentry-curses
-    keybase # CLI — root of trust for GPG keys and the KBFS secret store
+    keybase # CLI — holds the GPG signing key
   ];
 
   # GPG configuration files

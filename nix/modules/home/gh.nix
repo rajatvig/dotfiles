@@ -33,7 +33,8 @@
       version = "1";
     };
 
-    # hosts.yml (with the OAuth token) is NOT managed by Nix — it's copied from
-    # KBFS manually during bootstrap (see BOOTSTRAP.md). Do not set hosts here.
+    # hosts.yml is NOT managed by Nix — `gh auth login` writes it during bootstrap
+    # (see BOOTSTRAP.md) and keeps the OAuth token in the OS keychain. Do not set
+    # hosts here.
   };
 }

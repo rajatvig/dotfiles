@@ -1,16 +1,16 @@
 # Bootstrap
 
 Steps to bring up a fresh machine — a new **macOS** Mac or a **Linux** host.
-Keybase is the root of trust: once you're logged in, it seeds the `gh` token
-(from KBFS) and the GPG signing key (imported by the `gpg.nix` activation during
-`make … switch`).
+Two credentials are needed: a `gh` token, obtained with `gh auth login` and kept
+in the OS keychain, and the GPG signing key, which lives in Keybase and is
+imported by the `gpg.nix` activation during `make … switch`.
 
 Downstream layers (work machines) carry their own bootstrap notes; the steps
 below cover this repository on its own.
 
 ## Prerequisites
 
-Keybase installed and logged in — everything below reads secrets from it:
+Keybase installed and logged in — the GPG signing key is imported from it:
 
 ```bash
 keybase login
@@ -25,25 +25,26 @@ xcode-select --install || true
 brew install gh
 ```
 
+> On Linux, install `gh` from the distribution's packages instead. Either way this
+> copy is only needed until the first switch, which installs `gh` from Nix.
+
 ## 2. Generate an SSH key
 
 ```bash
 ssh-keygen -o -a 100 -t ed25519 -f ~/.ssh/id_ed25519 -C rajat.vig@gmail.com -N ''
 ```
 
-## 3. Configure `gh` with the personal token
-
-Pull the personal `hosts.yml` from KBFS so `gh` can register the new key:
+## 3. Log in to GitHub
 
 ```bash
-mkdir -p ~/.config/gh
-rm -f ~/.config/gh/*.yml
-cp /keybase/private/rajatvig/dotfiles/gh/personal/*.yml ~/.config/gh/hosts.yml
+gh auth login --hostname github.com --git-protocol ssh --scopes admin:public_key --web
+gh auth status   # macOS: the token should be reported as (keyring)
 ```
 
-> **Do not run `gh auth login`** — it moves the token into the OS keychain and strips
-> `oauth_token` from `hosts.yml`, breaking the KBFS-backed setup. `gh auth status`
-> should report the token coming from `…/hosts.yml`, not `(keyring)`.
+The token is stored in the OS keychain (the macOS Keychain, or the Secret Service
+keyring on Linux); `~/.config/gh/hosts.yml` only records the account name. On a
+Linux host with no keyring, `gh` falls back to writing the token into `hosts.yml`.
+The `admin:public_key` scope is what lets the next step upload the SSH key.
 
 ## 4. Register the public key with GitHub
 

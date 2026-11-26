@@ -11,16 +11,17 @@ settings live in small downstream flakes that consume `lib.mkDarwin` and
 ## Prerequisites
 
 - [Nix](https://nixos.org/download.html) with flakes enabled
-- [Keybase](https://keybase.io/), logged in — the root of trust: the GPG signing
-  key is imported from Keybase, and the `gh` token (`hosts.yml`) is copied from KBFS
+- [Keybase](https://keybase.io/), logged in — the GPG signing key is imported from it
+- [GitHub CLI](https://cli.github.com/), logged in with `gh auth login` — the token
+  is kept in the OS keychain
 - **macOS**: Xcode Command Line Tools and [nix-darwin](https://github.com/LnL7/nix-darwin)
 - **Linux**: [home-manager](https://github.com/nix-community/home-manager)
 
 ## Quick Start
 
 > Fresh machine (no GPG key / no SSH key / no `gh` auth yet)? Start with
-> [BOOTSTRAP.md](BOOTSTRAP.md) — Keybase is the root of trust and seeds the SSH key,
-> `gh` token, and GPG signing key.
+> [BOOTSTRAP.md](BOOTSTRAP.md) — it generates the SSH key, logs `gh` in, and imports
+> the GPG signing key from Keybase.
 
 **macOS:**
 
@@ -156,7 +157,7 @@ make nix/update && make nix/linux/switch   # Linux
 - [nix-darwin](https://github.com/LnL7/nix-darwin) - macOS system configuration
 - [home-manager](https://github.com/nix-community/home-manager) - User environment management
 - [Homebrew](https://brew.sh/) - GUI applications (managed via nix-darwin)
-- [Keybase](https://keybase.io/) - Root of trust: KBFS secret store + GPG keys
+- [Keybase](https://keybase.io/) - Holds the GPG signing key
 - [Garden](https://gitlab.com/garden-rs/garden) - Repository management
 
 ## License

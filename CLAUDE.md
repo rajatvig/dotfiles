@@ -63,7 +63,7 @@ config/             # Source dotfiles (symlinked by home-manager)
 - **Platform-specific modules**: Keep macOS/Linux differences isolated in `modules/darwin/` and `modules/linux/`
 - **Shared configs**: Cross-platform packages and settings go in `modules/home/`
 - **Source files**: Dotfiles in `config/` are symlinked via `home.file` declarations
-- **Never commit**: Private keys or secrets (store them in KBFS — see Secrets Management), or generated files
+- **Never commit**: Private keys or secrets (see Secrets Management), or generated files
 
 ### Configuration Patterns
 
@@ -72,38 +72,33 @@ config/             # Source dotfiles (symlinked by home-manager)
 - **Platform detection**: Use separate module files rather than conditional logic
 - **Activation scripts**: Use `home.activation.*` for permission fixes or compilation steps
 
-### Secrets Management (KBFS, no sops)
+### Secrets Management (keychain + Keybase, no sops)
 
-Keybase is the secret store. There is **no sops** — KBFS gives encrypted-at-rest,
-synced storage, reachable after `keybase login` via the keybase service
-(`keybase fs`, no FUSE mount needed). The `gh` hosts files live under
-`/keybase/private/rajatvig/dotfiles/gh/` (one directory per identity, each a
-`hosts.yml` holding the `oauth_token`).
+There is **no sops**, and nothing in the git repo holds secrets. Two stores are used:
 
-These are **copied manually** during bootstrap (`cp …/gh/<identity>/*.yml
-~/.config/gh/hosts.yml`) — see `BOOTSTRAP.md`. Nix does **not** manage `hosts.yml`:
-`gh.nix` only writes the static `config.yml` and explicitly leaves `hosts.yml` alone.
-Update a token by editing the KBFS file directly (`keybase fs write …`); nothing in
-the git repo holds secrets.
+- **`gh` token — OS keychain.** `gh auth login` runs once during bootstrap and stores
+  the token in the macOS Keychain (or the Secret Service keyring on Linux; a host
+  with no keyring falls back to plaintext in `hosts.yml`). `gh auth status` should
+  report `(keyring)` on macOS. `~/.config/gh/hosts.yml` then holds only the account
+  name and is **not** managed by Nix: `gh.nix` writes the static `config.yml` and
+  leaves `hosts.yml` alone. Rotate a token with `gh auth refresh` or by logging in
+  again.
+- **GPG signing key — Keybase.** See GPG Configuration below.
 
-> **Do not run `gh auth login` on macOS.** It moves the token into the Keychain and
-> strips `oauth_token` from `hosts.yml`. Keep the token _in_ the file so it stays in
-> sync with the KBFS copy. `gh auth status` should read `… (… /hosts.yml)`, not
-> `(keyring)`. If it ever shows `(keyring)`, run
-> `gh auth logout --hostname github.com` and re-copy `hosts.yml` from KBFS.
+### Fresh-machine bootstrap
 
-### Fresh-machine bootstrap (Keybase-centric)
-
-1. `keybase login` — establishes the single root of trust.
-2. Copy `gh` `hosts.yml` from KBFS, then `make nix/darwin/switch` (macOS) /
-   `make nix/linux/switch` (Linux) — the GPG signing key is imported from
-   Keybase by the `gpg.nix` activation. Full step-by-step: see `BOOTSTRAP.md`.
+1. `keybase login` — needed for the GPG signing key.
+2. Install `gh` (`brew install gh` on macOS) and run `gh auth login`, which is enough
+   to register the SSH key and clone this repository.
+3. `make nix/darwin/switch` (macOS) / `make nix/linux/switch` (Linux) — the GPG
+   signing key is imported from Keybase by the `gpg.nix` activation. Full
+   step-by-step: see `BOOTSTRAP.md`.
 
 ## Important Details
 
 ### GPG Configuration
 
-- **Keybase is the root of trust**: the GPG secret key lives in Keybase. The
+- **Keybase holds the key**: the GPG secret key lives in Keybase. The
   `importGpgFromKeybase` activation in both `modules/*/gpg.nix` imports it into
   `~/.gnupg` for **git commit signing**. Best-effort and idempotent: it runs only
   when the key is missing and Keybase is logged in, and never fails the switch.
@@ -128,7 +123,7 @@ the git repo holds secrets.
 - **XDG locations**: Git config at `~/.config/git/` (not `~/.gitconfig`)
 - **Global ignores**: Managed via `programs.git.ignores` in `modules/home/git.nix`
 - **Commit signing**: Enabled with the identity's GPG key
-- **OAuth tokens**: `gh` hosts.yml is copied manually from KBFS (see Secrets Management)
+- **OAuth tokens**: the `gh` token lives in the OS keychain via `gh auth login` (see Secrets Management)
 
 ### Garden
 
