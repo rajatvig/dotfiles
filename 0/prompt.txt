@@ -1,0 +1,29 @@
+I have a NixOS in OrbStack. Can I configure it using this repository?
+
+---
+
+Technically speaking, the root Makefile cannot be used here so we might want to drop and instead create a new machines folder, with orb being the first one and allow it to bootstrap the flakes and other setup.
+
+---
+
+why does OrbStack get Etsy CAs?
+
+---
+
+The root Makefile is not usable, though, right?
+
+---
+
+I guess then the idea is that I'll run the Makefile from macOS to configure the orb machine. I'd like to figure if we can avoid the root CAs altogether
+
+---
+
+Looks good. Start the work
+
+---
+
+Looks good. Start the work. I can run the make targets
+
+---
+
+commit the changes locally
