@@ -15,16 +15,12 @@
       extraFlags = [ "--force" ]; # required by brew bundle >= 4.x for --cleanup
     };
 
-    # Custom Homebrew taps. Homebrew 6.0 enabled HOMEBREW_REQUIRE_TAP_TRUST,
-    # which aborts `brew bundle` for non-official taps that aren't trusted;
-    # `trusted = true` emits `trusted: true` in the Brewfile so activation
-    # doesn't need a manual `brew trust`.
-    taps = [
-      {
-        name = "chainguard-dev/tap";
-        trusted = true;
-      }
-    ];
+    # Custom Homebrew taps; none here, downstream layers append theirs as
+    # `{ name = "org/tap"; trusted = true; }`. Homebrew 6.0 enabled
+    # HOMEBREW_REQUIRE_TAP_TRUST, which aborts `brew bundle` for non-official
+    # taps that aren't trusted; `trusted = true` emits `trusted: true` in the
+    # Brewfile so activation doesn't need a manual `brew trust`.
+    taps = [ ];
 
     # GUI Applications
     casks = [
@@ -121,8 +117,6 @@
     ];
 
     # Homebrew Formulas (only for packages not in nixpkgs)
-    brews = [
-      "chainctl" # Chainguard CLI (not available in nixpkgs)
-    ];
+    brews = [ ];
   };
 }
