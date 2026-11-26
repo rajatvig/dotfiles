@@ -1,0 +1,25 @@
+I want the reverse. All repositories in ~/development/etsy use the Etsy email. The gmail address is verified. Can we do that GPG bit in nix as well?
+
+---
+
+I ran make nix/darwin/switch and did the gh bits but I also have B09C1F9A7B79F225 key in Keybase for my email
+
+---
+
+there is no ~/dotfiles anymore as we moved that to ~/development/etsy/rvig-dotfiles now. So update docs and claude.md accordingly in both repos
+
+---
+
+Yes, the personal machines would use a custom repo in ~/development/rajatvig and as we cannot have two folders with the same name, they'd be named differently. So adjust docs accordingly.
+
+---
+
+Are all the docs in this repository now up to date, consistent and correct?
+
+---
+
+Do the same in the Etsy fork after
+
+---
+
+Now for the prior commit, change the author. Then commit all the changes uncommitted here and in the machine specific repository and push.
