@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 {
   # ============================================================================
@@ -14,6 +14,15 @@
   # ============================================================================
 
   programs.claude-code.enable = true;
+
+  # Plugins pinned as flake inputs (`make nix/update` moves them) and linked
+  # into ~/.claude/skills/<name>, so they load in every project with no
+  # marketplace install.
+  programs.claude-code.plugins = {
+    superpowers = inputs.superpowers;
+    mattpocock-skills = inputs.mattpocock-skills;
+    andrej-karpathy-skills = inputs.karpathy-skills;
+  };
 
   # Claude Code settings file with hooks
   # Using xdg.configFile because hooks require complex JSON structure

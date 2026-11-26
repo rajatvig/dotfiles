@@ -20,6 +20,20 @@
     # nix-ai-tools for Claude Code and Codex
     nix-ai-tools.url = "github:numtide/nix-ai-tools";
 
+    # Claude Code plugins, linked into the config directory by ai-tools.nix
+    superpowers = {
+      url = "github:obra/superpowers";
+      flake = false;
+    };
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
+    karpathy-skills = {
+      url = "github:multica-ai/andrej-karpathy-skills";
+      flake = false;
+    };
+
     # treefmt-nix for unified code formatting
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";

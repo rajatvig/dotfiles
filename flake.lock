@@ -129,6 +129,22 @@
         "type": "github"
       }
     },
+    "karpathy-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1776679504,
+        "narHash": "sha256-4z/wRdYH7UXRzF8RJU0sw8xbpx0BW/7CBv5sVEC2knY=",
+        "owner": "multica-ai",
+        "repo": "andrej-karpathy-skills",
+        "rev": "2c606141936f1eeef17fa3043a72095b4765b9c2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "multica-ai",
+        "repo": "andrej-karpathy-skills",
+        "type": "github"
+      }
+    },
     "lfk": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -147,6 +163,22 @@
       "original": {
         "owner": "janosmiko",
         "repo": "lfk",
+        "type": "github"
+      }
+    },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795608503,
+        "narHash": "sha256-kM/OK6+kbTHzlN5d6wjL9hM80lolcSCoO8A1oRvEJEU=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "6f7f7831a625f040a8e06a0e7954826b87ce775a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
         "type": "github"
       }
     },
@@ -228,11 +260,14 @@
       "inputs": {
         "fenix": "fenix",
         "home-manager": "home-manager",
+        "karpathy-skills": "karpathy-skills",
         "lfk": "lfk",
+        "mattpocock-skills": "mattpocock-skills",
         "nix-ai-tools": "nix-ai-tools",
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_2",
         "sofka": "sofka",
+        "superpowers": "superpowers",
         "treefmt-nix": "treefmt-nix_2"
       }
     },
@@ -274,6 +309,22 @@
       "original": {
         "owner": "nklmilojevic",
         "repo": "sofka",
+        "type": "github"
+      }
+    },
+    "superpowers": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793744227,
+        "narHash": "sha256-rP5YsyGuPd9YSW/Fj3aukrq1bLuV+nwwQMK4JaZQgkI=",
+        "owner": "obra",
+        "repo": "superpowers",
+        "rev": "22f0b463e7a5e579904dd6211a520321035526f7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "obra",
+        "repo": "superpowers",
         "type": "github"
       }
     },
