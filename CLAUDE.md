@@ -1,8 +1,9 @@
 # Dotfiles Repository Guide
 
-This is a cross-platform Nix-based dotfiles repository supporting macOS (nix-darwin) and Linux (home-manager).
+This is a cross-platform Nix-based dotfiles repository supporting macOS (nix-darwin), Linux (home-manager),
+and NixOS machines (`machines/`).
 It is the canonical configuration; downstream flakes layer machine- or employer-specific settings on top of it
-through `lib.mkDarwin` and `lib.mkHome` (see Layering below).
+through `lib.mkDarwin`, `lib.mkHome`, and `lib.mkNixos` (see Layering below).
 
 ## Platform-Specific Commands
 
@@ -14,6 +15,11 @@ through `lib.mkDarwin` and `lib.mkHome` (see Layering below).
 **Linux:**
 
 - `make nix/linux/switch` - Apply home-manager configuration
+
+**NixOS in OrbStack (run from macOS, never inside the machine):**
+
+- `make nix/orb/switch` - Rebuild and switch the OrbStack NixOS machine; also the first-time bootstrap
+- `make nix/orb/build` - Build without switching
 
 **Common:**
 
@@ -29,7 +35,8 @@ Run `make` (or `make help`) to see all targets, including the first-time
 nix/
 ├── lib/
 │   ├── darwin.nix  # mkDarwin: nix-darwin system builder (username, uid, identity, dotfilesDir, modules, homeModules)
-│   └── home.nix    # mkHome: standalone home-manager builder for Linux (username, identity, dotfilesDir, modules)
+│   ├── home.nix    # mkHome: standalone home-manager builder for Linux (username, identity, dotfilesDir, modules)
+│   └── nixos.nix   # mkNixos: NixOS system builder (username, uid, identity, dotfilesDir, modules, homeModules)
 ├── modules/
 │   ├── darwin/     # macOS-specific (nix-darwin, homebrew, system settings)
 │   ├── linux/      # Linux-specific (GPG, SSH, shell setup)
@@ -38,6 +45,7 @@ nix/
 └── home.nix        # home-manager entry point
 
 flake.nix           # Flake entrypoint: exports lib, the personal machines, and the formatter
+machines/           # Whole-machine NixOS configurations passed to mkNixos (orb: NixOS inside OrbStack)
 examples/           # Complete downstream flake (macOS + Linux) built against this checkout by `make nix/examples/check`
 config/             # Source dotfiles (symlinked by home-manager)
 ```
@@ -60,6 +68,17 @@ config/             # Source dotfiles (symlinked by home-manager)
 - `examples/` is the reference downstream flake. When a builder signature or an extension point
   changes, update it too and run `make nix/examples/check`, which evaluates both of its
   configurations (CI only runs `nix flake check` on this flake, which does not cover it).
+
+## Machines
+
+- `machines/orb` is the NixOS machine inside OrbStack on the Mac, exposed as `nixosConfigurations.orb`. It
+  replaces the `/etc/nixos/configuration.nix` that OrbStack generates and imports OrbStack's own
+  `/etc/nixos/{orbstack,incus}.nix` in place, so it only builds correctly with `--impure` inside the machine.
+- A pure evaluation (CI, `nix flake check`) skips those two files and adds a `system.preSwitchChecks` entry
+  that refuses to activate the result.
+- Never copy `/etc/nixos/configuration.nix` into this repository: OrbStack writes the host's custom root
+  CAs into it, which ties it to one employer.
+- The machine has no `make` or `git`; drive it from macOS with the `nix/orb/*` targets.
 
 ## Key Conventions
 

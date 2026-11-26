@@ -94,5 +94,15 @@ make nix/linux/shell      # set fish as the default shell
 make nix/linux/switch
 ```
 
+**NixOS in OrbStack** (from macOS, after the Mac itself is set up):
+
+```bash
+orb create nixos nixos    # once, if the machine does not exist yet
+make nix/orb/switch
+```
+
+The machine needs nothing installed first: the target runs `nixos-rebuild` inside
+it against the macOS checkout.
+
 The GPG signing key is imported from Keybase on the first `switch`; if Keybase
 wasn't logged in, run `keybase login` and re-run the switch.

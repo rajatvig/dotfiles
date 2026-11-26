@@ -71,6 +71,7 @@
       lib = {
         mkDarwin = import ./nix/lib/darwin.nix { inherit inputs; };
         mkHome = import ./nix/lib/home.nix { inherit inputs; };
+        mkNixos = import ./nix/lib/nixos.nix { inherit inputs; };
       };
 
       # Personal PGP key held in Keybase; imported into gnupg by the gpg modules
@@ -101,6 +102,17 @@
         inherit identity;
         username = "rvig";
         dotfilesDir = "/home/rvig/development/rajatvig/dotfiles";
+      };
+
+      # NixOS machine inside OrbStack on the Mac, which mounts the macOS
+      # checkout at the same path. Built with `make nix/orb/switch`.
+      nixosConfigurations.orb = lib.mkNixos {
+        inherit identity;
+        username = "rvig";
+        uid = 501;
+        system = "aarch64-linux";
+        dotfilesDir = "/Users/rvig/development/rajatvig/dotfiles";
+        modules = [ ./machines/orb ];
       };
 
       # Formatters

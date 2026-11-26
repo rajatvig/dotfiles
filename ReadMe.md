@@ -5,8 +5,8 @@
 Personal dotfiles managed declaratively with Nix, supporting both macOS (nix-darwin) and Linux (home-manager).
 
 This repository is the canonical configuration. Machine- or employer-specific
-settings live in small downstream flakes that consume `lib.mkDarwin` and
-`lib.mkHome` from here (see [Layering](#layering)).
+settings live in small downstream flakes that consume `lib.mkDarwin`,
+`lib.mkHome`, and `lib.mkNixos` from here (see [Layering](#layering)).
 
 ## Prerequisites
 
@@ -54,6 +54,20 @@ make nix/darwin/build   # Build configuration without switching
 make nix/linux/switch   # Apply home-manager configuration
 ```
 
+**NixOS in OrbStack (run from macOS):**
+
+```bash
+make nix/orb/switch     # Rebuild and switch the OrbStack NixOS machine
+make nix/orb/build      # Build it without switching
+```
+
+These run `nixos-rebuild` inside the machine through `orb`, against this checkout,
+which OrbStack mounts at the same path. The first `switch` on a new machine is the
+bootstrap: it replaces the configuration OrbStack generated, enables flakes, and
+sets fish as the login shell. `ORB_MACHINE` (default `nixos`) selects the machine.
+The system leaves out the host root CAs that OrbStack copies into a new machine,
+so hosts signed by a private CA do not verify inside it.
+
 **Common:**
 
 ```bash
@@ -69,7 +83,9 @@ Run `make` without arguments to see all available targets (including the first-t
 
 ```
 dotfiles/
-├── flake.nix             # Flake entrypoint: lib.{mkDarwin,mkHome} + the personal machines
+├── flake.nix             # Flake entrypoint: lib.{mkDarwin,mkHome,mkNixos} + the personal machines
+├── machines/             # Whole-machine NixOS configurations
+│   └── orb/             # NixOS inside OrbStack on the Mac
 ├── examples/             # Complete downstream flake (macOS laptop + Linux host) to copy from
 ├── config/               # Source dotfiles (symlinked by home-manager)
 │   ├── .config/fish/    # Fish shell functions, completions, conf.d
@@ -78,7 +94,7 @@ dotfiles/
 │   └── ...
 ├── nix/                 # Nix configuration files
 │   ├── home.nix         # home-manager entry point
-│   ├── lib/             # Machine builders (darwin, home) used by flake.nix and downstream flakes
+│   ├── lib/             # Machine builders (darwin, home, nixos) used by flake.nix and downstream flakes
 │   ├── pkgs/            # Custom package definitions (garden, ghr)
 │   └── modules/
 │       ├── darwin/      # macOS system modules (homebrew, gpg, shell, defaults)

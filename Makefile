@@ -5,6 +5,13 @@ CDIR := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 DARWIN_HOST ?= rajatvig-macbook
 HOME_CONFIG ?= rajatvig@linux
 
+# OrbStack machine name (`orb list`) and the flake attribute it is built from.
+ORB_MACHINE ?= nixos
+ORB_HOST ?= orb
+# Runs inside the machine, which sees this checkout at the same path. Flakes are
+# off on a fresh machine, so they are enabled for the command itself.
+ORB_REBUILD := orb -m $(ORB_MACHINE) env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild
+
 .DEFAULT_GOAL := help
 
 .PHONY: nix/check
@@ -44,6 +51,14 @@ nix/linux/shell: ## Set fish as default shell
 .PHONY: nix/linux/switch
 nix/linux/switch: ## Apply home-manager configuration (Linux)
 	PATH="${HOME}/.nix-profile/bin:${PATH}" nix run home-manager -- switch --flake $(CDIR)#$(HOME_CONFIG)
+
+.PHONY: nix/orb/switch
+nix/orb/switch: ## Rebuild and switch the OrbStack NixOS machine (run from macOS)
+	$(ORB_REBUILD) switch --flake $(CDIR)#$(ORB_HOST) --impure --sudo
+
+.PHONY: nix/orb/build
+nix/orb/build: ## Build the OrbStack NixOS machine without switching (run from macOS)
+	$(ORB_REBUILD) build --flake $(CDIR)#$(ORB_HOST) --impure
 
 .PHONY: nix/darwin/xcode
 nix/darwin/xcode: ## bootstrap xcode
