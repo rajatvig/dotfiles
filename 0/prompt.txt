@@ -1,0 +1,5 @@
+Move the chainguard related setup to the layer for dotfiles vs having it in here. Understand both and then suggest how before doing anything
+
+---
+
+Go
