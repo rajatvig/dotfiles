@@ -1,0 +1,5 @@
+I did that. Do we have the skills loaded?
+
+---
+
+commit and push. claude plugin list worked now
