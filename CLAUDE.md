@@ -21,7 +21,7 @@ through `lib.mkDarwin` and `lib.mkHome` (see Layering below).
 - `make nix/check` - Check configuration for errors
 
 Run `make` (or `make help`) to see all targets, including the first-time
-`nix/darwin/{xcode,brew,install}` and `nix/linux/{install,shell}` bootstrap steps.
+`nix/darwin/{xcode,brew,install,bootstrap}` and `nix/linux/{install,shell}` bootstrap steps.
 
 ## Repository Structure
 
@@ -48,13 +48,18 @@ config/             # Source dotfiles (symlinked by home-manager)
   this repository, used for the Doom config symlink, git `safe.directory`, and the ghr dashboard) reach every
   module as special args. Never hardcode an email, username, home path, or key id in a module.
 - Extension points a downstream module can use without overriding files: `homebrew.{taps,brews,casks}`,
-  `programs.aspell.words`, `programs.ghr.repos`, `programs.mise.globalConfig`,
+  `programs.aspell.words`, `programs.gpg.keybaseKeys`, `programs.ghr.repos`, `programs.mise.globalConfig`,
   `programs.starship.settings.kubernetes.contexts`, per-file entries under `~/.config/fish/functions/` (the
   base directory is linked with `recursive = true`), and `~/.config/garden/work.yaml`, which the root Garden
   manifest includes when present.
 - Anything tied to one employer or one machine belongs in the downstream flake, not here.
+- Checkout convention: this repository is always at `~/development/rajatvig/dotfiles` (never
+  `~/dotfiles`). Each downstream layer, for a work or a personal machine, is a separate
+  repository checked out under `~/development/<owner>/` with a different name, and passes
+  this path as `dotfilesDir`.
 - `examples/` is the reference downstream flake. When a builder signature or an extension point
-  changes, update it too; CI evaluates both of its configurations.
+  changes, update it too and run `make nix/examples/check`, which evaluates both of its
+  configurations (CI only runs `nix flake check` on this flake, which does not cover it).
 
 ## Key Conventions
 
@@ -90,7 +95,8 @@ There is **no sops**, and nothing in the git repo holds secrets. Two stores are 
 1. `keybase login` — needed for the GPG signing key.
 2. Install `gh` (`brew install gh` on macOS) and run `gh auth login`, which is enough
    to register the SSH key and clone this repository.
-3. `make nix/darwin/switch` (macOS) / `make nix/linux/switch` (Linux) — the GPG
+3. `make nix/darwin/bootstrap` on a new Mac (`darwin-rebuild` is not installed yet; later
+   `make nix/darwin/switch`) / `make nix/linux/switch` (Linux) — the GPG
    signing key is imported from Keybase by the `gpg.nix` activation. Full
    step-by-step: see `BOOTSTRAP.md`.
 
@@ -105,6 +111,9 @@ There is **no sops**, and nothing in the git repo holds secrets. Two stores are 
 - **One source for the key**: `identity.gpgKey` is passed in by the flake and consumed
   by `git.nix` (signing → `shortId`) and the gpg modules (generated `gpg.conf`
   `default-key` and the import activation).
+- **More than one key**: a downstream layer that signs some repositories with a second
+  key lists its fingerprint in `programs.gpg.keybaseKeys` (imported the same way) and
+  selects it with a `programs.git.includes` entry setting `user.signingkey`.
 - **Permissions**: `.gnupg` directory requires strict 700 permissions (enforced via activation script)
 - **Platform-specific pinentry** (both use a `${pkgs...}` Nix store path so they work
   on first switch — never the home-manager gcroots symlink):

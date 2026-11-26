@@ -5,17 +5,23 @@ Two credentials are needed: a `gh` token, obtained with `gh auth login` and kept
 in the OS keychain, and the GPG signing key, which lives in Keybase and is
 imported by the `gpg.nix` activation during `make … switch`.
 
-Downstream layers (work machines) carry their own bootstrap notes; the steps
-below cover this repository on its own.
+This repository always lives at `~/development/rajatvig/dotfiles`. A downstream
+layer for a work or personal machine is its own repository, checked out beside
+it under a different name, and carries its own bootstrap notes; the steps below
+cover this repository on its own.
 
 ## Prerequisites
 
-Keybase installed and logged in — the GPG signing key is imported from it:
+Keybase holds the GPG signing key. Log in before the first switch and the key is
+imported during it:
 
 ```bash
 keybase login
 keybase status   # confirm you're logged in before continuing
 ```
+
+On macOS, step 1 installs Keybase. On Linux the `keybase` CLI arrives with the
+first switch, so log in after it and switch again.
 
 ## 1. macOS only: install the toolchain
 
@@ -23,6 +29,7 @@ keybase status   # confirm you're logged in before continuing
 xcode-select --install || true
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 brew install gh
+brew install --cask keybase
 ```
 
 > On Linux, install `gh` from the distribution's packages instead. Either way this
@@ -55,7 +62,7 @@ gh ssh-key add -t "$(hostname -s)" ~/.ssh/id_ed25519.pub
 ## 5. Clone this repo
 
 ```bash
-gh repo clone rajatvig/dotfiles "$HOME/dotfiles"
+gh repo clone rajatvig/dotfiles "$HOME/development/rajatvig/dotfiles"
 ```
 
 ## 6. Build and switch
@@ -63,15 +70,25 @@ gh repo clone rajatvig/dotfiles "$HOME/dotfiles"
 **macOS:**
 
 ```bash
-cd ~/dotfiles
+cd ~/development/rajatvig/dotfiles
 make nix/darwin/install   # installs Determinate Nix
-make nix/darwin/switch
 ```
+
+Open a new shell so `nix` is on `PATH`, then run the first switch. `darwin-rebuild`
+is not installed yet, so `nix/darwin/bootstrap` builds the system and uses the
+`darwin-rebuild` inside it:
+
+```bash
+cd ~/development/rajatvig/dotfiles
+make nix/darwin/bootstrap
+```
+
+Every later change uses `make nix/darwin/switch`.
 
 **Linux:**
 
 ```bash
-cd ~/dotfiles
+cd ~/development/rajatvig/dotfiles
 make nix/linux/install    # single-user Nix; then enable flakes (see command output)
 make nix/linux/shell      # set fish as the default shell
 make nix/linux/switch

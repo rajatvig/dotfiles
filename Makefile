@@ -57,6 +57,11 @@ nix/darwin/brew: ## install homebrew
 nix/darwin/install: ## install nix
 	curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
 
+.PHONY: nix/darwin/bootstrap
+nix/darwin/bootstrap: ## First switch on a new Mac, before darwin-rebuild is installed
+	system=$$(nix build --no-link --print-out-paths $(CDIR)#darwinConfigurations.$(DARWIN_HOST).system) && \
+		sudo env $$system/sw/bin/darwin-rebuild switch --flake $(CDIR)#$(DARWIN_HOST)
+
 .PHONY: nix/darwin/switch
 nix/darwin/switch: ## Rebuild and switch nix-darwin configuration (macOS)
 	sudo env darwin-rebuild switch --flake $(CDIR)#$(DARWIN_HOST)

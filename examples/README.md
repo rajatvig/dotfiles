@@ -50,8 +50,8 @@ email, username, home path, or key id is never hardcoded in a module.
 ## macOS
 
 ```bash
-git clone git@github.com:example-org/work-dotfiles.git ~/dotfiles
-cd ~/dotfiles
+git clone git@github.com:example-org/work-dotfiles.git ~/development/example-org/work-dotfiles
+cd ~/development/example-org/work-dotfiles
 make nix/darwin/switch      # or nix/darwin/build to build without switching
 ```
 
@@ -63,8 +63,8 @@ hostname, which MDM-managed laptops rarely let you choose.
 ## Linux
 
 ```bash
-git clone git@github.com:example-org/work-dotfiles.git ~/dotfiles
-cd ~/dotfiles
+git clone git@github.com:example-org/work-dotfiles.git ~/development/example-org/work-dotfiles
+cd ~/development/example-org/work-dotfiles
 make nix/linux/install      # first time only: single-user Nix, then enable flakes
 make nix/linux/shell        # first time only: fish as the login shell
 make nix/linux/switch
@@ -88,6 +88,10 @@ Upstream leaves these open for a downstream module; `nix/work.nix` uses all of t
 - `home.file` entries under `~/.config/fish/functions/` (upstream links the
   directory file by file)
 - `~/.config/garden/work.yaml`, included by the upstream Garden manifest
+
+One more is available but not needed here, since this example signs everything with
+the one work key: `programs.gpg.keybaseKeys` imports extra GPG keys from Keybase, for
+a layer that signs some repositories with a second key through `programs.git.includes`.
 
 `nix/homebrew.nix` appends to `homebrew.taps` and `homebrew.brews`;
 `homebrew.casks` merges the same way.

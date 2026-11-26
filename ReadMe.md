@@ -26,16 +26,16 @@ settings live in small downstream flakes that consume `lib.mkDarwin` and
 **macOS:**
 
 ```bash
-git clone git@github.com:rajatvig/dotfiles.git ~/dotfiles
-cd ~/dotfiles
+git clone git@github.com:rajatvig/dotfiles.git ~/development/rajatvig/dotfiles
+cd ~/development/rajatvig/dotfiles
 make nix/darwin/switch
 ```
 
 **Linux:**
 
 ```bash
-git clone git@github.com:rajatvig/dotfiles.git ~/dotfiles
-cd ~/dotfiles
+git clone git@github.com:rajatvig/dotfiles.git ~/development/rajatvig/dotfiles
+cd ~/development/rajatvig/dotfiles
 make nix/linux/switch
 ```
 
@@ -63,13 +63,13 @@ make nix/examples/check  # Evaluate the downstream example flake (examples/)
 ```
 
 Run `make` without arguments to see all available targets (including the first-time
-`nix/darwin/{xcode,brew,install}` and `nix/linux/{install,shell}` bootstrap steps).
+`nix/darwin/{xcode,brew,install,bootstrap}` and `nix/linux/{install,shell}` bootstrap steps).
 
 ## Repository Structure
 
 ```
 dotfiles/
-├── flake.nix             # Flake entrypoint: lib.{mkDarwin,mkHome} + example machines
+├── flake.nix             # Flake entrypoint: lib.{mkDarwin,mkHome} + the personal machines
 ├── examples/             # Complete downstream flake (macOS laptop + Linux host) to copy from
 ├── config/               # Source dotfiles (symlinked by home-manager)
 │   ├── .config/fish/    # Fish shell functions, completions, conf.d
@@ -124,6 +124,8 @@ Extension points the base modules leave open for a downstream module:
 - `homebrew.taps` / `homebrew.brews` / `homebrew.casks` — lists merge
 - `programs.aspell.words` — extra personal dictionary entries
 - `programs.ghr.repos` — extra repositories on the ghr dashboard
+- `programs.gpg.keybaseKeys` — extra GPG keys to import from Keybase
+- `programs.mise.globalConfig` — extra global mise tools or settings
 - `programs.starship.settings.kubernetes.contexts` — context aliases
 - `~/.config/fish/functions/` is linked file by file, so add functions with `home.file`
 - `~/.config/garden/garden.yaml` includes `~/.config/garden/work.yaml` if present

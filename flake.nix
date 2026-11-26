@@ -59,14 +59,14 @@
         mkHome = import ./nix/lib/home.nix { inherit inputs; };
       };
 
-      # PGP key held in Keybase; imported into gnupg by the gpg modules and used
-      # for git commit signing.
+      # Personal PGP key held in Keybase; imported into gnupg by the gpg modules
+      # and used for git commit signing.
       identity = {
         name = "Rajat Vig";
         email = "rajat.vig@gmail.com";
         gpgKey = {
-          fingerprint = "9CA28906485719273D3C716DF4A87D86D65E6118";
-          shortId = "F4A87D86D65E6118";
+          fingerprint = "C13FDC84F25F7F3B9CF55DBFB09C1F9A7B79F225";
+          shortId = "B09C1F9A7B79F225";
         };
       };
 
@@ -79,12 +79,14 @@
       darwinConfigurations.rajatvig-macbook = lib.mkDarwin {
         inherit identity;
         username = "rvig";
+        dotfilesDir = "/Users/rvig/development/rajatvig/dotfiles";
       };
 
       # Linux (Home Manager)
       homeConfigurations."rajatvig@linux" = lib.mkHome {
         inherit identity;
         username = "rvig";
+        dotfilesDir = "/home/rvig/development/rajatvig/dotfiles";
       };
 
       # Formatters

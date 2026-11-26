@@ -34,7 +34,7 @@ in
     {
       name = "work-dotfiles";
       repo = "example-org/work-dotfiles";
-      local_dir = "${config.home.homeDirectory}/dotfiles";
+      local_dir = "${config.home.homeDirectory}/development/example-org/work-dotfiles";
       show_prs = true;
       show_issues = true;
     }
