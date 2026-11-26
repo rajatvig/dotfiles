@@ -31,22 +31,19 @@
       inputs.karpathy-skills;
   };
 
-  # Claude Code settings file with hooks
-  # Using xdg.configFile because hooks require complex JSON structure
-  xdg.configFile."claude/settings.json".text = builtins.toJSON {
-    "$schema" = "https://json.schemastore.org/claude-code-settings.json";
+  # Merged into ~/.claude/settings.json at activation instead of replacing it:
+  # rex and Claude Code write hooks and enabled plugins to the same file.
+  # Declared keys win on every switch, lists included; other keys are kept.
+  programs.claude-code.mutableSettings = true;
+  programs.claude-code.settings = {
     theme = "dark";
     includeCoAuthoredBy = true;
-    permissions = {
-      allow = [
-        "Bash(bazelisk:*)"
-        "Bash(git:*)"
-        "Bash(go:*)"
-        "Bash(mage:*)"
-        "Bash(make:*)"
-      ];
-      ask = [ ];
-      deny = [ ];
-    };
+    permissions.allow = [
+      "Bash(bazelisk:*)"
+      "Bash(git:*)"
+      "Bash(go:*)"
+      "Bash(mage:*)"
+      "Bash(make:*)"
+    ];
   };
 }
