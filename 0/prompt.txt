@@ -1,0 +1,13 @@
+How many Git emails and identities are configured on this laptop?
+
+---
+
+I moved the ~/.config/gh/hosts.yml as just one. What docs on that do we have in this repository?
+
+---
+
+We are moving off the KBFS path now and instead moving to keychain based. So adjust the docs accordingly. The idea in bootstrap is to install gh with brew and run gh auth login after to get the base setup to clone. KeyBase still gets the GPG keys so that does not change. Update both this and the org specific fork
+
+---
+
+Commit the changes, not push yet. Now, how do I get my personal account which is rajat.vig@gmail.com in?
