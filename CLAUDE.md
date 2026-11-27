@@ -1,7 +1,7 @@
 # Dotfiles Repository Guide
 
 This is a cross-platform Nix-based dotfiles repository supporting macOS (nix-darwin), Linux (home-manager),
-and NixOS machines (`machines/`).
+and the OrbStack machines under `machines/`.
 It is the canonical configuration; downstream flakes layer machine- or employer-specific settings on top of it
 through `lib.mkDarwin`, `lib.mkHome`, and `lib.mkNixos` (see Layering below).
 
@@ -9,17 +9,18 @@ through `lib.mkDarwin`, `lib.mkHome`, and `lib.mkNixos` (see Layering below).
 
 **macOS:**
 
-- `make nix/darwin/switch` - Rebuild and switch nix-darwin configuration
-- `make nix/darwin/build` - Build without switching
+- `make machines/darwin/switch` - Rebuild and switch nix-darwin configuration
+- `make machines/darwin/build` - Build without switching
 
-**Linux:**
+**OrbStack machines (run from macOS, never inside the machine):**
 
-- `make nix/linux/switch` - Apply home-manager configuration
+- `make machines/orb/bootstrap` - First-time setup of every OrbStack machine
+- `make machines/orb/switch` - Apply the configuration to every OrbStack machine
+- `make machines/orb/nix/switch` - Rebuild and switch the NixOS machine (`machines/orb/nix/build` to build only)
+- `make machines/orb/ubuntu/switch` - Apply home-manager on the Ubuntu machine
 
-**NixOS in OrbStack (run from macOS, never inside the machine):**
-
-- `make nix/orb/switch` - Rebuild and switch the OrbStack NixOS machine; also the first-time bootstrap
-- `make nix/orb/build` - Build without switching
+Each machine also has a `bootstrap` target for the first run: it creates the machine when missing, does the
+one-time setup, and then switches. `switch` assumes the machine is already bootstrapped.
 
 **Common:**
 
@@ -27,7 +28,8 @@ through `lib.mkDarwin`, `lib.mkHome`, and `lib.mkNixos` (see Layering below).
 - `make nix/check` - Check configuration for errors
 
 Run `make` (or `make help`) to see all targets, including the first-time
-`nix/darwin/{xcode,brew,install,bootstrap}` and `nix/linux/{install,shell}` bootstrap steps.
+`machines/darwin/{xcode,brew,install,bootstrap}` bootstrap steps. There are no `nix/linux/*` targets here: a
+standalone Linux host is configured from its downstream flake, whose Makefile has them (see `examples/`).
 
 ## Repository Structure
 
@@ -45,7 +47,7 @@ nix/
 └── home.nix        # home-manager entry point
 
 flake.nix           # Flake entrypoint: exports lib, the personal machines, and the formatter
-machines/           # Whole-machine NixOS configurations passed to mkNixos (orb: NixOS inside OrbStack)
+machines/           # Per-machine configuration: orb/nix (NixOS module for mkNixos), orb/ubuntu (home-manager module)
 examples/           # Complete downstream flake (macOS + Linux) built against this checkout by `make nix/examples/check`
 config/             # Source dotfiles (symlinked by home-manager)
 ```
@@ -71,14 +73,24 @@ config/             # Source dotfiles (symlinked by home-manager)
 
 ## Machines
 
-- `machines/orb` is the NixOS machine inside OrbStack on the Mac, exposed as `nixosConfigurations.orb`. It
+- `machines/orb/nix` is the NixOS machine inside OrbStack on the Mac, exposed as `nixosConfigurations.orb-nix`. It
   replaces the `/etc/nixos/configuration.nix` that OrbStack generates and imports OrbStack's own
   `/etc/nixos/{orbstack,incus}.nix` in place, so it only builds correctly with `--impure` inside the machine.
 - A pure evaluation (CI, `nix flake check`) skips those two files and adds a `system.preSwitchChecks` entry
   that refuses to activate the result.
 - Never copy `/etc/nixos/configuration.nix` into this repository: OrbStack writes the host's custom root
   CAs into it, which ties it to one employer.
-- The machine has no `make` or `git`; drive it from macOS with the `nix/orb/*` targets.
+- `machines/orb/ubuntu` is a home-manager module for the Ubuntu machine, which is home-manager only
+  (`homeConfigurations."rajatvig@orb-ubuntu"`). The steps Nix cannot do there (installing Nix, the trust
+  store, the login shell) are the `machines/orb/ubuntu/{certs,install,shell}` Makefile targets, sent in with
+  `orb -m` and run by `machines/orb/ubuntu/bootstrap`; there is no bootstrap script. Keep each of them safe
+  to re-run.
+- OrbStack puts the same root CAs in Ubuntu's trust store as `orbstack-extra-certs.crt`;
+  `machines/orb/ubuntu/certs` removes it.
+- The machines have no `make` or `git`; drive them from macOS with the `machines/orb/*` targets.
+- Make targets are named after the machine: `machines/darwin/*` for the Mac and `machines/orb/<name>/*` for
+  the OrbStack machines. The Mac has no folder under `machines/`: it has no machine-specific module, only
+  its `mkDarwin` call in `flake.nix`.
 
 ## Key Conventions
 
@@ -114,8 +126,8 @@ There is **no sops**, and nothing in the git repo holds secrets. Two stores are 
 1. `keybase login` — needed for the GPG signing key.
 2. Install `gh` (`brew install gh` on macOS) and run `gh auth login`, which is enough
    to register the SSH key and clone this repository.
-3. `make nix/darwin/bootstrap` on a new Mac (`darwin-rebuild` is not installed yet; later
-   `make nix/darwin/switch`) / `make nix/linux/switch` (Linux) — the GPG
+3. `make machines/darwin/bootstrap` on a new Mac (`darwin-rebuild` is not installed yet; later
+   `make machines/darwin/switch`) / `make machines/orb/switch` (OrbStack machines) — the GPG
    signing key is imported from Keybase by the `gpg.nix` activation. Full
    step-by-step: see `BOOTSTRAP.md`.
 
@@ -166,7 +178,7 @@ There is **no sops**, and nothing in the git repo holds secrets. Two stores are 
 
 1. Edit relevant module files in `nix/modules/`
 2. Test with `make nix/check`
-3. Apply with `make nix/darwin/switch` (macOS) or `make nix/linux/switch` (Linux)
+3. Apply with `make machines/darwin/switch` (macOS) or `make machines/orb/switch` (OrbStack machines)
 4. Commit changes to git
 
 ### Adding Packages
@@ -188,7 +200,7 @@ There is **no sops**, and nothing in the git repo holds secrets. Two stores are 
 
 ### Configuration Not Applied
 
-- **Wrong command**: Use `make nix/linux/switch` on Linux, not `make nix/darwin/switch`
+- **Wrong command**: Use `make machines/orb/switch` for the OrbStack machines, not `make machines/darwin/switch`
 - **Old files**: Remove non-Nix managed dotfiles (e.g., old `~/.gitconfig`)
 - **Cache**: Sometimes need to restart services (e.g., `gpgconf --kill gpg-agent`)
 

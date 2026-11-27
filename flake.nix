@@ -104,15 +104,23 @@
         dotfilesDir = "/home/rvig/development/rajatvig/dotfiles";
       };
 
-      # NixOS machine inside OrbStack on the Mac, which mounts the macOS
-      # checkout at the same path. Built with `make nix/orb/switch`.
-      nixosConfigurations.orb = lib.mkNixos {
+      # Machines inside OrbStack on the Mac, which mounts the macOS checkout at
+      # the same path. Configured from macOS with `make machines/orb/switch`.
+      nixosConfigurations.orb-nix = lib.mkNixos {
         inherit identity;
         username = "rvig";
         uid = 501;
         system = "aarch64-linux";
         dotfilesDir = "/Users/rvig/development/rajatvig/dotfiles";
-        modules = [ ./machines/orb ];
+        modules = [ ./machines/orb/nix ];
+      };
+
+      homeConfigurations."rajatvig@orb-ubuntu" = lib.mkHome {
+        inherit identity;
+        username = "rvig";
+        system = "aarch64-linux";
+        dotfilesDir = "/Users/rvig/development/rajatvig/dotfiles";
+        modules = [ ./machines/orb/ubuntu ];
       };
 
       # Formatters

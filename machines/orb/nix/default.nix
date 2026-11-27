@@ -21,7 +21,7 @@ in
   # Such a system would boot without OrbStack's DNS and guest tools, so refuse
   # to activate it.
   system.preSwitchChecks.orbstackModules = lib.mkIf (!impure) ''
-    echo "Built without OrbStack's generated modules; rebuild with --impure (make nix/orb/switch)." >&2
+    echo "Built without OrbStack's generated modules; rebuild with --impure (make machines/orb/nix/switch)." >&2
     exit 1
   '';
 

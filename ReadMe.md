@@ -2,7 +2,7 @@
 
 # dotfiles
 
-Personal dotfiles managed declaratively with Nix, supporting both macOS (nix-darwin) and Linux (home-manager).
+Personal dotfiles managed declaratively with Nix, supporting macOS (nix-darwin), Linux (home-manager), and NixOS.
 
 This repository is the canonical configuration. Machine- or employer-specific
 settings live in small downstream flakes that consume `lib.mkDarwin`,
@@ -28,45 +28,53 @@ settings live in small downstream flakes that consume `lib.mkDarwin`,
 ```bash
 git clone git@github.com:rajatvig/dotfiles.git ~/development/rajatvig/dotfiles
 cd ~/development/rajatvig/dotfiles
-make nix/darwin/switch
+make machines/darwin/switch
 ```
 
-**Linux:**
+**Linux machines in OrbStack** (from the Mac, once it is set up):
 
 ```bash
-git clone git@github.com:rajatvig/dotfiles.git ~/development/rajatvig/dotfiles
-cd ~/development/rajatvig/dotfiles
-make nix/linux/switch
+make machines/orb/bootstrap  # first time
+make machines/orb/switch     # every later change
 ```
+
+A standalone Linux host is configured from a downstream flake; [examples/](examples/README.md)
+has the `nix/linux/*` targets for one.
 
 ## Available Commands
 
 **macOS (nix-darwin):**
 
 ```bash
-make nix/darwin/switch  # Rebuild and switch nix-darwin configuration
-make nix/darwin/build   # Build configuration without switching
+make machines/darwin/switch  # Rebuild and switch nix-darwin configuration
+make machines/darwin/build   # Build configuration without switching
 ```
 
-**Linux (home-manager):**
+**OrbStack machines (run from macOS):**
 
 ```bash
-make nix/linux/switch   # Apply home-manager configuration
+make machines/orb/bootstrap         # First-time setup of every OrbStack machine
+make machines/orb/switch            # Apply the configuration to every OrbStack machine
+make machines/orb/nix/bootstrap     # NixOS: create the machine, then switch
+make machines/orb/nix/switch        # NixOS: rebuild and switch the whole system
+make machines/orb/nix/build         # NixOS: build without switching
+make machines/orb/ubuntu/bootstrap  # Ubuntu: create, drop host CAs, install Nix, switch, set fish
+make machines/orb/ubuntu/switch     # Ubuntu: apply home-manager
 ```
 
-**NixOS in OrbStack (run from macOS):**
+These run inside the machines through `orb`, against this checkout, which OrbStack
+mounts at the same path. `bootstrap` is the first run and is safe to repeat;
+`switch` only applies the configuration:
 
-```bash
-make nix/orb/switch     # Rebuild and switch the OrbStack NixOS machine
-make nix/orb/build      # Build it without switching
-```
+- **NixOS** (`machines/orb/nix`) is managed whole. The system replaces the
+  configuration OrbStack generated, enables flakes, and sets fish as the login shell.
+- **Ubuntu** (`machines/orb/ubuntu`) is managed at the user level. Its bootstrap
+  installs single-user Nix, applies the home-manager configuration, and sets fish as
+  the login shell; packages from `apt` are not managed.
 
-These run `nixos-rebuild` inside the machine through `orb`, against this checkout,
-which OrbStack mounts at the same path. The first `switch` on a new machine is the
-bootstrap: it replaces the configuration OrbStack generated, enables flakes, and
-sets fish as the login shell. `ORB_MACHINE` (default `nixos`) selects the machine.
-The system leaves out the host root CAs that OrbStack copies into a new machine,
-so hosts signed by a private CA do not verify inside it.
+`ORB_NIX_MACHINE` (default `nixos`) and `ORB_UBUNTU_MACHINE` (default `ubuntu`)
+select the machines. Both leave out the host root CAs that OrbStack copies into a
+new machine, so hosts signed by a private CA do not verify inside them.
 
 **Common:**
 
@@ -77,15 +85,17 @@ make nix/examples/check  # Evaluate the downstream example flake (examples/)
 ```
 
 Run `make` without arguments to see all available targets (including the first-time
-`nix/darwin/{xcode,brew,install,bootstrap}` and `nix/linux/{install,shell}` bootstrap steps).
+`machines/darwin/{xcode,brew,install,bootstrap}` bootstrap steps).
 
 ## Repository Structure
 
 ```
 dotfiles/
 ├── flake.nix             # Flake entrypoint: lib.{mkDarwin,mkHome,mkNixos} + the personal machines
-├── machines/             # Whole-machine NixOS configurations
-│   └── orb/             # NixOS inside OrbStack on the Mac
+├── machines/             # Per-machine configuration and bootstrap
+│   └── orb/             # Machines inside OrbStack on the Mac
+│       ├── nix/         # NixOS system module
+│       └── ubuntu/      # home-manager module for the Ubuntu machine
 ├── examples/             # Complete downstream flake (macOS laptop + Linux host) to copy from
 ├── config/               # Source dotfiles (symlinked by home-manager)
 │   ├── .config/fish/    # Fish shell functions, completions, conf.d
@@ -156,8 +166,8 @@ This setup uses a hybrid approach:
 ## Upgrading Packages
 
 ```bash
-make nix/update && make nix/darwin/switch  # macOS
-make nix/update && make nix/linux/switch   # Linux
+make nix/update && make machines/darwin/switch  # macOS
+make nix/update && make machines/orb/switch     # OrbStack machines
 ```
 
 ## Configuration Highlights

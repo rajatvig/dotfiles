@@ -71,38 +71,32 @@ gh repo clone rajatvig/dotfiles "$HOME/development/rajatvig/dotfiles"
 
 ```bash
 cd ~/development/rajatvig/dotfiles
-make nix/darwin/install   # installs Determinate Nix
+make machines/darwin/install   # installs Determinate Nix
 ```
 
 Open a new shell so `nix` is on `PATH`, then run the first switch. `darwin-rebuild`
-is not installed yet, so `nix/darwin/bootstrap` builds the system and uses the
+is not installed yet, so `machines/darwin/bootstrap` builds the system and uses the
 `darwin-rebuild` inside it:
 
 ```bash
 cd ~/development/rajatvig/dotfiles
-make nix/darwin/bootstrap
+make machines/darwin/bootstrap
 ```
 
-Every later change uses `make nix/darwin/switch`.
+Every later change uses `make machines/darwin/switch`.
 
-**Linux:**
+**Linux:** a standalone host is set up from its downstream flake, which carries
+the `nix/linux/{install,shell,switch}` targets (see `examples/`).
+
+**OrbStack machines** (from macOS, after the Mac itself is set up):
 
 ```bash
-cd ~/development/rajatvig/dotfiles
-make nix/linux/install    # single-user Nix; then enable flakes (see command output)
-make nix/linux/shell      # set fish as the default shell
-make nix/linux/switch
+make machines/orb/bootstrap    # or machines/orb/nix/bootstrap, machines/orb/ubuntu/bootstrap
 ```
 
-**NixOS in OrbStack** (from macOS, after the Mac itself is set up):
-
-```bash
-orb create nixos nixos    # once, if the machine does not exist yet
-make nix/orb/switch
-```
-
-The machine needs nothing installed first: the target runs `nixos-rebuild` inside
-it against the macOS checkout.
+The machines need nothing installed first: the bootstrap creates them when they
+are missing and configures them from the macOS checkout. Every later change uses
+`make machines/orb/switch`.
 
 The GPG signing key is imported from Keybase on the first `switch`; if Keybase
 wasn't logged in, run `keybase login` and re-run the switch.

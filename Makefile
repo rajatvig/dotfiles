@@ -1,18 +1,36 @@
 CDIR := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 
-# Flake attribute names. darwin-rebuild defaults to the machine hostname, which
-# need not match the configuration name, so both are pinned explicitly.
+# Flake attribute name. darwin-rebuild defaults to the machine hostname, which
+# need not match the configuration name, so it is pinned explicitly.
 DARWIN_HOST ?= rajatvig-macbook
-HOME_CONFIG ?= rajatvig@linux
 
-# OrbStack machine name (`orb list`) and the flake attribute it is built from.
-ORB_MACHINE ?= nixos
-ORB_HOST ?= orb
-# Runs inside the machine, which sees this checkout at the same path. Flakes are
-# off on a fresh machine, so they are enabled for the command itself.
-ORB_REBUILD := orb -m $(ORB_MACHINE) env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild
+# OrbStack machines, configured from macOS. Each machine sees this checkout at
+# the same path. NAME is the machine name (`orb list`).
+ORB_NIX_MACHINE ?= nixos
+ORB_NIX_HOST ?= orb-nix
+ORB_UBUNTU_MACHINE ?= ubuntu
+ORB_UBUNTU_CONFIG ?= rajatvig@orb-ubuntu
+
+# $(call orb_ensure,DISTRO,MACHINE): create the machine unless it already exists.
+orb_ensure = orb list -q | grep -qx $(2) || orb create $(1) $(2)
+
+# Flakes are off on a fresh NixOS machine, so they are enabled for the command
+# itself. The setuid wrappers are put first on PATH so that `--sudo` never picks
+# the plain sudo binary.
+ORB_NIX_REBUILD := orb -m $(ORB_NIX_MACHINE) sh -c 'PATH=/run/wrappers/bin:$$PATH NIX_CONFIG="experimental-features = nix-command flakes" exec nixos-rebuild "$$@"' nixos-rebuild
+
+# Ubuntu is only managed at the user level, so the steps that need root are
+# plain commands sent into the machine. `orb -m` passes arguments straight
+# through, without the login shell re-parsing them as ssh would.
+ORB_UBUNTU := orb -m $(ORB_UBUNTU_MACHINE)
+# Single-user Nix is not on the PATH of a non-interactive command, and flakes
+# are off until the first home-manager switch writes nix.conf.
+ORB_UBUNTU_NIX := $(ORB_UBUNTU) env NIX_CONFIG='experimental-features = nix-command flakes' sh -c 'PATH=$$HOME/.nix-profile/bin:$$PATH exec "$$@"' sh
 
 .DEFAULT_GOAL := help
+
+# The bootstrap targets list their steps as prerequisites and rely on the order.
+.NOTPARALLEL:
 
 .PHONY: nix/check
 nix/check: ## Check nix configuration for errors
@@ -35,54 +53,74 @@ nix/update: ## Update flake lock file
 nix/repair: ## Repair corrupted nix store references
 	nix-store --verify --check-contents --repair
 
-.PHONY: nix/linux/install
-nix/linux/install: ## Install nix (single-user mode for Linux)
-	curl -L https://nixos.org/nix/install | sh -s -- --no-daemon
-	@echo ""
-	@echo "Then enable flakes:"
-	@echo "  mkdir -p ~/.config/nix"
-	@echo "  echo 'experimental-features = nix-command flakes' >> ~/.config/nix/nix.conf"
+.PHONY: machines/orb/bootstrap
+machines/orb/bootstrap: machines/orb/nix/bootstrap machines/orb/ubuntu/bootstrap ## First-time setup of every OrbStack machine (run from macOS)
 
-.PHONY: nix/linux/shell
-nix/linux/shell: ## Set fish as default shell
-	echo $$(which fish) | sudo tee -a /etc/shells
-	chsh -s $$(which fish)
+.PHONY: machines/orb/switch
+machines/orb/switch: machines/orb/nix/switch machines/orb/ubuntu/switch ## Apply the configuration to every OrbStack machine (run from macOS)
 
-.PHONY: nix/linux/switch
-nix/linux/switch: ## Apply home-manager configuration (Linux)
-	PATH="${HOME}/.nix-profile/bin:${PATH}" nix run home-manager -- switch --flake $(CDIR)#$(HOME_CONFIG)
+.PHONY: machines/orb/nix/create
+machines/orb/nix/create: ## Create the NixOS OrbStack machine if missing
+	$(call orb_ensure,nixos,$(ORB_NIX_MACHINE))
 
-.PHONY: nix/orb/switch
-nix/orb/switch: ## Rebuild and switch the OrbStack NixOS machine (run from macOS)
-	$(ORB_REBUILD) switch --flake $(CDIR)#$(ORB_HOST) --impure --sudo
+.PHONY: machines/orb/nix/bootstrap
+machines/orb/nix/bootstrap: machines/orb/nix/create machines/orb/nix/switch ## First-time setup of the NixOS OrbStack machine
 
-.PHONY: nix/orb/build
-nix/orb/build: ## Build the OrbStack NixOS machine without switching (run from macOS)
-	$(ORB_REBUILD) build --flake $(CDIR)#$(ORB_HOST) --impure
+.PHONY: machines/orb/nix/switch
+machines/orb/nix/switch: ## Rebuild and switch the NixOS OrbStack machine
+	$(ORB_NIX_REBUILD) switch --flake $(CDIR)#$(ORB_NIX_HOST) --impure --sudo
 
-.PHONY: nix/darwin/xcode
-nix/darwin/xcode: ## bootstrap xcode
+.PHONY: machines/orb/nix/build
+machines/orb/nix/build: ## Build the NixOS OrbStack machine without switching
+	$(ORB_NIX_REBUILD) build --flake $(CDIR)#$(ORB_NIX_HOST) --impure
+
+.PHONY: machines/orb/ubuntu/create
+machines/orb/ubuntu/create: ## Create the Ubuntu OrbStack machine if missing
+	$(call orb_ensure,ubuntu,$(ORB_UBUNTU_MACHINE))
+
+.PHONY: machines/orb/ubuntu/certs
+machines/orb/ubuntu/certs: ## Remove the host root CAs OrbStack copies into the Ubuntu machine
+	$(ORB_UBUNTU) sh -c 'f=/usr/local/share/ca-certificates/orbstack-extra-certs.crt; [ ! -e $$f ] || { sudo rm -f $$f && sudo update-ca-certificates --fresh >/dev/null; }'
+
+.PHONY: machines/orb/ubuntu/install
+machines/orb/ubuntu/install: ## Install single-user Nix in the Ubuntu machine if missing
+	$(ORB_UBUNTU) sh -c '[ -x $$HOME/.nix-profile/bin/nix ] || { sudo apt-get update && sudo apt-get install -y curl xz-utils && curl -L https://nixos.org/nix/install | sh -s -- --no-daemon --no-modify-profile; }'
+
+.PHONY: machines/orb/ubuntu/shell
+machines/orb/ubuntu/shell: ## Make the home-manager fish the Ubuntu machine's login shell
+	$(ORB_UBUNTU) sh -c 'fish=$$HOME/.nix-profile/bin/fish; test -x $$fish && { grep -qxF $$fish /etc/shells || echo $$fish | sudo tee -a /etc/shells >/dev/null; } && sudo chsh -s $$fish $$(id -un)'
+
+# The login shell comes last: fish only exists after the first switch.
+.PHONY: machines/orb/ubuntu/bootstrap
+machines/orb/ubuntu/bootstrap: machines/orb/ubuntu/create machines/orb/ubuntu/certs machines/orb/ubuntu/install machines/orb/ubuntu/switch machines/orb/ubuntu/shell ## First-time setup of the Ubuntu OrbStack machine
+
+.PHONY: machines/orb/ubuntu/switch
+machines/orb/ubuntu/switch: ## Apply home-manager on the Ubuntu OrbStack machine
+	$(ORB_UBUNTU_NIX) nix run home-manager -- switch -b backup --flake '$(CDIR)#$(ORB_UBUNTU_CONFIG)'
+
+.PHONY: machines/darwin/xcode
+machines/darwin/xcode: ## bootstrap xcode
 	xcode-select --install || true
 
-.PHONY: nix/darwin/brew
-nix/darwin/brew: ## install homebrew
+.PHONY: machines/darwin/brew
+machines/darwin/brew: ## install homebrew
 	/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-.PHONY: nix/darwin/install
-nix/darwin/install: ## install nix
+.PHONY: machines/darwin/install
+machines/darwin/install: ## install nix
 	curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
 
-.PHONY: nix/darwin/bootstrap
-nix/darwin/bootstrap: ## First switch on a new Mac, before darwin-rebuild is installed
+.PHONY: machines/darwin/bootstrap
+machines/darwin/bootstrap: ## First switch on a new Mac, before darwin-rebuild is installed
 	system=$$(nix build --no-link --print-out-paths $(CDIR)#darwinConfigurations.$(DARWIN_HOST).system) && \
 		sudo env $$system/sw/bin/darwin-rebuild switch --flake $(CDIR)#$(DARWIN_HOST)
 
-.PHONY: nix/darwin/switch
-nix/darwin/switch: ## Rebuild and switch nix-darwin configuration (macOS)
+.PHONY: machines/darwin/switch
+machines/darwin/switch: ## Rebuild and switch nix-darwin configuration (macOS)
 	sudo env darwin-rebuild switch --flake $(CDIR)#$(DARWIN_HOST)
 
-.PHONY: nix/darwin/build
-nix/darwin/build: ## Build nix-darwin configuration without switching
+.PHONY: machines/darwin/build
+machines/darwin/build: ## Build nix-darwin configuration without switching
 	darwin-rebuild build --flake $(CDIR)#$(DARWIN_HOST)
 
 .PHONY: garden/grow

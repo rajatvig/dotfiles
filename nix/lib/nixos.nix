@@ -2,7 +2,7 @@
 
 # Build a NixOS system for one machine, with the home-manager configuration
 # applied as part of the system. The machine itself (users, networking, boot)
-# comes from `modules`, e.g. ../../machines/orb.
+# comes from `modules`, e.g. ../../machines/orb/nix.
 { username
 , identity
   # Passed to the machine module, which creates the account.
@@ -63,6 +63,10 @@ nixpkgs.lib.nixosSystem {
           ] ++ homeModules;
 
           home.homeDirectory = homeDirectory;
+
+          # The shared session path puts /run/current-system/sw/bin first. On
+          # NixOS that shadows the setuid wrappers (sudo), so they go ahead of it.
+          home.sessionPath = nixpkgs.lib.mkBefore [ "/run/wrappers/bin" ];
         };
       };
     }
