@@ -1,0 +1,57 @@
+Can you check on the nix machine is the docker subsystem started?
+
+---
+
+I see the output oddly formatted on the shell when running the make targets. Run for nix and you can see
+
+---
+
+Also, add docker buildx and docker compose to both nix and ubuntu
+
+---
+
+That might be a quirk with ghostty but fix it. Also, on ubuntu I see 
+
+<pasted_content id="4b70">
+➜  make machines/orb/ubuntu/switch
+orb -m ubuntu env NIX_CONFIG='experimental-features = nix-command flakes' sh -c 'PATH=$HOME/.nix-profile/bin:$PATH exec "$@"' sh nix run home-manager -- switch -b backup --flake '/Users/rvig/development/rajatvig/dotfiles#rajatvig@orb-ubuntu'
+                                                                                                                                                                                                                                                 Starting Home Manager activation
+                                                                                                                                                                                                                                                                                 Activating checkFilesChanged
+       Activating checkLinkTargets
+                                  Activating writeBoundary
+                                                          Activating migrateGhAccounts
+                                                                                      Activating linkGeneration
+                                                                                                               Cleaning up orphan links from /home/rvig
+                                                                                                                                                       Creating home file links in /home/rvig
+                                                                                                                                                                                             Activating batCache
+                                                                                                                                                                                                                No themes were found in '/home/rvig/.config/bat/themes', using the default set
+                                                                                                                                                                                                                                                                                              No syntaxes were found in '/home/rvig/.config/bat/syntaxes', using the default set.
+                                                                           Writing theme set to /home/rvig/.cache/bat/themes.bin ... okay
+                                                                                                                                         Writing syntax set to /home/rvig/.cache/bat/syntaxes.bin ... okay
+                                                                                                                                                                                                          Writing metadata to folder /home/rvig/.cache/bat ... okay
+                                                                                                                                                                                                                                                                   Activating claudeCodeSettings
+                                                                                                                                                                                                                                                                                                Activating compileTerminfo
+                    "/home/rvig/.terminfo/xterm-ghostty.terminfo", line 2, col 31, terminal 'xterm-ghostty': older tic versions may treat the description field as an alias
+                                                                                                                                                                           Activating fixGnupgPermissions
+                                                                                                                                                                                                         Activating importGpgFromKeybase
+                                                                                                                                                                                                                                        Importing GPG secret key C13FDC84F25F7F3B9CF55DBFB09C1F9A7B79F225 from Keybase…
+                   keybase export failed:
+                                         2026-11-27T16:52:32.501671Z ▶ [ERRO keybase main.go:86] 001 Login required
+                                                                                                                     (re-run after 'keybase login' or starting the keybase service)
+                                                                                                                                                                                   Activating installPackages
+                                                                                                                                                                                                             replacing old 'home-manager-path'
+                                                                                                                                                                                                                                              installing 'home-manager-path'
+                                                                                                                                                                                                                                                                            Activating onFilesChange
+                                                                                                                                                                                                                                                                                                    Activating reloadSystemd
+
+                      There are 432 unread and relevant news items.
+                                                                   Read them by running the command "home-manager news".
+</pasted_content id="4b70">
+
+---
+
+We'd need that ghostty terminfo copied over as well, right? We have one in config folder
+
+---
+
+commit the changes.
