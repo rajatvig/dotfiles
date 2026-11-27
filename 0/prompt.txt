@@ -1,0 +1,56 @@
+push
+
+---
+
+just keep this in main. no branches
+
+---
+
+<pasted_content id="4b70">
+➜  make nix/orb/switch
+orb -m nixos env NIX_CONFIG='experimental-features = nix-command flakes' nixos-rebuild switch --flake /Users/rvig/development/rajatvig/dotfiles#orb --impure --sudo
+building the system configuration...
+                                    sudo: /run/current-system/sw/bin/sudo must be owned by uid 0 and have the setuid bit set
+          Command 'sudo nix-env -p /nix/var/nix/profiles/system --set /nix/store/2rh5ha6iqm4s6jmlbsvrff7yqyhrmqjb-nixos-system-nixos-lxc-26.11.20261122.619c39f' returned non-zero exit status 1.
+                                                                               make: *** [Makefile:57: nix/orb/switch] Error 1
+</pasted_content id="4b70">
+
+---
+
+What would the bootstrap and config look on a Ubuntu from Orb?
+
+---
+
+That'd be nice. I'd like the make target to configure both the Orb machines. Though the make targets might need a restructure for machines/orb/nix and machines/orb/ubuntu and machines/macos etc, right?
+
+---
+
+Why do I have a shell script and not a nix file?
+
+---
+
+That'd be ok but we can using make + ssh configure the bootstrap for Ubuntu from the outside, right?
+
+---
+
+We can drop the single user linux targets now as they are not used and we have those in examples.
+
+---
+
+Also, the make targets should be machines/orb/nix and nix/orb/nix and so on
+
+---
+
+The target names too machines/orb/nix and so on
+
+---
+
+since you did a machines/orb/ubuntu/create, we can do one for nixos as well.
+
+---
+
+Same for darwin. machines/darwin/... for ubuntu, move the shell and certs and create as part of bootstrap vs always as part of switch
+
+---
+
+commit the changes, not push
