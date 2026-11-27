@@ -31,7 +31,7 @@ in
 
   users.users.${username} = {
     inherit uid;
-    extraGroups = [ "wheel" "orbstack" "audio" ];
+    extraGroups = [ "wheel" "orbstack" "audio" "docker" ];
 
     # OrbStack reuses the macOS uid, which is below the normal-user range, so
     # isNormalUser is spelled out by hand.
@@ -44,6 +44,10 @@ in
   };
 
   security.sudo.wheelNeedsPassword = false;
+
+  # Native Docker daemon inside the machine; the package includes the CLI with
+  # the compose and buildx plugins. On macOS the daemon comes from Colima.
+  virtualisation.docker.enable = true;
 
   # OrbStack's generated configuration warns that mutable users cause bugs.
   users.mutableUsers = false;

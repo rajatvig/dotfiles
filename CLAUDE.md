@@ -81,12 +81,15 @@ config/             # Source dotfiles (symlinked by home-manager)
 - Never copy `/etc/nixos/configuration.nix` into this repository: OrbStack writes the host's custom root
   CAs into it, which ties it to one employer.
 - `machines/orb/ubuntu` is a home-manager module for the Ubuntu machine, which is home-manager only
-  (`homeConfigurations."rajatvig@orb-ubuntu"`). The steps Nix cannot do there (installing Nix, the trust
-  store, the login shell) are the `machines/orb/ubuntu/{certs,install,shell}` Makefile targets, sent in with
+  (`homeConfigurations."rajatvig@orb-ubuntu"`). The steps Nix cannot do there (installing Nix and Docker, the
+  trust store, the login shell) are the `machines/orb/ubuntu/{certs,install,docker,shell}` Makefile targets, sent in with
   `orb -m` and run by `machines/orb/ubuntu/bootstrap`; there is no bootstrap script. Keep each of them safe
   to re-run.
 - OrbStack puts the same root CAs in Ubuntu's trust store as `orbstack-extra-certs.crt`;
   `machines/orb/ubuntu/certs` removes it.
+- Docker runs natively in both machines: `virtualisation.docker` in `machines/orb/nix`, and Ubuntu's own
+  `docker.io` packages installed by `machines/orb/ubuntu/docker`. On the Mac it comes from Colima
+  (`modules/darwin/colima.nix`).
 - The machines have no `make` or `git`; drive them from macOS with the `machines/orb/*` targets.
 - Make targets are named after the machine: `machines/darwin/*` for the Mac and `machines/orb/<name>/*` for
   the OrbStack machines. The Mac has no folder under `machines/`: it has no machine-specific module, only

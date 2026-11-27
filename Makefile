@@ -86,13 +86,17 @@ machines/orb/ubuntu/certs: ## Remove the host root CAs OrbStack copies into the 
 machines/orb/ubuntu/install: ## Install single-user Nix in the Ubuntu machine if missing
 	$(ORB_UBUNTU) sh -c '[ -x $$HOME/.nix-profile/bin/nix ] || { sudo apt-get update && sudo apt-get install -y curl xz-utils && curl -L https://nixos.org/nix/install | sh -s -- --no-daemon --no-modify-profile; }'
 
+.PHONY: machines/orb/ubuntu/docker
+machines/orb/ubuntu/docker: ## Install Docker from Ubuntu's packages in the Ubuntu machine if missing
+	$(ORB_UBUNTU) sh -c 'command -v dockerd >/dev/null || { sudo apt-get update && sudo apt-get install -y docker.io docker-compose-v2 docker-buildx; }; sudo usermod -aG docker $$(id -un)'
+
 .PHONY: machines/orb/ubuntu/shell
 machines/orb/ubuntu/shell: ## Make the home-manager fish the Ubuntu machine's login shell
 	$(ORB_UBUNTU) sh -c 'fish=$$HOME/.nix-profile/bin/fish; test -x $$fish && { grep -qxF $$fish /etc/shells || echo $$fish | sudo tee -a /etc/shells >/dev/null; } && sudo chsh -s $$fish $$(id -un)'
 
 # The login shell comes last: fish only exists after the first switch.
 .PHONY: machines/orb/ubuntu/bootstrap
-machines/orb/ubuntu/bootstrap: machines/orb/ubuntu/create machines/orb/ubuntu/certs machines/orb/ubuntu/install machines/orb/ubuntu/switch machines/orb/ubuntu/shell ## First-time setup of the Ubuntu OrbStack machine
+machines/orb/ubuntu/bootstrap: machines/orb/ubuntu/create machines/orb/ubuntu/certs machines/orb/ubuntu/install machines/orb/ubuntu/docker machines/orb/ubuntu/switch machines/orb/ubuntu/shell ## First-time setup of the Ubuntu OrbStack machine
 
 .PHONY: machines/orb/ubuntu/switch
 machines/orb/ubuntu/switch: ## Apply home-manager on the Ubuntu OrbStack machine

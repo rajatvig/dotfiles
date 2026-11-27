@@ -58,7 +58,7 @@ make machines/orb/switch            # Apply the configuration to every OrbStack 
 make machines/orb/nix/bootstrap     # NixOS: create the machine, then switch
 make machines/orb/nix/switch        # NixOS: rebuild and switch the whole system
 make machines/orb/nix/build         # NixOS: build without switching
-make machines/orb/ubuntu/bootstrap  # Ubuntu: create, drop host CAs, install Nix, switch, set fish
+make machines/orb/ubuntu/bootstrap  # Ubuntu: create, drop host CAs, install Nix and Docker, switch, set fish
 make machines/orb/ubuntu/switch     # Ubuntu: apply home-manager
 ```
 
@@ -67,10 +67,11 @@ mounts at the same path. `bootstrap` is the first run and is safe to repeat;
 `switch` only applies the configuration:
 
 - **NixOS** (`machines/orb/nix`) is managed whole. The system replaces the
-  configuration OrbStack generated, enables flakes, and sets fish as the login shell.
+  configuration OrbStack generated, enables flakes and Docker, and sets fish as the
+  login shell.
 - **Ubuntu** (`machines/orb/ubuntu`) is managed at the user level. Its bootstrap
-  installs single-user Nix, applies the home-manager configuration, and sets fish as
-  the login shell; packages from `apt` are not managed.
+  installs single-user Nix and Docker (from `apt`), applies the home-manager
+  configuration, and sets fish as the login shell; other `apt` packages are not managed.
 
 `ORB_NIX_MACHINE` (default `nixos`) and `ORB_UBUNTU_MACHINE` (default `ubuntu`)
 select the machines. Both leave out the host root CAs that OrbStack copies into a
