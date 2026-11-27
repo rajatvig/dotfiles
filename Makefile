@@ -11,18 +11,26 @@ ORB_NIX_HOST ?= orb-nix
 ORB_UBUNTU_MACHINE ?= ubuntu
 ORB_UBUNTU_CONFIG ?= rajatvig@orb-ubuntu
 
+# With a terminal attached, orb switches it to raw mode and relies on the
+# machine to end lines with a carriage return; in Ghostty that leaves the output
+# stair-stepped. Nothing here is interactive, so every stream is detached from
+# the terminal: stdin is closed and the output goes through cat. pipefail keeps
+# the exit status of the orb command.
+ORB := set -o pipefail; orb
+ORB_NOTTY := </dev/null 2>&1 | cat
+
 # $(call orb_ensure,DISTRO,MACHINE): create the machine unless it already exists.
 orb_ensure = orb list -q | grep -qx $(2) || orb create $(1) $(2)
 
 # Flakes are off on a fresh NixOS machine, so they are enabled for the command
 # itself. The setuid wrappers are put first on PATH so that `--sudo` never picks
 # the plain sudo binary.
-ORB_NIX_REBUILD := orb -m $(ORB_NIX_MACHINE) sh -c 'PATH=/run/wrappers/bin:$$PATH NIX_CONFIG="experimental-features = nix-command flakes" exec nixos-rebuild "$$@"' nixos-rebuild
+ORB_NIX_REBUILD := $(ORB) -m $(ORB_NIX_MACHINE) sh -c 'PATH=/run/wrappers/bin:$$PATH NIX_CONFIG="experimental-features = nix-command flakes" exec nixos-rebuild "$$@"' nixos-rebuild
 
 # Ubuntu is only managed at the user level, so the steps that need root are
-# plain commands sent into the machine. `orb -m` passes arguments straight
-# through, without the login shell re-parsing them as ssh would.
-ORB_UBUNTU := orb -m $(ORB_UBUNTU_MACHINE)
+# plain commands sent into the machine. `orb -m` quotes its arguments for the
+# machine's login shell, so they arrive intact whether that is bash or fish.
+ORB_UBUNTU := $(ORB) -m $(ORB_UBUNTU_MACHINE)
 # Single-user Nix is not on the PATH of a non-interactive command, and flakes
 # are off until the first home-manager switch writes nix.conf.
 ORB_UBUNTU_NIX := $(ORB_UBUNTU) env NIX_CONFIG='experimental-features = nix-command flakes' sh -c 'PATH=$$HOME/.nix-profile/bin:$$PATH exec "$$@"' sh
@@ -68,11 +76,11 @@ machines/orb/nix/bootstrap: machines/orb/nix/create machines/orb/nix/switch ## F
 
 .PHONY: machines/orb/nix/switch
 machines/orb/nix/switch: ## Rebuild and switch the NixOS OrbStack machine
-	$(ORB_NIX_REBUILD) switch --flake $(CDIR)#$(ORB_NIX_HOST) --impure --sudo
+	$(ORB_NIX_REBUILD) switch --flake $(CDIR)#$(ORB_NIX_HOST) --impure --sudo $(ORB_NOTTY)
 
 .PHONY: machines/orb/nix/build
 machines/orb/nix/build: ## Build the NixOS OrbStack machine without switching
-	$(ORB_NIX_REBUILD) build --flake $(CDIR)#$(ORB_NIX_HOST) --impure
+	$(ORB_NIX_REBUILD) build --flake $(CDIR)#$(ORB_NIX_HOST) --impure $(ORB_NOTTY)
 
 .PHONY: machines/orb/ubuntu/create
 machines/orb/ubuntu/create: ## Create the Ubuntu OrbStack machine if missing
@@ -80,19 +88,19 @@ machines/orb/ubuntu/create: ## Create the Ubuntu OrbStack machine if missing
 
 .PHONY: machines/orb/ubuntu/certs
 machines/orb/ubuntu/certs: ## Remove the host root CAs OrbStack copies into the Ubuntu machine
-	$(ORB_UBUNTU) sh -c 'f=/usr/local/share/ca-certificates/orbstack-extra-certs.crt; [ ! -e $$f ] || { sudo rm -f $$f && sudo update-ca-certificates --fresh >/dev/null; }'
+	$(ORB_UBUNTU) sh -c 'f=/usr/local/share/ca-certificates/orbstack-extra-certs.crt; [ ! -e $$f ] || { sudo rm -f $$f && sudo update-ca-certificates --fresh >/dev/null; }' $(ORB_NOTTY)
 
 .PHONY: machines/orb/ubuntu/install
 machines/orb/ubuntu/install: ## Install single-user Nix in the Ubuntu machine if missing
-	$(ORB_UBUNTU) sh -c '[ -x $$HOME/.nix-profile/bin/nix ] || { sudo apt-get update && sudo apt-get install -y curl xz-utils && curl -L https://nixos.org/nix/install | sh -s -- --no-daemon --no-modify-profile; }'
+	$(ORB_UBUNTU) sh -c '[ -x $$HOME/.nix-profile/bin/nix ] || { sudo apt-get update && sudo apt-get install -y curl xz-utils && curl -L https://nixos.org/nix/install | sh -s -- --no-daemon --no-modify-profile; }' $(ORB_NOTTY)
 
 .PHONY: machines/orb/ubuntu/docker
 machines/orb/ubuntu/docker: ## Install Docker from Ubuntu's packages in the Ubuntu machine if missing
-	$(ORB_UBUNTU) sh -c 'command -v dockerd >/dev/null || { sudo apt-get update && sudo apt-get install -y docker.io docker-compose-v2 docker-buildx; }; sudo usermod -aG docker $$(id -un)'
+	$(ORB_UBUNTU) sh -c 'command -v dockerd >/dev/null || { sudo apt-get update && sudo apt-get install -y docker.io docker-compose-v2 docker-buildx; }; sudo usermod -aG docker $$(id -un)' $(ORB_NOTTY)
 
 .PHONY: machines/orb/ubuntu/shell
 machines/orb/ubuntu/shell: ## Make the home-manager fish the Ubuntu machine's login shell
-	$(ORB_UBUNTU) sh -c 'fish=$$HOME/.nix-profile/bin/fish; test -x $$fish && { grep -qxF $$fish /etc/shells || echo $$fish | sudo tee -a /etc/shells >/dev/null; } && sudo chsh -s $$fish $$(id -un)'
+	$(ORB_UBUNTU) sh -c 'fish=$$HOME/.nix-profile/bin/fish; test -x $$fish && { grep -qxF $$fish /etc/shells || echo $$fish | sudo tee -a /etc/shells >/dev/null; } && sudo chsh -s $$fish $$(id -un)' $(ORB_NOTTY)
 
 # The login shell comes last: fish only exists after the first switch.
 .PHONY: machines/orb/ubuntu/bootstrap
@@ -100,7 +108,7 @@ machines/orb/ubuntu/bootstrap: machines/orb/ubuntu/create machines/orb/ubuntu/ce
 
 .PHONY: machines/orb/ubuntu/switch
 machines/orb/ubuntu/switch: ## Apply home-manager on the Ubuntu OrbStack machine
-	$(ORB_UBUNTU_NIX) nix run home-manager -- switch -b backup --flake '$(CDIR)#$(ORB_UBUNTU_CONFIG)'
+	$(ORB_UBUNTU_NIX) nix run home-manager -- switch -b backup --flake '$(CDIR)#$(ORB_UBUNTU_CONFIG)' $(ORB_NOTTY)
 
 .PHONY: machines/darwin/xcode
 machines/darwin/xcode: ## bootstrap xcode
