@@ -70,24 +70,6 @@ trees:
     url: "git@github.com:mitchellh/libxev.git"
   development/languages/zig-zml:
     url: "git@github.com:zml/zml.git"
-  development/libraries/cron:
-    url: "git@github.com:robfig/cron.git"
-  development/libraries/driveshaft:
-    url: "git@github.com:keyurdg/driveshaft.git"
-  development/libraries/gearman-exporter:
-    url: "git@github.com:bakins/gearman-exporter.git"
-  development/libraries/gearmand:
-    url: "git@github.com:gearman/gearmand.git"
-  development/libraries/grafonnet-lib:
-    url: "git@github.com:grafana/grafonnet-lib.git"
-  development/libraries/jsoncpp:
-    url: "git@github.com:cschuet/jsoncpp.git"
-  development/libraries/jsonnet-libs:
-    url: "git@github.com:grafana/jsonnet-libs.git"
-  development/libraries/prometheus-cpp:
-    url: "git@github.com:jupp0r/prometheus-cpp.git"
-  development/libraries/snyder:
-    url: "git@github.com:mrtazz/snyder.git"
   development/tools/ohmyzsh:
     url: "git@github.com:ohmyzsh/ohmyzsh.git"
   development/tutorials/chef-ha-migration:
@@ -333,10 +315,6 @@ trees:
       fork: "git@github.com:rajatvig/istio.git"
   study/documents:
     url: "git@github.com:rajatvig/documents.git"
-  study/dotfiles-workstation:
-    url: "git@github.com:rajatvig/dotfiles-workstation.git"
-  study/langserve:
-    url: "git@github.com:rajatvig/langchain-demo.git"
   substrate/agent-substrate:
     url: "https://github.com/agent-substrate/substrate"
   substrate/ax:
