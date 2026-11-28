@@ -41,21 +41,13 @@ trees:
   build-deploy/buildkite/monorepo-diff-buildkite-plugin:
     remotes:
       fork: "git@github.com:rajatvig/monorepo-diff-buildkite-plugin-new.git"
-      upstream: "git@github.com:chronotc/monorepo-diff-buildkite-plugin.git"
-      upstream2: "git@github.com:buildkite-plugins/monorepo-diff-buildkite-plugin.git"
-    url: "git@github.com:rajatvig/monorepo-diff-buildkite-plugin.git"
+    url: "git@github.com:buildkite-plugins/monorepo-diff-buildkite-plugin.git"
   build-deploy/chainguard/images:
     url: "git@github.com:chainguard-images/images.git"
   build-deploy/chainguard/os:
     remotes:
       fork: "https://github.com/rajatvig/os.git"
     url: "git@github.com:wolfi-dev/os.git"
-  demos/mesh/bb:
-    remotes:
-      self: "git@github.com:rajatvig/bb.git"
-    url: "git@github.com:BuoyantIO/bb.git"
-  demos/ml/patronus:
-    url: "git@github.com:rajatvig/patronus-ai.git"
   development/databases/cockroach:
     url: "git@github.com:cockroachdb/cockroach.git"
   development/editors/doomemacs:
