@@ -55,6 +55,7 @@ make machines/darwin/build   # Build configuration without switching
 ```bash
 make machines/orb/bootstrap         # First-time setup of every OrbStack machine
 make machines/orb/switch            # Apply the configuration to every OrbStack machine
+make machines/orb/gpg               # Copy the GPG signing key from the Mac into every machine
 make machines/orb/nix/bootstrap     # NixOS: create the machine, then switch
 make machines/orb/nix/switch        # NixOS: rebuild and switch the whole system
 make machines/orb/nix/build         # NixOS: build without switching
@@ -72,6 +73,11 @@ mounts at the same path. `bootstrap` is the first run and is safe to repeat;
 - **Ubuntu** (`machines/orb/ubuntu`) is managed at the user level. Its bootstrap
   installs single-user Nix and Docker (from `apt`), applies the home-manager
   configuration, and sets fish as the login shell; other `apt` packages are not managed.
+
+Each bootstrap ends by copying the GPG signing key from the Mac's keyring into the
+machine (`machines/orb/{nix,ubuntu}/gpg`, skipped when the key is already there), so
+commits made inside sign with the same key. `ORB_GPG_KEYS` names other keys to copy.
+SSH needs nothing: OrbStack forwards the Mac's SSH agent into its machines.
 
 `ORB_NIX_MACHINE` (default `nixos`) and `ORB_UBUNTU_MACHINE` (default `ubuntu`)
 select the machines. Both leave out the host root CAs that OrbStack copies into a

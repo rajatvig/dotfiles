@@ -18,6 +18,7 @@ through `lib.mkDarwin`, `lib.mkHome`, and `lib.mkNixos` (see Layering below).
 - `make machines/orb/switch` - Apply the configuration to every OrbStack machine
 - `make machines/orb/nix/switch` - Rebuild and switch the NixOS machine (`machines/orb/nix/build` to build only)
 - `make machines/orb/ubuntu/switch` - Apply home-manager on the Ubuntu machine
+- `make machines/orb/gpg` - Copy the GPG signing key from the Mac into every OrbStack machine
 
 Each machine also has a `bootstrap` target for the first run: it creates the machine when missing, does the
 one-time setup, and then switches. `switch` assumes the machine is already bootstrapped.
@@ -90,7 +91,12 @@ config/             # Source dotfiles (symlinked by home-manager)
 - Docker runs natively in both machines: `virtualisation.docker` in `machines/orb/nix`, and Ubuntu's own
   `docker.io` packages installed by `machines/orb/ubuntu/docker`. On the Mac it comes from Colima
   (`modules/darwin/colima.nix`).
-- The machines have no `make` or `git`; drive them from macOS with the `machines/orb/*` targets.
+- Keys come from the Mac: OrbStack forwards its SSH agent into the machines, and
+  `machines/orb/{nix,ubuntu}/gpg` (the last bootstrap step) pipes the GPG signing key from the Mac's
+  keyring into a machine that lacks it. Keybase is not logged in inside the machines, so the
+  `importGpgFromKeybase` activation skips there. `ORB_GPG_KEYS` overrides the default, which is the
+  key the machine's git signs with.
+- The machines have no `make`; drive them from macOS with the `machines/orb/*` targets.
 - Make targets are named after the machine: `machines/darwin/*` for the Mac and `machines/orb/<name>/*` for
   the OrbStack machines. The Mac has no folder under `machines/`: it has no machine-specific module, only
   its `mkDarwin` call in `flake.nix`.

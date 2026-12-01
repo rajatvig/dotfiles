@@ -98,5 +98,8 @@ The machines need nothing installed first: the bootstrap creates them when they
 are missing and configures them from the macOS checkout. Every later change uses
 `make machines/orb/switch`.
 
-The GPG signing key is imported from Keybase on the first `switch`; if Keybase
-wasn't logged in, run `keybase login` and re-run the switch.
+On the Mac the GPG signing key is imported from Keybase on the first `switch`; if
+Keybase wasn't logged in, run `keybase login` and re-run the switch. The OrbStack
+machines get the key from the Mac's keyring instead, as the last bootstrap step
+(`make machines/orb/gpg` to repeat it), and use the Mac's SSH agent, which OrbStack
+forwards.

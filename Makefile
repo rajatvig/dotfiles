@@ -35,6 +35,25 @@ ORB_UBUNTU := $(ORB) -m $(ORB_UBUNTU_MACHINE)
 # are off until the first home-manager switch writes nix.conf.
 ORB_UBUNTU_NIX := $(ORB_UBUNTU) env NIX_CONFIG='experimental-features = nix-command flakes' sh -c 'PATH=$$HOME/.nix-profile/bin:$$PATH exec "$$@"' sh
 
+# $(call orb_gpg,MACHINE): copy GPG secret keys from this Mac's keyring into the
+# machine, skipping the ones it already has. The keys are ORB_GPG_KEYS, or by
+# default the one the machine's git signs with. The machines cannot reach the
+# Mac's gpg-agent and Keybase is not logged in there, so the key is piped across.
+# --batch stores a passphrase-protected key as it is, without asking for it.
+ORB_GPG_KEYS ?=
+define orb_gpg
+set -e -o pipefail; \
+keys="$(ORB_GPG_KEYS)"; [ -n "$$keys" ] || keys=$$(orb -m $(1) git config --global user.signingkey </dev/null); \
+for key in $$keys; do \
+	if orb -m $(1) gpg --list-secret-keys $$key </dev/null >/dev/null 2>&1; then \
+		echo "GPG key $$key is already in $(1)"; \
+	else \
+		echo "Copying GPG key $$key to $(1)"; \
+		gpg --export-secret-keys $$key | orb -m $(1) gpg --batch --import 2>&1 | cat; \
+	fi; \
+done
+endef
+
 .DEFAULT_GOAL := help
 
 # The bootstrap targets list their steps as prerequisites and rely on the order.
@@ -64,6 +83,9 @@ nix/repair: ## Repair corrupted nix store references
 .PHONY: machines/orb/bootstrap
 machines/orb/bootstrap: machines/orb/nix/bootstrap machines/orb/ubuntu/bootstrap ## First-time setup of every OrbStack machine (run from macOS)
 
+.PHONY: machines/orb/gpg
+machines/orb/gpg: machines/orb/nix/gpg machines/orb/ubuntu/gpg ## Copy the GPG signing key from the Mac into every OrbStack machine
+
 .PHONY: machines/orb/switch
 machines/orb/switch: machines/orb/nix/switch machines/orb/ubuntu/switch ## Apply the configuration to every OrbStack machine (run from macOS)
 
@@ -72,7 +94,7 @@ machines/orb/nix/create: ## Create the NixOS OrbStack machine if missing
 	$(call orb_ensure,nixos,$(ORB_NIX_MACHINE))
 
 .PHONY: machines/orb/nix/bootstrap
-machines/orb/nix/bootstrap: machines/orb/nix/create machines/orb/nix/switch ## First-time setup of the NixOS OrbStack machine
+machines/orb/nix/bootstrap: machines/orb/nix/create machines/orb/nix/switch machines/orb/nix/gpg ## First-time setup of the NixOS OrbStack machine
 
 .PHONY: machines/orb/nix/switch
 machines/orb/nix/switch: ## Rebuild and switch the NixOS OrbStack machine
@@ -81,6 +103,10 @@ machines/orb/nix/switch: ## Rebuild and switch the NixOS OrbStack machine
 .PHONY: machines/orb/nix/build
 machines/orb/nix/build: ## Build the NixOS OrbStack machine without switching
 	$(ORB_NIX_REBUILD) build --flake $(CDIR)#$(ORB_NIX_HOST) --impure $(ORB_NOTTY)
+
+.PHONY: machines/orb/nix/gpg
+machines/orb/nix/gpg: ## Copy the GPG signing key from the Mac into the NixOS machine if missing
+	@$(call orb_gpg,$(ORB_NIX_MACHINE))
 
 .PHONY: machines/orb/ubuntu/create
 machines/orb/ubuntu/create: ## Create the Ubuntu OrbStack machine if missing
@@ -102,9 +128,14 @@ machines/orb/ubuntu/docker: ## Install Docker from Ubuntu's packages in the Ubun
 machines/orb/ubuntu/shell: ## Make the home-manager fish the Ubuntu machine's login shell
 	$(ORB_UBUNTU) sh -c 'fish=$$HOME/.nix-profile/bin/fish; test -x $$fish && { grep -qxF $$fish /etc/shells || echo $$fish | sudo tee -a /etc/shells >/dev/null; } && sudo chsh -s $$fish $$(id -un)' $(ORB_NOTTY)
 
-# The login shell comes last: fish only exists after the first switch.
+.PHONY: machines/orb/ubuntu/gpg
+machines/orb/ubuntu/gpg: ## Copy the GPG signing key from the Mac into the Ubuntu machine if missing
+	@$(call orb_gpg,$(ORB_UBUNTU_MACHINE))
+
+# The GPG key and the login shell come last: gpg, git and fish only exist after
+# the first switch.
 .PHONY: machines/orb/ubuntu/bootstrap
-machines/orb/ubuntu/bootstrap: machines/orb/ubuntu/create machines/orb/ubuntu/certs machines/orb/ubuntu/install machines/orb/ubuntu/docker machines/orb/ubuntu/switch machines/orb/ubuntu/shell ## First-time setup of the Ubuntu OrbStack machine
+machines/orb/ubuntu/bootstrap: machines/orb/ubuntu/create machines/orb/ubuntu/certs machines/orb/ubuntu/install machines/orb/ubuntu/docker machines/orb/ubuntu/switch machines/orb/ubuntu/gpg machines/orb/ubuntu/shell ## First-time setup of the Ubuntu OrbStack machine
 
 .PHONY: machines/orb/ubuntu/switch
 machines/orb/ubuntu/switch: ## Apply home-manager on the Ubuntu OrbStack machine
