@@ -1,0 +1,9 @@
+Two things to investigate. Can I default all docker builds and runs to Colima based on the directory I am in similar to how Git keys are used? So Etsy uses Colima and other using Orb. Also, for the Orb VMs can I have them reuse the GitHub SSH and GPG Keys from my laptop vs creating new ones?
+
+---
+
+Do option 1 for GPG and do the mise bit for Colima but that would be in the Etsy dotfiles repo, right?
+
+---
+
+Push changes in both repos
