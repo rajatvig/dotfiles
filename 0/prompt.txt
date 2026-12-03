@@ -1,0 +1,21 @@
+Why does the bootstrap file here still refer to using keybase to login? I thought we changed it or did it only change on the rvig-dotfiles?
+
+---
+
+The GPG bits are not required to bootstrap and are only required after bootstrapping so the GPG bits can move to the main readme keeping the bootstrap strictly about GH and keys
+
+---
+
+Drop the bootstrap docs from there and trim the readme as well there to cover just what it has and make targets
+
+---
+
+Remember to note the docker socket and git email in the rvig-dotfiles
+
+---
+
+yes
+
+---
+
+push too
