@@ -11,7 +11,6 @@ settings live in small downstream flakes that consume `lib.mkDarwin`,
 ## Prerequisites
 
 - [Nix](https://nixos.org/download.html) with flakes enabled
-- [Keybase](https://keybase.io/), logged in — the GPG signing key is imported from it
 - [GitHub CLI](https://cli.github.com/), logged in with `gh auth login` — the token
   is kept in the OS keychain
 - **macOS**: Xcode Command Line Tools and [nix-darwin](https://github.com/LnL7/nix-darwin)
@@ -19,9 +18,9 @@ settings live in small downstream flakes that consume `lib.mkDarwin`,
 
 ## Quick Start
 
-> Fresh machine (no GPG key / no SSH key / no `gh` auth yet)? Start with
-> [BOOTSTRAP.md](BOOTSTRAP.md) — it generates the SSH key, logs `gh` in, and imports
-> the GPG signing key from Keybase.
+> Fresh machine (no SSH key / no `gh` auth yet)? Start with
+> [BOOTSTRAP.md](BOOTSTRAP.md) — it generates the SSH key, logs `gh` in, and runs the
+> first switch. Then set up the [GPG signing key](#gpg-signing-key).
 
 **macOS:**
 
@@ -40,6 +39,27 @@ make machines/orb/switch     # every later change
 
 A standalone Linux host is configured from a downstream flake; [examples/](examples/README.md)
 has the `nix/linux/*` targets for one.
+
+## GPG Signing Key
+
+Commits are signed with the GPG key named in `identity.gpgKey`, which is held in
+[Keybase](https://keybase.io/). It is not needed to bootstrap a machine, only to
+commit from it, so set it up once after the first switch:
+
+```bash
+keybase login
+keybase status               # confirm you're logged in
+make machines/darwin/switch  # imports the key into ~/.gnupg
+```
+
+The first switch installs Keybase (the cask on macOS, the `keybase` CLI on Linux).
+Every switch then runs the `importGpgFromKeybase` activation, which imports the key
+when it is missing from `~/.gnupg` and Keybase is logged in, and otherwise skips
+without failing the switch.
+
+The OrbStack machines do not log in to Keybase: their bootstrap copies the key from
+the Mac's keyring instead (`make machines/orb/gpg` to repeat it), so import it on the
+Mac first. A downstream layer lists any extra keys in `programs.gpg.keybaseKeys`.
 
 ## Available Commands
 

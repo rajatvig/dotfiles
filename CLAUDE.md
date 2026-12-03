@@ -132,13 +132,16 @@ There is **no sops**, and nothing in the git repo holds secrets. Two stores are 
 
 ### Fresh-machine bootstrap
 
-1. `keybase login` — needed for the GPG signing key.
-2. Install `gh` (`brew install gh` on macOS) and run `gh auth login`, which is enough
+`BOOTSTRAP.md` covers only the SSH key and `gh`; the GPG key is a post-bootstrap step
+documented in the ReadMe ("GPG Signing Key"). Keep GPG and Keybase out of `BOOTSTRAP.md`.
+
+1. Install `gh` (`brew install gh` on macOS) and run `gh auth login`, which is enough
    to register the SSH key and clone this repository.
-3. `make machines/darwin/bootstrap` on a new Mac (`darwin-rebuild` is not installed yet; later
-   `make machines/darwin/switch`) / `make machines/orb/switch` (OrbStack machines) — the GPG
-   signing key is imported from Keybase by the `gpg.nix` activation. Full
+2. `make machines/darwin/bootstrap` on a new Mac (`darwin-rebuild` is not installed yet; later
+   `make machines/darwin/switch`) / `make machines/orb/bootstrap` (OrbStack machines). Full
    step-by-step: see `BOOTSTRAP.md`.
+3. After the first switch: `keybase login`, then switch again — the GPG signing key is
+   imported from Keybase by the `gpg.nix` activation.
 
 ## Important Details
 

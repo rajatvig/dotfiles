@@ -1,27 +1,15 @@
 # Bootstrap
 
 Steps to bring up a fresh machine — a new **macOS** Mac or a **Linux** host.
-Two credentials are needed: a `gh` token, obtained with `gh auth login` and kept
-in the OS keychain, and the GPG signing key, which lives in Keybase and is
-imported by the `gpg.nix` activation during `make … switch`.
+Two credentials are needed to clone and apply this repository: an SSH key, and a
+`gh` token, obtained with `gh auth login` and kept in the OS keychain. The GPG
+signing key is not part of the bootstrap; set it up after the first switch (see
+[GPG Signing Key](ReadMe.md#gpg-signing-key)).
 
 This repository always lives at `~/development/rajatvig/dotfiles`. A downstream
 layer for a work or personal machine is its own repository, checked out beside
 it under a different name, and carries its own bootstrap notes; the steps below
 cover this repository on its own.
-
-## Prerequisites
-
-Keybase holds the GPG signing key. Log in before the first switch and the key is
-imported during it:
-
-```bash
-keybase login
-keybase status   # confirm you're logged in before continuing
-```
-
-On macOS, step 1 installs Keybase. On Linux the `keybase` CLI arrives with the
-first switch, so log in after it and switch again.
 
 ## 1. macOS only: install the toolchain
 
@@ -29,7 +17,6 @@ first switch, so log in after it and switch again.
 xcode-select --install || true
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 brew install gh
-brew install --cask keybase
 ```
 
 > On Linux, install `gh` from the distribution's packages instead. Either way this
@@ -98,8 +85,11 @@ The machines need nothing installed first: the bootstrap creates them when they
 are missing and configures them from the macOS checkout. Every later change uses
 `make machines/orb/switch`.
 
-On the Mac the GPG signing key is imported from Keybase on the first `switch`; if
-Keybase wasn't logged in, run `keybase login` and re-run the switch. The OrbStack
-machines get the key from the Mac's keyring instead, as the last bootstrap step
-(`make machines/orb/gpg` to repeat it), and use the Mac's SSH agent, which OrbStack
-forwards.
+The machines need no SSH key of their own: OrbStack forwards the Mac's SSH agent
+into them.
+
+## Next
+
+Commits are signed, so import the GPG signing key before the first commit: see
+[GPG Signing Key](ReadMe.md#gpg-signing-key). Do it before bootstrapping the
+OrbStack machines, whose last bootstrap step copies that key from the Mac.
