@@ -1,0 +1,62 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "01M9NNWVBCRZ3EA98KWMWPCRY8",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 6,
+  "files_touched": [
+    "CLAUDE.md",
+    "flake.lock",
+    "flake.nix",
+    "machines/orb/ubuntu/default.nix",
+    "nix/home.nix",
+    "nix/lib/cache.nix",
+    "nix/lib/darwin.nix",
+    "nix/lib/home.nix",
+    "nix/lib/llm-agents.nix",
+    "nix/lib/nixos.nix",
+    "nix/modules/darwin/configuration.nix",
+    "nix/modules/darwin/homebrew.nix",
+    "nix/modules/home/ai-tools.nix",
+    "nix/modules/home/claude-code.nix",
+    "nix/modules/home/packages.nix"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 76,
+    "cache_creation_tokens": 108099,
+    "cache_read_tokens": 3251975,
+    "output_tokens": 26825,
+    "api_call_count": 32,
+    "subagent_tokens": {
+      "input_tokens": 4,
+      "cache_creation_tokens": 30453,
+      "cache_read_tokens": 4751,
+      "output_tokens": 2451,
+      "api_call_count": 2
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 183,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 187,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
