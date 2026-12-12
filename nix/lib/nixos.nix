@@ -18,9 +18,11 @@ let
   inherit (inputs)
     nixpkgs
     home-manager
-    nix-ai-tools
+    llm-agents
     fenix
     ;
+
+  cache = import ./cache.nix;
 
   specialArgs = {
     inherit
@@ -38,11 +40,13 @@ nixpkgs.lib.nixosSystem {
   modules = [
     {
       nixpkgs.config.allowUnfree = true;
+      nix.settings = {
+        extra-substituters = cache.substituters;
+        extra-trusted-public-keys = cache.trusted-public-keys;
+      };
       nixpkgs.overlays = [
         fenix.overlays.default
-        (final: prev: {
-          claude-code = nix-ai-tools.packages.${system}.claude-code;
-        })
+        (import ./llm-agents.nix llm-agents)
       ];
     }
 

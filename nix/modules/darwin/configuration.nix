@@ -1,5 +1,8 @@
 { pkgs, username, uid, ... }:
 
+let
+  cache = import ../../lib/cache.nix;
+in
 {
   # ============================================================================
   # Module Imports
@@ -42,6 +45,18 @@
   # Disable nix-darwin's Nix management (using Determinate Nix)
   # Nix is managed by Determinate Nix installer via /etc/nix/nix.conf
   nix.enable = false;
+
+  # Determinate's nix.conf includes this file, the only place to add a binary
+  # cache: the user is not a trusted user, so a flake `nixConfig` is ignored.
+  environment.etc."nix/nix.custom.conf" = {
+    text = ''
+      extra-substituters = ${toString cache.substituters}
+      extra-trusted-public-keys = ${toString cache.trusted-public-keys}
+    '';
+    # The comment-only file the Determinate installer writes, which nix-darwin
+    # may replace without asking.
+    knownSha256Hashes = [ "3bd68ef979a42070a44f8d82c205cfd8e8cca425d91253ec2c10a88179bb34aa" ];
+  };
 
   # Allow unfree packages (for some casks)
   nixpkgs.config.allowUnfree = true;

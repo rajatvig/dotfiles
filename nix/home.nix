@@ -20,7 +20,7 @@
     ./modules/home/python.nix
     ./modules/home/k8s.nix
     ./modules/home/gcloud.nix
-    ./modules/home/ai-tools.nix
+    ./modules/home/claude-code.nix
     ./modules/home/zellij.nix
     ./modules/home/aspell.nix
     ./modules/home/htop.nix

@@ -196,6 +196,8 @@ documented in the ReadMe ("GPG Signing Key"). Keep GPG and Keybase out of `BOOTS
 ### Adding Packages
 
 - **Nix packages**: Add to `modules/home/packages.nix`
+- **Tools from llm-agents.nix**: Add the package name to `tools` in `nix/lib/llm-agents.nix`; that alone
+  installs it everywhere, from Numtide's binary cache (`nix/lib/cache.nix`)
 - **macOS GUI apps**: Add to `modules/darwin/homebrew.nix` (casks)
 
 ### Platform-Specific Config

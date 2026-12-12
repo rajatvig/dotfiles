@@ -16,7 +16,7 @@ let
   inherit (inputs)
     nix-darwin
     home-manager
-    nix-ai-tools
+    llm-agents
     fenix
     ;
 
@@ -40,8 +40,8 @@ nix-darwin.lib.darwinSystem {
       nixpkgs.hostPlatform = system;
       nixpkgs.overlays = [
         fenix.overlays.default
+        (import ./llm-agents.nix llm-agents)
         (final: prev: {
-          claude-code = nix-ai-tools.packages.${system}.claude-code;
           # e2e pty tests time out in unsandboxed darwin builds (NixOS/nixpkgs#575388)
           atuin = prev.atuin.overrideAttrs (old: {
             doCheck = false;

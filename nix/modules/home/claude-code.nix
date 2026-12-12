@@ -1,19 +1,14 @@
-{ config, pkgs, inputs, ... }:
+{ config, inputs, ... }:
 
 {
-  # ============================================================================
-  # AI Development Tools
-  # ============================================================================
-
-  home.packages = with pkgs; [
-    herdr # Agent multiplexer that lives in your terminal
-  ];
-
   # ============================================================================
   # Claude Code Configuration
   # ============================================================================
 
+  # Configuration only: the binary is installed with the other agents listed in
+  # ../../lib/llm-agents.nix (see packages.nix).
   programs.claude-code.enable = true;
+  programs.claude-code.package = null;
 
   # Plugins pinned as flake inputs (`make nix/update` moves them) and linked
   # into ~/.claude/skills/<name>, so they load in every project with no

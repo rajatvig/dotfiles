@@ -18,9 +18,9 @@
     };
 
     # nix-ai-tools for Claude Code and Codex
-    nix-ai-tools.url = "github:numtide/nix-ai-tools";
+    llm-agents.url = "github:numtide/llm-agents.nix";
 
-    # Claude Code plugins, linked into the config directory by ai-tools.nix
+    # Claude Code plugins, linked into the config directory by claude-code.nix
     superpowers = {
       url = "github:obra/superpowers";
       flake = false;

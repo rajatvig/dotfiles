@@ -14,7 +14,7 @@ let
   inherit (inputs)
     nixpkgs
     home-manager
-    nix-ai-tools
+    llm-agents
     fenix
     ;
 in
@@ -43,9 +43,7 @@ home-manager.lib.homeManagerConfiguration {
       home.homeDirectory = homeDirectory;
       nixpkgs.overlays = [
         fenix.overlays.default
-        (final: prev: {
-          claude-code = nix-ai-tools.packages.${system}.claude-code;
-        })
+        (import ./llm-agents.nix llm-agents)
       ];
     }
   ] ++ modules;
