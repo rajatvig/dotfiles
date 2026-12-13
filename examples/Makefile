@@ -2,7 +2,7 @@ CDIR := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 
 # Writable checkout of the upstream repository (rajatvig/dotfiles).
 # Keep in sync with dotfilesDir in flake.nix.
-DOTFILES ?= $(HOME)/development/dotfiles
+DOTFILES ?= $(HOME)/development/rajatvig/dotfiles
 
 # Build from the local checkout instead of GitHub: works for a private upstream
 # and makes the checkout's HEAD the effective lock, so no flake.lock is kept
@@ -14,6 +14,21 @@ NIX_FLAGS := --override-input dotfiles git+file://$(DOTFILES) --no-write-lock-fi
 DARWIN_HOST ?= work-laptop
 HOME_CONFIG ?= ada@linux
 
+# GCP Cloud Workstation, configured from macOS. The steps are in
+# scripts/workstation.sh, which is piped to bash on the workstation over
+# `gcloud workstations ssh`; no make target is ever run there. The workstation
+# must be started. bash is named explicitly because the login shell becomes fish.
+WS_NAME ?= my-workstation
+WS_PROJECT ?= example-project
+WS_CLUSTER ?= example-cluster
+WS_CONFIG ?= example-config
+WS_REGION ?= us-central1
+
+# $(call ws_gcloud,COMMAND): gcloud workstations COMMAND for this workstation.
+ws_gcloud = gcloud workstations $(1) --project=$(WS_PROJECT) --cluster=$(WS_CLUSTER) --config=$(WS_CONFIG) --region=$(WS_REGION) $(WS_NAME)
+# $(call ws_run,STEP...): run steps of scripts/workstation.sh on the workstation.
+ws_run = $(call ws_gcloud,ssh) --command='bash -s -- $(1)' < $(CDIR)/scripts/workstation.sh
+
 .DEFAULT_GOAL := help
 
 .PHONY: nix/check
@@ -24,30 +39,50 @@ nix/check: ## Check nix configuration for errors
 dotfiles/pull: ## Fast-forward the upstream dotfiles checkout
 	git -C $(DOTFILES) pull --ff-only
 
-.PHONY: nix/linux/install
-nix/linux/install: ## Install nix (single-user mode for Linux)
+.PHONY: machines/linux/install
+machines/linux/install: ## Install nix (single-user mode for Linux)
 	curl -L https://nixos.org/nix/install | sh -s -- --no-daemon
 	@echo ""
 	@echo "Then enable flakes:"
 	@echo "  mkdir -p ~/.config/nix"
 	@echo "  echo 'experimental-features = nix-command flakes' >> ~/.config/nix/nix.conf"
 
-.PHONY: nix/linux/shell
-nix/linux/shell: ## Set fish as default shell
+.PHONY: machines/linux/shell
+machines/linux/shell: ## Set fish as default shell
 	echo $$(which fish) | sudo tee -a /etc/shells
 	chsh -s $$(which fish)
 
-.PHONY: nix/linux/switch
-nix/linux/switch: ## Apply home-manager configuration (Linux)
+.PHONY: machines/linux/switch
+machines/linux/switch: ## Apply home-manager configuration (Linux)
 	mkdir -p $(HOME)/.local/runtime && chmod 700 $(HOME)/.local/runtime
 	XDG_RUNTIME_DIR=$(HOME)/.local/runtime PATH="${HOME}/.nix-profile/bin:${PATH}" nix run home-manager -- switch --flake $(CDIR)#$(HOME_CONFIG) $(NIX_FLAGS)
 
-.PHONY: nix/darwin/switch
-nix/darwin/switch: ## Rebuild and switch nix-darwin configuration (macOS)
+.PHONY: machines/workstation/start
+machines/workstation/start: ## Start the Cloud Workstation
+	$(call ws_gcloud,start)
+
+.PHONY: machines/workstation/stop
+machines/workstation/stop: ## Stop the Cloud Workstation
+	$(call ws_gcloud,stop)
+
+.PHONY: machines/workstation/bootstrap
+machines/workstation/bootstrap: ## First-time setup of a started Cloud Workstation; restart it afterwards
+	$(call ws_run,clone startup install switch shell)
+
+.PHONY: machines/workstation/switch
+machines/workstation/switch: ## Pull, then apply home-manager on the workstation (builds what is pushed)
+	$(call ws_run,pull switch)
+
+.PHONY: machines/workstation/startup
+machines/workstation/startup: ## Pull, then install the boot scripts on the workstation
+	$(call ws_run,pull startup)
+
+.PHONY: machines/darwin/switch
+machines/darwin/switch: ## Rebuild and switch nix-darwin configuration (macOS)
 	sudo env darwin-rebuild switch --flake $(CDIR)#$(DARWIN_HOST) $(NIX_FLAGS)
 
-.PHONY: nix/darwin/build
-nix/darwin/build: ## Build nix-darwin configuration without switching
+.PHONY: machines/darwin/build
+machines/darwin/build: ## Build nix-darwin configuration without switching
 	darwin-rebuild build --flake $(CDIR)#$(DARWIN_HOST) $(NIX_FLAGS)
 
 .PHONY: garden/grow

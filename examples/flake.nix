@@ -23,7 +23,7 @@
       # Writable checkout of the upstream repository. Doom Emacs writes into it,
       # the ghr dashboard tracks it, and `make garden/refresh` updates its manifest.
       # Keep in sync with DOTFILES in the Makefile.
-      dotfilesDir = home: "${home}/development/dotfiles";
+      dotfilesDir = home: "${home}/development/rajatvig/dotfiles";
     in
     {
       # macOS laptop. darwin-rebuild defaults to the machine hostname, which is
@@ -41,6 +41,18 @@
         inherit identity;
         username = "ada";
         dotfilesDir = dotfilesDir "/home/ada";
+        modules = [
+          ./nix/work.nix
+          ./nix/workstation.nix
+        ];
+      };
+
+      # GCP Cloud Workstation, configured from the Mac by the
+      # machines/workstation/* targets. The account there is always `user`.
+      homeConfigurations."user@workstation" = dotfiles.lib.mkHome {
+        inherit identity;
+        username = "user";
+        dotfilesDir = dotfilesDir "/home/user";
         modules = [
           ./nix/work.nix
           ./nix/workstation.nix

@@ -73,7 +73,7 @@ make machines/darwin/bootstrap
 Every later change uses `make machines/darwin/switch`.
 
 **Linux:** a standalone host is set up from its downstream flake, which carries
-the `nix/linux/{install,shell,switch}` targets (see `examples/`).
+the `machines/linux/{install,shell,switch}` targets (see `examples/`).
 
 **OrbStack machines** (from macOS, after the Mac itself is set up):
 

@@ -29,8 +29,9 @@ one-time setup, and then switches. `switch` assumes the machine is already boots
 - `make nix/check` - Check configuration for errors
 
 Run `make` (or `make help`) to see all targets, including the first-time
-`machines/darwin/{xcode,brew,install,bootstrap}` bootstrap steps. There are no `nix/linux/*` targets here: a
-standalone Linux host is configured from its downstream flake, whose Makefile has them (see `examples/`).
+`machines/darwin/{xcode,brew,install,bootstrap}` bootstrap steps. There are no `machines/linux/*` targets here: a
+standalone Linux host is configured from its downstream flake, whose Makefile has them (see `examples/`,
+which also drives a GCP Cloud Workstation from the Mac with `machines/workstation/*`).
 
 ## Repository Structure
 
@@ -49,7 +50,7 @@ nix/
 
 flake.nix           # Flake entrypoint: exports lib, the personal machines, and the formatter
 machines/           # Per-machine configuration: orb/nix (NixOS module for mkNixos), orb/ubuntu (home-manager module)
-examples/           # Complete downstream flake (macOS + Linux) built against this checkout by `make nix/examples/check`
+examples/           # Complete downstream flake (macOS + Linux + Cloud Workstation) built against this checkout by `make nix/examples/check`
 config/             # Source dotfiles (symlinked by home-manager)
 ```
 
@@ -69,7 +70,7 @@ config/             # Source dotfiles (symlinked by home-manager)
   repository checked out under `~/development/<owner>/` with a different name, and passes
   this path as `dotfilesDir`.
 - `examples/` is the reference downstream flake. When a builder signature or an extension point
-  changes, update it too and run `make nix/examples/check`, which evaluates both of its
+  changes, update it too and run `make nix/examples/check`, which evaluates all three of its
   configurations (CI only runs `nix flake check` on this flake, which does not cover it).
 
 ## Machines

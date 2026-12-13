@@ -35,7 +35,7 @@ excluded=$(mktemp)
 trap 'rm -f "${excluded}"' EXIT
 for f in ${EXCLUDE_FILES[@]+"${EXCLUDE_FILES[@]}"}; do
   sed -n 's/^  \([^ ].*\):$/\1/p' "${f}"
-done > "${excluded}"
+done >"${excluded}"
 
 count=0
 skipped=0
@@ -43,7 +43,7 @@ repos=()
 while IFS= read -r -d '' repo_dir; do
   rel_path="${repo_dir#"${garden_root}/"}"
 
-  if ! git -C "${repo_dir}" remote get-url origin &> /dev/null; then
+  if ! git -C "${repo_dir}" remote get-url origin &>/dev/null; then
     echo "⚠️  Skipping ${rel_path}: No origin remote configured"
     ((skipped++))
     continue
@@ -63,7 +63,7 @@ done < <(find "${DEV_DIR}" -mindepth 2 -maxdepth 4 -type d -name ".git" -exec di
 if [[ ${count} -gt 0 ]]; then
   echo
   echo "Planting ${count} repositories..."
-  garden -c "${GARDEN_FILE}" plant -o "${GARDEN_FILE}" --sort "${repos[@]}" > /dev/null 2>&1
+  garden -c "${GARDEN_FILE}" plant -o "${GARDEN_FILE}" --sort "${repos[@]}" >/dev/null 2>&1
 fi
 
 echo

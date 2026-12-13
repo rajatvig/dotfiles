@@ -38,7 +38,8 @@ make machines/orb/switch     # every later change
 ```
 
 A standalone Linux host is configured from a downstream flake; [examples/](examples/README.md)
-has the `nix/linux/*` targets for one.
+has the `machines/linux/*` targets for one, and `machines/workstation/*` targets that
+configure a GCP Cloud Workstation from the Mac.
 
 ## GPG Signing Key
 
@@ -163,7 +164,7 @@ buildable one lives in [examples/](examples/README.md); in short:
     darwinConfigurations.work-laptop = dotfiles.lib.mkDarwin {
       username = "me";
       identity = { name = "…"; email = "…"; gpgKey = { fingerprint = "…"; shortId = "…"; }; };
-      dotfilesDir = "/Users/me/development/dotfiles"; # writable checkout of this repo
+      dotfilesDir = "/Users/me/development/rajatvig/dotfiles"; # writable checkout of this repo
       modules = [ ./homebrew.nix ];                   # extra nix-darwin modules
       homeModules = [ ./work.nix ];                   # extra home-manager modules
     };
