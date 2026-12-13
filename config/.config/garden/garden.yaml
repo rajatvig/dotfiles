@@ -21,6 +21,8 @@ trees:
       fork: "git@github.com:rajatvig/rules_apko.git"
     url: "git@github.com:chainguard-dev/rules_apko.git"
   build-deploy/bazel/rules_jsonnet:
+    remotes:
+      fork: "git@github.com:rajatvig/rules_jsonnet.git"
     url: "git@github.com:bazelbuild/rules_jsonnet.git"
   build-deploy/bazel/rules_k8s:
     url: "git@github.com:bazelbuild/rules_k8s.git"
@@ -41,12 +43,14 @@ trees:
   build-deploy/buildkite/monorepo-diff-buildkite-plugin:
     remotes:
       fork: "git@github.com:rajatvig/monorepo-diff-buildkite-plugin-new.git"
-    url: "git@github.com:buildkite-plugins/monorepo-diff-buildkite-plugin.git"
+      upstream: "git@github.com:chronotc/monorepo-diff-buildkite-plugin.git"
+      upstream2: "git@github.com:buildkite-plugins/monorepo-diff-buildkite-plugin.git"
+    url: "git@github.com:rajatvig/monorepo-diff-buildkite-plugin.git"
   build-deploy/chainguard/images:
     url: "git@github.com:chainguard-images/images.git"
   build-deploy/chainguard/os:
     remotes:
-      fork: "https://github.com/rajatvig/os.git"
+      fork: "git@github.com:rajatvig/os.git"
     url: "git@github.com:wolfi-dev/os.git"
   development/databases/cockroach:
     url: "git@github.com:cockroachdb/cockroach.git"
@@ -163,21 +167,27 @@ trees:
   mcp/mcp-for-argocd:
     url: "git@github.com:argoproj-labs/mcp-for-argocd.git"
   ml-ai/gateways/agentgateway:
-    url: "git@github.com:agentgateway/agentgateway.git"
     remotes:
       fork: "git@github.com:rajatvig/agentgateway.git"
+    url: "git@github.com:agentgateway/agentgateway.git"
   ml-ai/gateways/ai-gateway:
-    url: "git@github.com:envoyproxy/ai-gateway.git"
     remotes:
       fork: "git@github.com:rajatvig/ai-gateway.git"
+    url: "git@github.com:envoyproxy/ai-gateway.git"
   ml-ai/gateways/ai-on-gke:
     url: "git@github.com:GoogleCloudPlatform/ai-on-gke.git"
   ml-ai/gateways/bifrost:
     url: "git@github.com:maximhq/bifrost.git"
+  ml-ai/gateways/built-on-envoy:
+    url: "git@github.com:tetratelabs/built-on-envoy.git"
   ml-ai/gateways/gateway-api-inference-extension:
     url: "git@github.com:kubernetes-sigs/gateway-api-inference-extension.git"
   ml-ai/gateways/litellm:
     url: "git@github.com:BerriAI/litellm.git"
+  ml-ai/gateways/Switchyard:
+    remotes:
+      fork: "git@github.com:rajatvig/Switchyard.git"
+    url: "git@github.com:NVIDIA-NeMo/Switchyard.git"
   ml-ai/models/candle:
     url: "git@github.com:huggingface/candle.git"
   ml-ai/models/mistral.rs:
@@ -267,12 +277,18 @@ trees:
     url: "git@github.com:GoogleCloudPlatform/prometheus-engine.git"
   observability/prometheus/trickster:
     url: "git@github.com:Comcast/trickster.git"
+  rajatvig/blog-artefacts:
+    url: "git@github.com:rajatvig/blog-artefacts.git"
   rajatvig/dotfiles:
     remotes:
       entire: "entire://aws-eu-central-1.entire.io/gh/rajatvig/dotfiles"
     url: "git@github.com:rajatvig/dotfiles.git"
+  rajatvig/mesh-lab:
+    url: "entire://aws-eu-central-1.entire.io/et/rajatvig/mesh-lab"
   rajatvig/scratchpad:
     url: "entire://aws-eu-central-1.entire.io/et/rajatvig/scratchpad"
+  rajatvig/substrate-lab:
+    url: "entire://aws-eu-central-1.entire.io/et/rajatvig/substrate-lab"
   reading/DSA:
     url: "git@github.com:goldcoders/DSA.git"
   reading/go-books:
@@ -310,26 +326,30 @@ trees:
   service-mesh/envoy/xds-relay:
     url: "git@github.com:envoyproxy/xds-relay.git"
   service-mesh/istio/istio:
-    url: "git@github.com:istio/istio.git"
     remotes:
       fork: "git@github.com:rajatvig/istio.git"
+    url: "git@github.com:istio/istio.git"
   study/documents:
     url: "git@github.com:rajatvig/documents.git"
   substrate/agent-substrate:
-    url: "https://github.com/agent-substrate/substrate"
+    url: "git@github.com:agent-substrate/substrate.git"
   substrate/ax:
+    remotes:
+      fork: "git@github.com:rajatvig/ax.git"
     url: "git@github.com:google/ax.git"
   substrate/env:
     url: "git@github.com:agent-substrate/env.git"
   substrate/kagent:
+    remotes:
+      fork: "git@github.com:rajatvig/kagent.git"
     url: "git@github.com:kagent-dev/kagent.git"
   substrate/kagent-substrate:
-    url: "https://github.com/kagent-dev/substrate"
+    url: "git@github.com:kagent-dev/substrate.git"
   substrate/studio:
-    url: "https://github.com/agentexecutor/studio.git"
+    url: "git@github.com:agentexecutor/studio.git"
   substrate/substrate-book-src:
     url: "git@github.com:solo-io/substrate-book-src.git"
   substrate/substrate-gke:
-    url: "https://github.com/ai-on-gke/substrate-gke"
+    url: "git@github.com:ai-on-gke/substrate-gke.git"
 groups: {}
 gardens: {}
