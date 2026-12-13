@@ -1,0 +1,9 @@
+Look at the changes not done. Analyze and report back
+
+---
+
+I dropped the garden entry for substrate spikes. Fix the other problems. Switch to git@ URLs only and fix the formatting. Use the same pipefail scripts. Fix the checkout path too. Do not make commits yet
+
+---
+
+I dropped. Verify and then commit all the changes.
