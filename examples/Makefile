@@ -42,20 +42,18 @@ dotfiles/pull: ## Fast-forward the upstream dotfiles checkout
 .PHONY: machines/linux/install
 machines/linux/install: ## Install nix (single-user mode for Linux)
 	curl -L https://nixos.org/nix/install | sh -s -- --no-daemon
-	@echo ""
-	@echo "Then enable flakes:"
-	@echo "  mkdir -p ~/.config/nix"
-	@echo "  echo 'experimental-features = nix-command flakes' >> ~/.config/nix/nix.conf"
 
 .PHONY: machines/linux/shell
 machines/linux/shell: ## Set fish as default shell
 	echo $$(which fish) | sudo tee -a /etc/shells
 	chsh -s $$(which fish)
 
+# mkHome writes ~/.config/nix/nix.conf (flakes and the binary cache), so flakes
+# are only passed by hand here, for the first switch. Do not create that file.
 .PHONY: machines/linux/switch
 machines/linux/switch: ## Apply home-manager configuration (Linux)
 	mkdir -p $(HOME)/.local/runtime && chmod 700 $(HOME)/.local/runtime
-	XDG_RUNTIME_DIR=$(HOME)/.local/runtime PATH="${HOME}/.nix-profile/bin:${PATH}" nix run home-manager -- switch --flake $(CDIR)#$(HOME_CONFIG) $(NIX_FLAGS)
+	XDG_RUNTIME_DIR=$(HOME)/.local/runtime PATH="${HOME}/.nix-profile/bin:${PATH}" NIX_CONFIG="experimental-features = nix-command flakes" nix run home-manager -- switch --flake $(CDIR)#$(HOME_CONFIG) $(NIX_FLAGS)
 
 .PHONY: machines/workstation/start
 machines/workstation/start: ## Start the Cloud Workstation

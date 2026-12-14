@@ -70,7 +70,7 @@ hostname, which MDM-managed laptops rarely let you choose.
 ```bash
 git clone git@github.com:example-org/work-dotfiles.git ~/development/example-org/work-dotfiles
 cd ~/development/example-org/work-dotfiles
-make machines/linux/install      # first time only: single-user Nix, then enable flakes
+make machines/linux/install      # first time only: single-user Nix
 make machines/linux/shell        # first time only: fish as the login shell
 make machines/linux/switch
 ```
@@ -106,6 +106,10 @@ make machines/workstation/switch      # every later change
   `~/workstation-startup.d`. The boot scripts there bind-mount `/nix` from the home
   disk, make fish the login shell again, and re-run the switch, which activates the
   configuration with the home-manager the flake locks.
+- A workstation image seeds dotfiles of its own. `nix/workstation.nix` sets
+  `home.backupFileExtension` and `home.overwriteBackup`, so a file in the way of
+  the switch is moved aside as `<file>.backup` instead of failing it. That includes
+  a hand-written `~/.config/nix/nix.conf`: `mkHome` writes that file.
 - Running `~/workstation-startup.d` as root at boot is a feature of the workstation
   image, not of Cloud Workstations: the stock images only run
   `/etc/workstation-startup.d`. On an image without that hook, have it run these

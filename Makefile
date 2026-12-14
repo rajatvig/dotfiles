@@ -32,7 +32,7 @@ ORB_NIX_REBUILD := $(ORB) -m $(ORB_NIX_MACHINE) sh -c 'PATH=/run/wrappers/bin:$$
 # machine's login shell, so they arrive intact whether that is bash or fish.
 ORB_UBUNTU := $(ORB) -m $(ORB_UBUNTU_MACHINE)
 # Single-user Nix is not on the PATH of a non-interactive command, and flakes
-# are off until the first home-manager switch writes nix.conf.
+# are off until the first home-manager switch writes nix.conf (mkHome sets it).
 ORB_UBUNTU_NIX := $(ORB_UBUNTU) env NIX_CONFIG='experimental-features = nix-command flakes' sh -c 'PATH=$$HOME/.nix-profile/bin:$$PATH exec "$$@"' sh
 
 # $(call orb_gpg,MACHINE): copy GPG secret keys from this Mac's keyring into the

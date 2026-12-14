@@ -91,7 +91,7 @@ mounts at the same path. `bootstrap` is the first run and is safe to repeat;
 - **NixOS** (`machines/orb/nix`) is managed whole. The system replaces the
   configuration OrbStack generated, enables flakes and Docker, and sets fish as the
   login shell.
-- **Ubuntu** (`machines/orb/ubuntu`) is managed at the user level. Its bootstrap
+- **Ubuntu** (`homeConfigurations."rajatvig@orb-ubuntu"`) is managed at the user level. Its bootstrap
   installs single-user Nix and Docker (from `apt`), applies the home-manager
   configuration, and sets fish as the login shell; other `apt` packages are not managed.
 
@@ -122,8 +122,7 @@ dotfiles/
 ├── flake.nix             # Flake entrypoint: lib.{mkDarwin,mkHome,mkNixos} + the personal machines
 ├── machines/             # Per-machine configuration and bootstrap
 │   └── orb/             # Machines inside OrbStack on the Mac
-│       ├── nix/         # NixOS system module
-│       └── ubuntu/      # home-manager module for the Ubuntu machine
+│       └── nix/         # NixOS system module (Ubuntu needs none: plain mkHome)
 ├── examples/             # Complete downstream flake (macOS laptop + Linux host) to copy from
 ├── config/               # Source dotfiles (symlinked by home-manager)
 │   ├── .config/fish/    # Fish shell functions, completions, conf.d

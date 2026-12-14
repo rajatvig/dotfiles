@@ -7,7 +7,7 @@
 #   clone    clone this repository and the upstream one if missing
 #   pull     fast-forward both checkouts
 #   startup  install the boot scripts into ~/workstation-startup.d
-#   install  mount /nix from the home disk, install single-user Nix, enable flakes
+#   install  mount /nix from the home disk and install single-user Nix
 #   switch   apply the home-manager configuration from the checkouts
 #   shell    make fish the login shell
 set -euo pipefail
@@ -22,6 +22,9 @@ STARTUP_DIR="$HOME/workstation-startup.d"
 RUNTIME_DIR="$HOME/.local/runtime"
 
 export PATH="$HOME/.nix-profile/bin:$PATH"
+# The installer writes no nix.conf and home-manager only does on the first
+# switch (mkHome sets flakes and the binary cache), so flakes are named here.
+export NIX_CONFIG="experimental-features = nix-command flakes"
 
 step_clone() {
   [ -d "$DIR/.git" ] || git clone "$REPO" "$DIR"
@@ -44,9 +47,6 @@ step_install() {
   # script makes before anything is installed into it.
   mountpoint -q /nix || sudo "$STARTUP_DIR/100_nix_mount.sh"
   [ -x "$HOME/.nix-profile/bin/nix" ] || curl -L https://nixos.org/nix/install | sh -s -- --no-daemon
-  mkdir -p "$HOME/.config/nix"
-  grep -qs flakes "$HOME/.config/nix/nix.conf" ||
-    echo 'experimental-features = nix-command flakes' >>"$HOME/.config/nix/nix.conf"
 }
 
 # Builds against the upstream checkout, as the Makefile does on the Mac. The

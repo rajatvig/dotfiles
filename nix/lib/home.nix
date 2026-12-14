@@ -17,6 +17,7 @@ let
     llm-agents
     fenix
     ;
+  cache = import ./cache.nix;
 in
 home-manager.lib.homeManagerConfiguration {
   pkgs = import nixpkgs {
@@ -39,12 +40,23 @@ home-manager.lib.homeManagerConfiguration {
     ../modules/linux/ssh.nix
     ../modules/linux/gpg.nix
 
-    {
+    ({ pkgs, ... }: {
       home.homeDirectory = homeDirectory;
+
+      # Standalone home-manager owns the user's nix.conf. The single-user
+      # installer writes none, so flakes are enabled here, along with the binary
+      # cache: a single-user install trusts its own user, so both take effect.
+      # nix.settings needs nix.package to render the file.
+      nix.package = pkgs.nix;
+      nix.settings = {
+        experimental-features = [ "nix-command" "flakes" ];
+        extra-substituters = cache.substituters;
+        extra-trusted-public-keys = cache.trusted-public-keys;
+      };
       nixpkgs.overlays = [
         fenix.overlays.default
         (import ./llm-agents.nix llm-agents)
       ];
-    }
+    })
   ] ++ modules;
 }

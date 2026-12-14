@@ -7,6 +7,12 @@
   # services there, so the runtime directory and ssh-agent are set up by hand.
   # ============================================================================
 
+  # The image seeds dotfiles of its own (and may again at boot), and the switch
+  # also runs unattended at boot. Move a file that is in the way aside as
+  # <file>.backup, replacing an older backup, instead of failing the activation.
+  home.backupFileExtension = "backup";
+  home.overwriteBackup = true;
+
   # XDG_RUNTIME_DIR is not created automatically without systemd. Point it at a
   # persistent user-writable path (used by gpg-agent sockets, etc.).
   home.sessionVariables.XDG_RUNTIME_DIR = "${config.home.homeDirectory}/.local/runtime";

@@ -49,7 +49,7 @@ nix/
 └── home.nix        # home-manager entry point
 
 flake.nix           # Flake entrypoint: exports lib, the personal machines, and the formatter
-machines/           # Per-machine configuration: orb/nix (NixOS module for mkNixos), orb/ubuntu (home-manager module)
+machines/           # Per-machine configuration: orb/nix (NixOS module for mkNixos)
 examples/           # Complete downstream flake (macOS + Linux + Cloud Workstation) built against this checkout by `make nix/examples/check`
 config/             # Source dotfiles (symlinked by home-manager)
 ```
@@ -82,8 +82,9 @@ config/             # Source dotfiles (symlinked by home-manager)
   that refuses to activate the result.
 - Never copy `/etc/nixos/configuration.nix` into this repository: OrbStack writes the host's custom root
   CAs into it, which ties it to one employer.
-- `machines/orb/ubuntu` is a home-manager module for the Ubuntu machine, which is home-manager only
-  (`homeConfigurations."rajatvig@orb-ubuntu"`). The steps Nix cannot do there (installing Nix and Docker, the
+- The Ubuntu machine is home-manager only (`homeConfigurations."rajatvig@orb-ubuntu"`, a plain `mkHome`
+  call with no machine module). `mkHome` itself writes the user's `nix.conf` (flakes and the Numtide
+  cache), so a hand-written one must not exist on a standalone host. The steps Nix cannot do there (installing Nix and Docker, the
   trust store, the login shell) are the `machines/orb/ubuntu/{certs,install,docker,shell}` Makefile targets, sent in with
   `orb -m` and run by `machines/orb/ubuntu/bootstrap`; there is no bootstrap script. Keep each of them safe
   to re-run.
@@ -99,8 +100,8 @@ config/             # Source dotfiles (symlinked by home-manager)
   key the machine's git signs with.
 - The machines have no `make`; drive them from macOS with the `machines/orb/*` targets.
 - Make targets are named after the machine: `machines/darwin/*` for the Mac and `machines/orb/<name>/*` for
-  the OrbStack machines. The Mac has no folder under `machines/`: it has no machine-specific module, only
-  its `mkDarwin` call in `flake.nix`.
+  the OrbStack machines. The Mac and the Ubuntu machine have no folder under `machines/`: they have no
+  machine-specific module, only their `mkDarwin` and `mkHome` calls in `flake.nix`.
 
 ## Key Conventions
 

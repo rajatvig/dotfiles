@@ -120,7 +120,6 @@
         username = "rvig";
         system = "aarch64-linux";
         dotfilesDir = "/Users/rvig/development/rajatvig/dotfiles";
-        modules = [ ./machines/orb/ubuntu ];
       };
 
       # Formatters
