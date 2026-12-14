@@ -27,7 +27,9 @@ WS_REGION ?= us-central1
 # $(call ws_gcloud,COMMAND): gcloud workstations COMMAND for this workstation.
 ws_gcloud = gcloud workstations $(1) --project=$(WS_PROJECT) --cluster=$(WS_CLUSTER) --config=$(WS_CONFIG) --region=$(WS_REGION) $(WS_NAME)
 # $(call ws_run,STEP...): run steps of scripts/workstation.sh on the workstation.
-ws_run = $(call ws_gcloud,ssh) --command='bash -s -- $(1)' < $(CDIR)/scripts/workstation.sh
+# `gcloud workstations ssh` exits 0 even when the remote command fails, so the
+# target fails unless the script's closing line comes back.
+ws_run = $(call ws_gcloud,ssh) --command='bash -s -- $(1)' < $(CDIR)/scripts/workstation.sh 2>&1 | awk '{ print } /^==> workstation: done$$/ { ok = 1 } END { exit !ok }'
 
 .DEFAULT_GOAL := help
 

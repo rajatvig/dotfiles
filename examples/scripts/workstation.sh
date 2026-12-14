@@ -85,6 +85,9 @@ main() {
       ;;
     esac
   done
+  # `gcloud workstations ssh` exits 0 whatever happens here, so the Makefile
+  # looks for this line instead of the exit status.
+  echo "==> workstation: done"
 }
 
 main "$@"
