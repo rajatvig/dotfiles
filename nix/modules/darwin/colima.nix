@@ -19,12 +19,19 @@ in
   #   colima status
   #   colima stop
   #
-  # Colima's own defaults are 2 CPUs / 2 GiB RAM / 100 GiB disk. The sizeColimaVm
-  # activation below sets cpu and memory in ~/.colima/default/colima.yaml; they
-  # take effect on the next `colima start`.
+  # Colima's own defaults are 2 CPUs / 2 GiB RAM / 100 GiB disk. The
+  # configureColima activation below sets cpu and memory in
+  # ~/.colima/default/colima.yaml; they take effect on the next `colima start`.
   #
   # That file is deliberately NOT managed by home-manager: colima rewrites it on
   # every start, so a read-only store symlink would make `colima start` fail.
+  #
+  # Colima is opt-in, not the default engine: OrbStack (a cask in homebrew.nix)
+  # owns the global docker context. Colima's `autoActivate` defaults to true,
+  # which makes every `colima start` switch the global context to `colima`, so
+  # the same activation turns it off, and useOrbstackDockerContext puts the
+  # global context back on `orbstack`. A directory that wants Colima selects it
+  # itself with DOCKER_CONTEXT=colima (for example from its mise.toml).
 
   home.packages = with pkgs; [
     colima # Linux VM running the docker daemon
@@ -34,13 +41,31 @@ in
     docker-credential-helpers # docker-credential-osxkeychain
   ];
 
-  home.activation.sizeColimaVm = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+  home.activation.configureColima = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     cfg="$HOME/.colima/default/colima.yaml"
     if [ -f "$cfg" ]; then
       run ${pkgs.gnused}/bin/sed -i -E \
         -e 's/^cpu:.*/cpu: ${toString cpu}/' \
         -e 's/^memory:.*/memory: ${toString memory}/' \
+        -e 's/^autoActivate:.*/autoActivate: false/' \
         "$cfg"
+    fi
+  '';
+
+  # Keep `orbstack` as the global docker context. Best-effort and idempotent:
+  # it does nothing until OrbStack has registered its context, runs only when
+  # the context is something else, and never fails the switch. DOCKER_CONTEXT
+  # and DOCKER_HOST are cleared so an inherited per-directory override cannot
+  # change what `docker context` sees.
+  home.activation.useOrbstackDockerContext = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    _docker() {
+      env -u DOCKER_CONTEXT -u DOCKER_HOST ${pkgs.docker}/bin/docker "$@"
+    }
+    if _docker context inspect orbstack >/dev/null 2>&1 \
+      && [ "$(_docker context show 2>/dev/null)" != "orbstack" ]; then
+      echo "Switching the global docker context to orbstack…"
+      run _docker context use orbstack >/dev/null \
+        || echo "  docker context use orbstack failed — run it by hand"
     fi
   '';
 

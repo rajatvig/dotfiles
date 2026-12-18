@@ -91,8 +91,9 @@ config/             # Source dotfiles (symlinked by home-manager)
 - OrbStack puts the same root CAs in Ubuntu's trust store as `orbstack-extra-certs.crt`;
   `machines/orb/ubuntu/certs` removes it.
 - Docker runs natively in both machines: `virtualisation.docker` in `machines/orb/nix`, and Ubuntu's own
-  `docker.io` packages installed by `machines/orb/ubuntu/docker`. On the Mac it comes from Colima
-  (`modules/darwin/colima.nix`).
+  `docker.io` packages installed by `machines/orb/ubuntu/docker`. On the Mac the global docker
+  context is OrbStack's; Colima (`modules/darwin/colima.nix`) is installed with `autoActivate` off and is
+  opt-in per directory through `DOCKER_CONTEXT=colima`.
 - Keys come from the Mac: OrbStack forwards its SSH agent into the machines, and
   `machines/orb/{nix,ubuntu}/gpg` (the last bootstrap step) pipes the GPG signing key from the Mac's
   keyring into a machine that lacks it. Keybase is not logged in inside the machines, so the

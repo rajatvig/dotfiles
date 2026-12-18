@@ -203,7 +203,7 @@ make nix/update && make machines/orb/switch     # OrbStack machines
 - **Terminal**: Ghostty with Starship prompt
 - **Editors**: Neovim (NvChad), Emacs (Doom), Helix
 - **Languages**: Nix (nixd, nil), Python (uv), Rust, Go
-- **Cloud**: Google Cloud SDK with components, kubectl, k9s, Docker (Colima)
+- **Cloud**: Google Cloud SDK with components, kubectl, k9s, Docker (OrbStack by default, Colima opt-in)
 - **Tools**: bat, eza, ripgrep, fzf, direnv, zoxide, mise
 
 ## Tools
