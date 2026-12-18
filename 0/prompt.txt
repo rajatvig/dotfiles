@@ -1,0 +1,29 @@
+<cross-session-message from="uds:/tmp/cc-socks/11418.sock" from-name="Review of pending changes" from-mode="prompting">
+Context from the kagent session: Colima has made itself the global Docker default on this Mac, so directories outside ~/development/etsy use Colima instead of OrbStack. The user wants to fix this from the dotfiles and will direct you; this message is findings only, not a request to change anything yet.
+
+Intended behaviour (per the user): ~/development/etsy uses Colima; everything else uses OrbStack.
+
+What I found (all read-only checks, 2026-12-18):
+- ~/development/etsy/mise.toml sets DOCKER_CONTEXT = "colima" and DOCKER_HOST = "unix:///Users/rvig/.colima/default/docker.sock". This is the only per-directory Docker setting I found. No .envrc, mise.toml or .tool-versions with Docker settings in ~, ~/development, ~/development/substrate or ~/development/substrate/kagent.
+- Nothing sets DOCKER_CONTEXT or DOCKER_HOST in ~/.config/fish, ~/.config/mise, ~/.zshrc, ~/.zshenv or ~/.zprofile. A grep of the dotfiles repo for DOCKER_CONTEXT / DOCKER_HOST found nothing.
+- So outside etsy the context comes from the global default in ~/.docker/config.json, which currently has "currentContext": "colima".
+- ~/.colima/default/colima.yaml line 67 has autoActivate: true, which makes Colima switch the global Docker context to itself on every start.
+- Timing supports that as the cause: colima.yaml was modified Dec 15 13:50:37 2026, the Colima docker.sock Dec 15 13:50:48, and ~/.docker/config.json was rewritten Dec 15 13:50:57.
+- Docker contexts present: colima (current), colima-nested, default, orbstack. Colima profiles: default (running), nested (stopped).
+- In the dotfiles, nix/modules/darwin/colima.nix is the Colima module. I only grepped it: line 14 mentions the `colima` docker context and line 50 mentions something best-effort and idempotent around context switches and logins. I did not read it in full, so I do not know whether it writes colima.yaml, sets autoActivate, or itself runs a context switch. CLAUDE.md lines 94-95 and ReadMe.md line 206 say Docker on the Mac comes from Colima; OrbStack appears in the repo only as the host for Linux machines under machines/orb.
+
+What I think the fix needs (unverified against the module):
+1. Stop Colima auto-activating: autoActivate: false in the Colima config, set wherever the dotfiles manage that file so it is not overwritten. Check whether colima.nix line ~50 also switches the context.
+2. Make OrbStack the global default once: docker context use orbstack (or have the dotfiles own currentContext).
+3. The etsy mise.toml already pins Colima, so it should keep working after both changes.
+
+Why it mattered: in the kagent repo I ran `make create-kind-cluster` assuming the default context, which created a duplicate `kagent` Kind cluster and `kind-registry` in Colima while the user's real kagent cluster, registry (localhost:5001 from macOS) and buildx builder are in OrbStack. That duplicate Colima cluster still exists pending the user's decision; it is not yours to clean up.
+</cross-session-message>
+
+---
+
+Can we using the nix setup we have disable the auto activate on colima and also set the default docker context to orbstack?
+
+---
+
+I updated the flake.lock as well. Commit that and the other changes but not push yet
