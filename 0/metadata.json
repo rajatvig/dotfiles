@@ -1,0 +1,43 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "01MA5314TW4WRJ5YF77M50XVBM",
+  "session_id": "cecbda70-2b1c-4302-876f-cbec1f078d13",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-18T17:26:09.967721Z",
+  "branch": "main",
+  "checkpoints_count": 2,
+  "save_step_count": 1,
+  "files_touched": [
+    "CLAUDE.md",
+    "ReadMe.md",
+    "nix/modules/darwin/colima.nix"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "turn_id": "e7a6ec8e06f5",
+  "compact_transcript_start": 0,
+  "session_token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 72591,
+    "cache_read_tokens": 741978,
+    "output_tokens": 6836,
+    "api_call_count": 10
+  },
+  "redaction": {
+    "replacements": 18,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 18,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 2
+  }
+}
