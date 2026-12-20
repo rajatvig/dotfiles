@@ -1,0 +1,57 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "01MAAHNK1BAJXZG7NMNZN2SYWN",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 3,
+  "files_touched": [
+    "CLAUDE.md",
+    "nix/home.nix",
+    "nix/lib/darwin.nix",
+    "nix/lib/home.nix",
+    "nix/lib/llm-agents.nix",
+    "nix/lib/nixos.nix",
+    "nix/modules/darwin/lm-studio.nix",
+    "nix/modules/home/claude-code.nix",
+    "nix/modules/home/llm-agents.nix",
+    "nix/modules/home/packages.nix"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 100,
+    "cache_creation_tokens": 131234,
+    "cache_read_tokens": 5120141,
+    "output_tokens": 34406,
+    "api_call_count": 44,
+    "subagent_tokens": {
+      "input_tokens": 18,
+      "cache_creation_tokens": 137705,
+      "cache_read_tokens": 161560,
+      "output_tokens": 19949,
+      "api_call_count": 8
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 133,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 10,
+      "credentialed_uri": 0,
+      "entropy": 123,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
