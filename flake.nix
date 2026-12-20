@@ -7,7 +7,7 @@
 
     # nix-darwin
     nix-darwin = {
-      url = "github:LnL7/nix-darwin";
+      url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -61,9 +61,10 @@
   };
 
   outputs =
-    inputs@{ nixpkgs
-    , treefmt-nix
-    , ...
+    inputs@{
+      nixpkgs,
+      treefmt-nix,
+      ...
     }:
     let
       # Builders shared with downstream flakes that layer machine- or
@@ -85,7 +86,10 @@
         };
       };
 
-      forAllSystems = nixpkgs.lib.genAttrs [ "aarch64-darwin" "x86_64-linux" ];
+      forAllSystems = nixpkgs.lib.genAttrs [
+        "aarch64-darwin"
+        "x86_64-linux"
+      ];
     in
     {
       inherit lib;

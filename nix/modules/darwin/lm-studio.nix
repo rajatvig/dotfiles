@@ -6,10 +6,22 @@ let
   # Keys as `lms ls` prints them; a model downloaded later is added here. The
   # first is the initial model of fx and Hermes.
   models = [
-    { id = "qwen/qwen4-35b-a3b"; vision = true; }
-    { id = "google/gemma-4-e4b"; vision = true; }
-    { id = "meta/muse-glimmer-1.5"; vision = true; }
-    { id = "zai-org/glm-4.7-flash"; vision = false; }
+    {
+      id = "qwen/qwen4-35b-a3b";
+      vision = true;
+    }
+    {
+      id = "google/gemma-4-e4b";
+      vision = true;
+    }
+    {
+      id = "meta/muse-glimmer-1.5";
+      vision = true;
+    }
+    {
+      id = "zai-org/glm-4.7-flash";
+      vision = false;
+    }
   ];
   defaultModel = (builtins.head models).id;
 
@@ -57,12 +69,10 @@ in
       inherit baseUrl;
       api = "openai-completions";
       apiKey = "lmstudio";
-      models = map
-        (model: {
-          inherit (model) id;
-          input = [ "text" ] ++ lib.optional model.vision "image";
-        })
-        models;
+      models = map (model: {
+        inherit (model) id;
+        input = [ "text" ] ++ lib.optional model.vision "image";
+      }) models;
     };
   };
 

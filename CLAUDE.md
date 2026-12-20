@@ -27,6 +27,8 @@ one-time setup, and then switches. `switch` assumes the machine is already boots
 
 - `make nix/update` - Update flake lock file
 - `make nix/check` - Check configuration for errors
+- `make nix/fmt` - Format every file with treefmt (`make nix/fmt/check` fails on unformatted files; CI runs it)
+- `make hooks/install` - Install the prek pre-commit hook from `prek.toml` (runs `nix fmt` and `make nix/check`)
 
 Run `make` (or `make help`) to see all targets, including the first-time
 `machines/darwin/{xcode,brew,install,bootstrap}` bootstrap steps. There are no `machines/linux/*` targets here: a

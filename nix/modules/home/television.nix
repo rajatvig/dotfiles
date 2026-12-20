@@ -35,9 +35,19 @@
         fallback_channel = "files";
 
         channel_triggers = {
-          "alias" = [ "alias" "unalias" ];
-          "env" = [ "export" "unset" ];
-          "dirs" = [ "cd" "ls" "rmdir" ];
+          "alias" = [
+            "alias"
+            "unalias"
+          ];
+          "env" = [
+            "export"
+            "unset"
+          ];
+          "dirs" = [
+            "cd"
+            "ls"
+            "rmdir"
+          ];
           "files" = [
             "cat"
             "less"
@@ -60,7 +70,10 @@
             "gunzip"
             "xz"
           ];
-          "git-diff" = [ "git add" "git restore" ];
+          "git-diff" = [
+            "git add"
+            "git restore"
+          ];
           "git-branch" = [
             "git checkout"
             "git branch"
@@ -70,7 +83,12 @@
             "git push"
           ];
           "docker-images" = [ "docker run" ];
-          "git-repos" = [ "nvim" "code" "hx" "git clone" ];
+          "git-repos" = [
+            "nvim"
+            "code"
+            "hx"
+            "git clone"
+          ];
         };
 
         keybindings = {

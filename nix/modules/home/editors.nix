@@ -1,5 +1,15 @@
-{ config, pkgs, lib, username, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  username,
+  ...
+}:
 
+let
+  # Garden's development/editors trees
+  editorsDir = "${config.home.homeDirectory}/development/development/editors";
+in
 {
   # ============================================================================
   # Editor Configurations
@@ -28,18 +38,15 @@
   # External Editor Installations (Out-of-Store Symlinks)
   # ============================================================================
 
-  # These editors are managed as separate git repositories outside the dotfiles
-  # Use mkOutOfStoreSymlink to allow in-place editing without Nix rebuilds
+  # These are Garden trees (config/.config/garden/garden.yaml, root ~/development),
+  # checked out by `make garden/grow`; the links dangle until then.
+  # mkOutOfStoreSymlink allows in-place editing without Nix rebuilds.
 
   home.file = {
     # NvChad - Neovim configuration framework
-    # Located in development/editors for easy updates and customization
-    ".config/nvim".source = config.lib.file.mkOutOfStoreSymlink
-      "${config.home.homeDirectory}/development/development/editors/nvchad";
+    ".config/nvim".source = config.lib.file.mkOutOfStoreSymlink "${editorsDir}/nvchad";
 
     # Doom Emacs - Emacs configuration framework
-    # Located in development/editors for easy updates and customization
-    ".config/emacs".source = config.lib.file.mkOutOfStoreSymlink
-      "${config.home.homeDirectory}/development/development/editors/doomemacs";
+    ".config/emacs".source = config.lib.file.mkOutOfStoreSymlink "${editorsDir}/doomemacs";
   };
 }

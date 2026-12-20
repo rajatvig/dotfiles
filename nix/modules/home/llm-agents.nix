@@ -18,7 +18,7 @@ in
   # Coding Agents (numtide/llm-agents.nix)
   # ============================================================================
 
-  home.packages = map
-    (name: inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.${name})
-    tools;
+  home.packages = map (
+    name: inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.${name}
+  ) tools;
 }

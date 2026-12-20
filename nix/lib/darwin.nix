@@ -2,14 +2,15 @@
 
 # Build a nix-darwin system for one machine. Downstream flakes call this with
 # their own identity and extra modules instead of forking the repository.
-{ username
-, identity
+{
+  username,
+  identity,
   # Must match the existing account (`id -u`); nix-darwin refuses to activate otherwise.
-, uid ? 501
-, system ? "aarch64-darwin"
-, dotfilesDir ? "/Users/${username}/dotfiles"
-, modules ? [ ]
-, homeModules ? [ ]
+  uid ? 501,
+  system ? "aarch64-darwin",
+  dotfilesDir ? "/Users/${username}/dotfiles",
+  modules ? [ ],
+  homeModules ? [ ],
 }:
 
 let
@@ -39,17 +40,6 @@ nix-darwin.lib.darwinSystem {
       nixpkgs.hostPlatform = system;
       nixpkgs.overlays = [
         fenix.overlays.default
-        (final: prev: {
-          # e2e pty tests time out in unsandboxed darwin builds (NixOS/nixpkgs#575388)
-          atuin = prev.atuin.overrideAttrs (old: {
-            doCheck = false;
-          });
-          # install check pulls in getent-netbsd, whose patch is broken on nixpkgs-unstable
-          kn = prev.kn.overrideAttrs (old: {
-            doInstallCheck = false;
-            installCheckPhase = "";
-          });
-        })
       ];
     }
 
@@ -68,11 +58,13 @@ nix-darwin.lib.darwinSystem {
             ../modules/darwin/gpg.nix
             ../modules/darwin/colima.nix
             ../modules/darwin/lm-studio.nix
-          ] ++ homeModules;
+          ]
+          ++ homeModules;
 
           home.homeDirectory = "/Users/${username}";
         };
       };
     }
-  ] ++ modules;
+  ]
+  ++ modules;
 }

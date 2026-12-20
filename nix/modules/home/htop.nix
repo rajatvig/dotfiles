@@ -10,7 +10,19 @@
 
     settings = {
       # Display settings
-      fields = [ 0 48 17 18 38 39 2 46 47 49 1 ];
+      fields = [
+        0
+        48
+        17
+        18
+        38
+        39
+        2
+        46
+        47
+        49
+        1
+      ];
       hide_kernel_threads = true;
       hide_userland_threads = false;
       hide_running_in_container = false;

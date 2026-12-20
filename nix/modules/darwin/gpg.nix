@@ -1,4 +1,10 @@
-{ config, pkgs, lib, identity, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  identity,
+  ...
+}:
 
 let
   # The signing key for the default identity, plus any a downstream layer adds
@@ -32,7 +38,6 @@ in
         default-key ${identity.gpgKey.fingerprint}
       '';
       ".gnupg/dirmngr.conf".source = ../../../config/.gnupg/dirmngr.conf;
-      ".gnupg/pinentry-ide.sh".source = ../../../config/.gnupg/pinentry-ide.sh;
 
       # Point gpg-agent at the pinentry-mac Nix store path directly. Using the
       # home-manager gcroots symlink here was a bootstrap trap: it only exists

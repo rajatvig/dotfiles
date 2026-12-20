@@ -1,4 +1,11 @@
-{ lib, pkgs, modulesPath, username, uid, ... }:
+{
+  lib,
+  pkgs,
+  modulesPath,
+  username,
+  uid,
+  ...
+}:
 
 # NixOS machine running inside OrbStack on the Mac. Replaces the
 # /etc/nixos/configuration.nix that OrbStack generates, so the host's custom
@@ -15,7 +22,8 @@ in
 {
   imports = [
     "${modulesPath}/virtualisation/lxc-container.nix"
-  ] ++ (if impure then generated else [ ]);
+  ]
+  ++ (if impure then generated else [ ]);
 
   # A pure build (CI, `nix flake check`) evaluates without OrbStack's modules.
   # Such a system would boot without OrbStack's DNS and guest tools, so refuse
@@ -25,13 +33,21 @@ in
     exit 1
   '';
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   programs.fish.enable = true;
 
   users.users.${username} = {
     inherit uid;
-    extraGroups = [ "wheel" "orbstack" "audio" "docker" ];
+    extraGroups = [
+      "wheel"
+      "orbstack"
+      "audio"
+      "docker"
+    ];
 
     # OrbStack reuses the macOS uid, which is below the normal-user range, so
     # isNormalUser is spelled out by hand.

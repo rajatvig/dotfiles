@@ -1,4 +1,10 @@
-{ config, pkgs, lib, identity, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  identity,
+  ...
+}:
 
 let
   # The signing key for the default identity, plus any a downstream layer adds

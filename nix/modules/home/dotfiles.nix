@@ -10,11 +10,7 @@
 
   home.file = {
     # Doom Emacs personal configuration (mutable — doom writes custom.el here)
-    ".config/doom".source = config.lib.file.mkOutOfStoreSymlink
-      "${dotfilesDir}/config/.config/doom";
-
-    # Development tool configs
-    ".pypirc".source = ../../../config/.pypirc;
+    ".config/doom".source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/config/.config/doom";
 
     # Language-specific configs
     ".ocamlinit".source = ../../../config/.ocamlinit;

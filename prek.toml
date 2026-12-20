@@ -1,0 +1,18 @@
+# Hooks run by prek (https://prek.j178.dev); install with `make hooks/install`.
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "fmt"
+name = "nix fmt"
+entry = "nix fmt --"
+language = "system"
+
+[[repos.hooks]]
+id = "nix-check"
+name = "nix flake check"
+entry = "make nix/check"
+language = "system"
+files = '(\.nix|^flake\.lock)$'
+pass_filenames = false

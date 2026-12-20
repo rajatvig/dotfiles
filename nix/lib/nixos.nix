@@ -3,15 +3,16 @@
 # Build a NixOS system for one machine, with the home-manager configuration
 # applied as part of the system. The machine itself (users, networking, boot)
 # comes from `modules`, e.g. ../../machines/orb/nix.
-{ username
-, identity
+{
+  username,
+  identity,
   # Passed to the machine module, which creates the account.
-, uid ? 1000
-, system ? "x86_64-linux"
-, homeDirectory ? "/home/${username}"
-, dotfilesDir ? "${homeDirectory}/dotfiles"
-, modules ? [ ]
-, homeModules ? [ ]
+  uid ? 1000,
+  system ? "x86_64-linux",
+  homeDirectory ? "/home/${username}",
+  dotfilesDir ? "${homeDirectory}/dotfiles",
+  modules ? [ ],
+  homeModules ? [ ],
 }:
 
 let
@@ -62,7 +63,8 @@ nixpkgs.lib.nixosSystem {
             ../modules/linux/shell.nix
             ../modules/linux/ssh.nix
             ../modules/linux/gpg.nix
-          ] ++ homeModules;
+          ]
+          ++ homeModules;
 
           home.homeDirectory = homeDirectory;
 
@@ -72,5 +74,6 @@ nixpkgs.lib.nixosSystem {
         };
       };
     }
-  ] ++ modules;
+  ]
+  ++ modules;
 }

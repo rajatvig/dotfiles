@@ -63,6 +63,18 @@ endef
 nix/check: ## Check nix configuration for errors
 	nix flake check $(CDIR)
 
+.PHONY: nix/fmt
+nix/fmt: ## Format every file with treefmt
+	cd $(CDIR) && nix fmt
+
+.PHONY: nix/fmt/check
+nix/fmt/check: ## Fail if any file is not formatted (what CI runs)
+	cd $(CDIR) && nix fmt -- --ci
+
+.PHONY: hooks/install
+hooks/install: ## Install the prek pre-commit hook (format and flake check)
+	cd $(CDIR) && prek install
+
 # Flake attribute names inside examples/flake.nix
 EXAMPLE_DARWIN_HOST := work-laptop
 EXAMPLE_HOME_CONFIG := ada@linux

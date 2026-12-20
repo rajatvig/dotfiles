@@ -1,4 +1,9 @@
-{ pkgs, username, uid, ... }:
+{
+  pkgs,
+  username,
+  uid,
+  ...
+}:
 
 let
   cache = import ../../lib/cache.nix;

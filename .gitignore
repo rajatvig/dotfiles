@@ -1,9 +1,9 @@
-scripts/dotfiles
+.claude/settings.local.json
 
 # ============================================================================
 # Generated/Managed by Tools (Not in Git)
 # ============================================================================
-config/.config/nvim/                   # NvChad (managed separately)
+config/.config/nvim/
 
 # ============================================================================
 # macOS

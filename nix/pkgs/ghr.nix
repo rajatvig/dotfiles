@@ -1,4 +1,9 @@
-{ lib, fetchCrate, rustPlatform, sqlite }:
+{
+  lib,
+  fetchCrate,
+  rustPlatform,
+  sqlite,
+}:
 
 rustPlatform.buildRustPackage rec {
   pname = "ghr-cli";

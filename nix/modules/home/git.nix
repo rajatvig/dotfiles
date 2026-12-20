@@ -84,50 +84,6 @@
       merge.conflictstyle = "diff3";
 
       # ============================================================================
-      # Delta Configuration (Git Diff Pager)
-      # ============================================================================
-
-      delta = {
-        features = "navigate collared-trogon";
-        syntax-theme = "Dracula";
-      };
-
-      "delta.decorations" = {
-        commit-decoration-style = "bold yellow box ul";
-        file-style = "bold yellow ul";
-        file-decoration-style = "none";
-        hunk-header-decoration-style = "cyan box ul";
-      };
-
-      "delta.line-numbers" = {
-        line-numbers-left-style = "cyan";
-        line-numbers-right-style = "cyan";
-        line-numbers-minus-style = "124";
-        line-numbers-plus-style = "28";
-      };
-
-      "delta.collared-trogon" = {
-        commit-decoration-style = "bold box ul";
-        dark = true;
-        side-by-side = true;
-        hunk-header-decoration-style = "#022b45 box ul";
-        hunk-header-file-style = "#999999";
-        hunk-header-line-number-style = "bold #003300";
-        hunk-header-style = "file line-number syntax";
-        line-numbers = true;
-        line-numbers-left-style = "#022b45";
-        line-numbers-minus-style = "#80002a";
-        line-numbers-plus-style = "#003300";
-        line-numbers-right-style = "#022b45";
-        line-numbers-zero-style = "#999999";
-        minus-emph-style = "normal #80002a";
-        minus-style = "normal #330011";
-        plus-emph-style = "syntax #003300";
-        plus-style = "syntax #001a00";
-        syntax-theme = "Dracula";
-      };
-
-      # ============================================================================
       # Gist & URL Settings
       # ============================================================================
 
@@ -147,6 +103,47 @@
   programs.delta = {
     enable = true;
     enableGitIntegration = true;
+
+    # Written to the [delta] section of the git config
+    options = {
+      features = "navigate collared-trogon";
+      syntax-theme = "Dracula";
+
+      decorations = {
+        commit-decoration-style = "bold yellow box ul";
+        file-style = "bold yellow ul";
+        file-decoration-style = "none";
+        hunk-header-decoration-style = "cyan box ul";
+      };
+
+      line-numbers = {
+        line-numbers-left-style = "cyan";
+        line-numbers-right-style = "cyan";
+        line-numbers-minus-style = "124";
+        line-numbers-plus-style = "28";
+      };
+
+      collared-trogon = {
+        commit-decoration-style = "bold box ul";
+        dark = true;
+        side-by-side = true;
+        hunk-header-decoration-style = "#022b45 box ul";
+        hunk-header-file-style = "#999999";
+        hunk-header-line-number-style = "bold #003300";
+        hunk-header-style = "file line-number syntax";
+        line-numbers = true;
+        line-numbers-left-style = "#022b45";
+        line-numbers-minus-style = "#80002a";
+        line-numbers-plus-style = "#003300";
+        line-numbers-right-style = "#022b45";
+        line-numbers-zero-style = "#999999";
+        minus-emph-style = "normal #80002a";
+        minus-style = "normal #330011";
+        plus-emph-style = "syntax #003300";
+        plus-style = "syntax #001a00";
+        syntax-theme = "Dracula";
+      };
+    };
   };
 
   # ============================================================================

@@ -2,12 +2,13 @@
 
 # Build a standalone home-manager configuration for a Linux host. Downstream
 # flakes call this with their own identity and extra modules.
-{ username
-, identity
-, system ? "x86_64-linux"
-, homeDirectory ? "/home/${username}"
-, dotfilesDir ? "${homeDirectory}/dotfiles"
-, modules ? [ ]
+{
+  username,
+  identity,
+  system ? "x86_64-linux",
+  homeDirectory ? "/home/${username}",
+  dotfilesDir ? "${homeDirectory}/dotfiles",
+  modules ? [ ],
 }:
 
 let
@@ -48,7 +49,10 @@ home-manager.lib.homeManagerConfiguration {
       # nix.settings needs nix.package to render the file.
       nix.package = pkgs.nix;
       nix.settings = {
-        experimental-features = [ "nix-command" "flakes" ];
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
         extra-substituters = cache.substituters;
         extra-trusted-public-keys = cache.trusted-public-keys;
       };
@@ -56,5 +60,6 @@ home-manager.lib.homeManagerConfiguration {
         fenix.overlays.default
       ];
     })
-  ] ++ modules;
+  ]
+  ++ modules;
 }

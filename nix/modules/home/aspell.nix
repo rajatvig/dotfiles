@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   cfg = config.programs.aspell;
@@ -63,7 +68,8 @@ let
     "toclevels"
     "webhooks"
     "workflow"
-  ] ++ cfg.words;
+  ]
+  ++ cfg.words;
 in
 {
   # ============================================================================

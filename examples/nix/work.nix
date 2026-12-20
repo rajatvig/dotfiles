@@ -52,7 +52,7 @@ in
   }
   # Upstream links ~/.config/fish/functions file by file, so each function
   # here lands next to the upstream ones.
-  // lib.mapAttrs'
-    (name: _: lib.nameValuePair ".config/fish/functions/${name}" { source = fishFunctions + "/${name}"; })
-    (builtins.readDir fishFunctions);
+  // lib.mapAttrs' (
+    name: _: lib.nameValuePair ".config/fish/functions/${name}" { source = fishFunctions + "/${name}"; }
+  ) (builtins.readDir fishFunctions);
 }

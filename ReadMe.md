@@ -13,7 +13,7 @@ settings live in small downstream flakes that consume `lib.mkDarwin`,
 - [Nix](https://nixos.org/download.html) with flakes enabled
 - [GitHub CLI](https://cli.github.com/), logged in with `gh auth login` — the token
   is kept in the OS keychain
-- **macOS**: Xcode Command Line Tools and [nix-darwin](https://github.com/LnL7/nix-darwin)
+- **macOS**: Xcode Command Line Tools and [nix-darwin](https://github.com/nix-darwin/nix-darwin)
 - **Linux**: [home-manager](https://github.com/nix-community/home-manager)
 
 ## Quick Start
@@ -107,9 +107,35 @@ new machine, so hosts signed by a private CA do not verify inside them.
 **Common:**
 
 ```bash
-make nix/check   # Check nix configuration for errors
-make nix/update  # Update flake lock file
+make nix/check           # Check nix configuration for errors
+make nix/fmt             # Format every file with treefmt
+make nix/fmt/check       # Fail if any file is not formatted (what CI runs)
+make nix/update          # Update flake lock file
 make nix/examples/check  # Evaluate the downstream example flake (examples/)
+make hooks/install       # Install the prek pre-commit hook
+```
+
+The pre-commit hook is defined in `prek.toml`: it formats the staged files with
+`nix fmt` and, when a `.nix` file or `flake.lock` is staged, runs `make nix/check`.
+Run `make hooks/install` once per checkout to enable it.
+
+**Repositories (Garden):**
+
+```bash
+make garden/grow     # Clone every repository in the Garden manifest
+make garden/refresh  # Refresh garden.yaml from the repositories under ~/development
+```
+
+**Maintenance:**
+
+```bash
+make nix/repair    # Verify and repair the Nix store
+make fix/bazel     # Remove macOS quarantine flags from the Bazel cache
+make clean         # Run clean/docker, clean/go and clean/nix
+make clean/docker  # Prune all unused Docker data
+make clean/go      # Clean the Go build and module caches
+make clean/nix     # Delete old Nix generations and garbage-collect the store
+make clean/direnv  # Remove old direnv flake profiles under ~/development
 ```
 
 Run `make` without arguments to see all available targets (including the first-time
@@ -209,7 +235,7 @@ make nix/update && make machines/orb/switch     # OrbStack machines
 ## Tools
 
 - [Nix](https://nixos.org/) - Declarative package management
-- [nix-darwin](https://github.com/LnL7/nix-darwin) - macOS system configuration
+- [nix-darwin](https://github.com/nix-darwin/nix-darwin) - macOS system configuration
 - [home-manager](https://github.com/nix-community/home-manager) - User environment management
 - [Homebrew](https://brew.sh/) - GUI applications (managed via nix-darwin)
 - [Keybase](https://keybase.io/) - Holds the GPG signing key

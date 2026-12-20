@@ -49,7 +49,6 @@
     # Version Control
     # ============================================================================
 
-    delta # Syntax-highlighting pager for git
     entire # GitHub Alternative
     gh # GitHub CLI
     git # Version control system
@@ -197,7 +196,6 @@
     biome # Web toolchain
     golangci-lint # Go linters aggregator
     nixfmt # Official Nix formatter
-    nixpkgs-fmt # Nix code formatter
     prek # pre-commit reimplemented in Rust
     prettier # Code formatter (used by treefmt)
     shellcheck # Shell script linter

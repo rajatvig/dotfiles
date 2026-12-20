@@ -1,4 +1,10 @@
-{ config, lib, pkgs, dotfilesDir, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  dotfilesDir,
+  ...
+}:
 
 let
   cfg = config.programs.ghr;
