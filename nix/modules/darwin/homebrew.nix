@@ -74,6 +74,7 @@
       "chatgpt"
       "claude"
       "claude-devtools"
+      "lm-studio"
 
       # ========================================================================
       # Communication
