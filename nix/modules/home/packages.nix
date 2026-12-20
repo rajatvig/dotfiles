@@ -247,7 +247,5 @@
     jira-cli-go # Jira CLI client
     topgrade # Upgrade all the things
     tuios # Terminal UI window manager
-  ]
-  # Coding agents: everything listed in ../../lib/llm-agents.nix
-  ++ builtins.attrValues pkgs.llm-agents;
+  ];
 }

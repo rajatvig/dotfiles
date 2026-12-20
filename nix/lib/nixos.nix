@@ -18,7 +18,6 @@ let
   inherit (inputs)
     nixpkgs
     home-manager
-    llm-agents
     fenix
     ;
 
@@ -46,7 +45,6 @@ nixpkgs.lib.nixosSystem {
       };
       nixpkgs.overlays = [
         fenix.overlays.default
-        (import ./llm-agents.nix llm-agents)
       ];
     }
 

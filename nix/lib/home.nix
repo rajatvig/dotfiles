@@ -14,7 +14,6 @@ let
   inherit (inputs)
     nixpkgs
     home-manager
-    llm-agents
     fenix
     ;
   cache = import ./cache.nix;
@@ -55,7 +54,6 @@ home-manager.lib.homeManagerConfiguration {
       };
       nixpkgs.overlays = [
         fenix.overlays.default
-        (import ./llm-agents.nix llm-agents)
       ];
     })
   ] ++ modules;

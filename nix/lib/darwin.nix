@@ -16,7 +16,6 @@ let
   inherit (inputs)
     nix-darwin
     home-manager
-    llm-agents
     fenix
     ;
 
@@ -40,7 +39,6 @@ nix-darwin.lib.darwinSystem {
       nixpkgs.hostPlatform = system;
       nixpkgs.overlays = [
         fenix.overlays.default
-        (import ./llm-agents.nix llm-agents)
         (final: prev: {
           # e2e pty tests time out in unsandboxed darwin builds (NixOS/nixpkgs#575388)
           atuin = prev.atuin.overrideAttrs (old: {
@@ -69,6 +67,7 @@ nix-darwin.lib.darwinSystem {
             ../modules/darwin/shell.nix
             ../modules/darwin/gpg.nix
             ../modules/darwin/colima.nix
+            ../modules/darwin/lm-studio.nix
           ] ++ homeModules;
 
           home.homeDirectory = "/Users/${username}";

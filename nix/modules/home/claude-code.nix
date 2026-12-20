@@ -6,7 +6,7 @@
   # ============================================================================
 
   # Configuration only: the binary is installed with the other agents listed in
-  # ../../lib/llm-agents.nix (see packages.nix).
+  # ./llm-agents.nix.
   programs.claude-code.enable = true;
   programs.claude-code.package = null;
 
