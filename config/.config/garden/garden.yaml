@@ -190,6 +190,8 @@ trees:
     url: "git@github.com:NVIDIA-NeMo/Switchyard.git"
   ml-ai/models/candle:
     url: "git@github.com:huggingface/candle.git"
+  ml-ai/models/infire:
+    url: "git@github.com:cloudflareresearch/infire.git"
   ml-ai/models/mistral.rs:
     url: "git@github.com:EricLBuehler/mistral.rs.git"
   ml-ai/models/qdrant:
@@ -339,12 +341,16 @@ trees:
     url: "git@github.com:google/ax.git"
   substrate/env:
     url: "git@github.com:agent-substrate/env.git"
+  substrate/env-rl:
+    url: "https://github.com/gke-labs/env-rl.git"
   substrate/kagent:
     remotes:
       fork: "git@github.com:rajatvig/kagent.git"
     url: "git@github.com:kagent-dev/kagent.git"
   substrate/kagent-substrate:
     url: "git@github.com:kagent-dev/substrate.git"
+  substrate/kslack:
+    url: "git@github.com:apexlnc/kslack.git"
   substrate/studio:
     url: "git@github.com:agentexecutor/studio.git"
   substrate/substrate-book-src:
