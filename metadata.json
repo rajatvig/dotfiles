@@ -1,0 +1,71 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "01MAAPF5HP2PKSVFJFY17J6AG5",
+  "strategy": "manual-commit",
+  "branch": "main",
+  "checkpoints_count": 7,
+  "files_touched": [
+    ".github/workflows/check.yml",
+    ".gitignore",
+    "CLAUDE.md",
+    "Makefile",
+    "ReadMe.md",
+    "config/.gnupg/pinentry-ide.sh",
+    "config/.pypirc",
+    "examples/nix/work.nix",
+    "flake.lock",
+    "flake.nix",
+    "machines/orb/nix/default.nix",
+    "nix/lib/darwin.nix",
+    "nix/lib/home.nix",
+    "nix/lib/nixos.nix",
+    "nix/modules/darwin/configuration.nix",
+    "nix/modules/darwin/gpg.nix",
+    "nix/modules/darwin/lm-studio.nix",
+    "nix/modules/home/aspell.nix",
+    "nix/modules/home/dotfiles.nix",
+    "nix/modules/home/editors.nix",
+    "nix/modules/home/gh.nix",
+    "nix/modules/home/ghr.nix",
+    "nix/modules/home/git.nix",
+    "nix/modules/home/htop.nix",
+    "nix/modules/home/llm-agents.nix",
+    "nix/modules/home/packages.nix",
+    "nix/modules/home/television.nix",
+    "nix/modules/linux/gpg.nix",
+    "nix/pkgs/garden.nix",
+    "nix/pkgs/ghr.nix",
+    "prek.toml",
+    "treefmt.nix"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 98,
+    "cache_creation_tokens": 110438,
+    "cache_read_tokens": 4049939,
+    "output_tokens": 23599,
+    "api_call_count": 39
+  },
+  "redaction": {
+    "replacements": 43,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 43,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
