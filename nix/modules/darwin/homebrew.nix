@@ -75,6 +75,7 @@
       "claude"
       "claude-devtools"
       "lm-studio"
+      "unsloth"
 
       # ========================================================================
       # Communication

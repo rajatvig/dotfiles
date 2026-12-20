@@ -19,11 +19,7 @@
     enable = true;
 
     settings = {
-      # Prevent uv from automatically downloading Python binaries
-      # Let Nix manage Python versions instead
-      python-downloads = "never";
-
-      # Prefer system Python installations
+      python-downloads = "automatic";
       python-preference = "only-system";
     };
   };
