@@ -60,7 +60,6 @@ in
       models = map
         (model: {
           inherit (model) id;
-          inherit contextWindow;
           input = [ "text" ] ++ lib.optional model.vision "image";
         })
         models;
