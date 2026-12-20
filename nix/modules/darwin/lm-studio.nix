@@ -3,17 +3,6 @@
 let
   baseUrl = "http://localhost:1234/v1";
 
-  # Tokens. What an agent is told has to match the context length the model
-  # is loaded with in LM Studio, which defaults to far less: raise it there
-  # (per model, or `lms load <model> --context-length 131072`) or the agents
-  # overrun it.
-  contextWindow = 131072;
-
-  # Hermes loads a model that is not loaded yet at this length itself; one that
-  # is already loaded keeps the length it has, and Hermes works within that.
-  # It refuses a model whose maximum is smaller (Gemma, GLM).
-  hermesContextWindow = 2 * contextWindow;
-
   # Keys as `lms ls` prints them; a model downloaded later is added here. The
   # first is the initial model of fx and Hermes.
   models = [
@@ -29,7 +18,6 @@ let
   hermesModel = json.generate "hermes-lmstudio.json" {
     provider = "lmstudio";
     default = defaultModel;
-    context_length = hermesContextWindow;
   };
 
   fxProvider = json.generate "fx-lmstudio.json" {
@@ -38,7 +26,6 @@ let
     auth.type = "none";
     fetch_models = true;
     model_defaults = {
-      context_window = contextWindow;
       supports_tool_use = true;
     };
   };
