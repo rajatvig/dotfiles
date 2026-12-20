@@ -3,6 +3,7 @@
 let
   cpu = 8;
   memory = 32;
+  disk = 256;
 in
 {
   # ============================================================================
@@ -20,8 +21,10 @@ in
   #   colima stop
   #
   # Colima's own defaults are 2 CPUs / 2 GiB RAM / 100 GiB disk. The
-  # configureColima activation below sets cpu and memory in
+  # configureColima activation below sets cpu, memory and disk in
   # ~/.colima/default/colima.yaml; they take effect on the next `colima start`.
+  # The file only exists after the first start, so a new profile starts at the
+  # defaults: switch, then `colima restart`. The disk can grow but not shrink.
   #
   # That file is deliberately NOT managed by home-manager: colima rewrites it on
   # every start, so a read-only store symlink would make `colima start` fail.
@@ -47,6 +50,7 @@ in
       run ${pkgs.gnused}/bin/sed -i -E \
         -e 's/^cpu:.*/cpu: ${toString cpu}/' \
         -e 's/^memory:.*/memory: ${toString memory}/' \
+        -e 's/^disk:.*/disk: ${toString disk}/' \
         -e 's/^autoActivate:.*/autoActivate: false/' \
         "$cfg"
     fi
