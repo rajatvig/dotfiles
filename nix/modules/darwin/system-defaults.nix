@@ -193,10 +193,6 @@
     sudo -u ${username} defaults write com.apple.finder QLEnableTextSelection -bool true 2>/dev/null || true
     sudo -u ${username} defaults write com.apple.finder WarnOnEmptyTrash -bool false 2>/dev/null || true
 
-    # Free Cmd+Space for Raycast: disable the "Show Spotlight search" shortcut (run as user)
-    sudo -u ${username} defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 64 \
-      '<dict><key>enabled</key><false/><key>value</key><dict><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>1048576</integer></array><key>type</key><string>standard</string></dict></dict>' 2>/dev/null || true
-
     # Avoid creating .DS_Store files on network volumes (run as user)
     sudo -u ${username} defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true 2>/dev/null || true
 
