@@ -8,7 +8,6 @@
   home.packages = with pkgs; [
     kubectl # Kubernetes CLI
     kubernetes-helm # Package manager for Kubernetes
-    krew # kubectl plugin manager
     kustomize # Kubernetes configuration customization tool
     kind # Kubernetes in Docker
     istioctl # Istio service mesh CLI

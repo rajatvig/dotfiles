@@ -3,7 +3,7 @@
 #assume_yes = true
 
 # Disable specific steps - same options as the command line flag
-disable = ["containers", "pnpm", "gcloud", "node", "helix", "claude_code", "uv", "mise", "pipx"]
+disable = ["containers", "pnpm", "gcloud", "node", "helix", "claude_code", "uv", "mise", "pipx", "hermes_agent", "colima"]
 
 # Ignore failures for these steps
 #ignore_failures = ["powershell"]

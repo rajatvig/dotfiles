@@ -13,9 +13,6 @@
     DOOMDIR = "$HOME/.config/doom";
     PAGER = "moor";
 
-    # Development tool paths
-    KREW_ROOT = "$HOME/development/development/tools/krew";
-
     # mise configuration
     MISE_DATA_DIR = "~/development/development/tools/mise";
 
@@ -33,8 +30,5 @@
     "/run/current-system/sw/bin"
     "$HOME/.local/state/home-manager/gcroots/current-home/home-path/bin"
     "$HOME/.nix-profile/bin"
-
-    # Development tools
-    "$HOME/development/development/tools/krew/bin"
   ];
 }
