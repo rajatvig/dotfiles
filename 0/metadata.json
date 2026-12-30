@@ -1,0 +1,51 @@
+{
+  "cli_version": "0.13.6",
+  "checkpoint_id": "01MB2QEPWG26TZDJFTWKBR098A",
+  "session_id": "ff46dae5-44fe-4d3f-86e2-7b04fb012ce6",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-30T05:41:06.235613Z",
+  "branch": "main",
+  "checkpoints_count": 3,
+  "save_step_count": 2,
+  "files_touched": [
+    "nix/modules/darwin/configuration.nix",
+    "nix/modules/darwin/lm-studio.nix",
+    "nix/pkgs/garden.nix",
+    "nix/pkgs/ghr.nix"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "turn_id": "a8a24493e9ed",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 38,
+    "cache_creation_tokens": 67569,
+    "cache_read_tokens": 1262419,
+    "output_tokens": 8233,
+    "api_call_count": 17
+  },
+  "session_token_usage": {
+    "input_tokens": 38,
+    "cache_creation_tokens": 67569,
+    "cache_read_tokens": 1262419,
+    "output_tokens": 8233,
+    "api_call_count": 17
+  },
+  "redaction": {
+    "replacements": 20,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 20,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 3
+  }
+}

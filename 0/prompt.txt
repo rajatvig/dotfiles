@@ -1,0 +1,13 @@
+How many packages have tests skipped or are pinned by version?
+
+---
+
+Drop the fish skip for tests, and check on upgrades on garden and ghr
+
+---
+
+yes
+
+---
+
+I made another change to move to Muse as the default model and bump the flake lock. Commit all the changes in one commit and push.
