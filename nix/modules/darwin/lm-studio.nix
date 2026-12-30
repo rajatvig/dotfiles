@@ -7,15 +7,15 @@ let
   # first is the initial model of fx and Hermes.
   models = [
     {
+      id = "meta/muse-glimmer-1.5";
+      vision = true;
+    }
+    {
       id = "qwen/qwen4-35b-a3b";
       vision = true;
     }
     {
       id = "google/gemma-4-e4b";
-      vision = true;
-    }
-    {
-      id = "meta/muse-glimmer-1.5";
       vision = true;
     }
     {

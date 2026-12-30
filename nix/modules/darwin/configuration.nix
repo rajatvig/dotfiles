@@ -66,15 +66,6 @@ in
   # Allow unfree packages (for some casks)
   nixpkgs.config.allowUnfree = true;
 
-  # Override fish to skip failing tests
-  nixpkgs.overlays = [
-    (self: super: {
-      fish = super.fish.overrideAttrs (oldAttrs: {
-        doCheck = false;
-      });
-    })
-  ];
-
   # ============================================================================
   # Programs
   # ============================================================================

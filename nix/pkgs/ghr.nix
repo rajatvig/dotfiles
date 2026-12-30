@@ -7,14 +7,14 @@
 
 rustPlatform.buildRustPackage rec {
   pname = "ghr-cli";
-  version = "0.9.1";
+  version = "0.9.2";
 
   src = fetchCrate {
     inherit pname version;
-    hash = "sha256-rDNDGrhzyRoUkOeje1OY7X/6jmPeAn/lktli++9pMTw=";
+    hash = "sha256-0ppakxL6VkoyIXaLRQeGPojfFzKcd+cYJGMnlDq55+E=";
   };
 
-  cargoHash = "sha256-si8sQXC/F6PYYgGh7PT3jxKmLBzmp3QzlH1szYerA4k=";
+  cargoHash = "sha256-DJ+6x7f6DtHRUg0K07JrkVjtfdmcR5yXqcYguIcnQOo=";
 
   buildInputs = [ sqlite ];
 
