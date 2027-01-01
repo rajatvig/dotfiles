@@ -67,6 +67,7 @@
       "keepingyouawake" # Prevent sleep
       "appcleaner" # Uninstaller
       "orbstack"
+      "darkline" # PDF Viewer
 
       # ========================================================================
       # Claude/ChatGPT
