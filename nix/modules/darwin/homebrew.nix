@@ -68,6 +68,7 @@
       "appcleaner" # Uninstaller
       "orbstack"
       "darkline" # PDF Viewer
+      "lattice" # Latex Editor
 
       # ========================================================================
       # Claude/ChatGPT

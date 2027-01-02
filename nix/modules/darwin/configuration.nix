@@ -43,6 +43,16 @@ in
   };
   environment.shells = [ pkgs.fish ];
 
+  # GUI apps that resolve tools with `/usr/libexec/path_helper` (Lattice looking
+  # for TeX) never see the shell's PATH, so list the Nix profiles for them.
+  # Written as a real file: `environment.etc` would make it a symlink, and
+  # path_helper skips symlinks in /etc/paths.d.
+  system.activationScripts.postActivation.text = ''
+    rm -f /etc/paths.d/nix
+    printf '%s\n' /etc/profiles/per-user/${username}/bin /run/current-system/sw/bin >/etc/paths.d/nix
+    chmod 644 /etc/paths.d/nix
+  '';
+
   # ============================================================================
   # Nix Configuration
   # ============================================================================
