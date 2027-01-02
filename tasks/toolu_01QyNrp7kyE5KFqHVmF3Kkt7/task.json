@@ -1,0 +1,18 @@
+{
+  "tool_use_id": "toolu_01QyNrp7kyE5KFqHVmF3Kkt7",
+  "agent_id": "ae2ad43d3c515be0b",
+  "subagent_type": "web-fetch",
+  "task_description": "Lattice TeX path docs",
+  "files": [
+    "nix/modules/darwin/homebrew.nix"
+  ],
+  "token_usage": {
+    "input_tokens": 8,
+    "cache_creation_tokens": 47969,
+    "cache_read_tokens": 52301,
+    "output_tokens": 4750,
+    "api_call_count": 4
+  },
+  "started_at": "2027-01-02T19:41:02.542234+05:30",
+  "completed_at": "2027-01-02T19:41:02.54292+05:30"
+}
